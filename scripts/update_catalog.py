@@ -10,8 +10,9 @@ from xml.etree import ElementTree as ET
 
 CHANNEL_ID = 'UCm_8NGDSmmHk_ibf-zTW3Fg'
 FEED = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + CHANNEL_ID
+PLAYLIST = 'https://www.youtube.com/feeds/videos.xml?playlist_id=PLF7gKbmQxJ10'
 CATALOG = Path(__file__).resolve().parents[1] / 'public' / 'catalog.json'
-NUMBERED = re.compile(r'핑크랩\s+Isaac\s*Sim\s*강좌\s*(\d{1,2})(?:[-–](\d+)|\s*강)(?!\d)', re.I)
+NUMBERED = re.compile(r'핑크랩\s*Isaac\s*Sim\s*강좌\s*(?:제\s*)?(\d{1,2})(?:\s*[-–]\s*(\d+)(?:\s*강)?|\s*강)(?!\d|\s*[-–]\s*\d)', re.I)
 PENDULUM = re.compile(r'핑크랩\s*펜듈럼\s*(?:Sim.to.Real|강화학습)\s*(\d+)\s*편', re.I)
 PLAYER = re.compile(r'ytInitialPlayerResponse\s*=\s*(\{)')
 VIDEO_ID = re.compile(r'[A-Za-z0-9_-]{11}')
@@ -77,6 +78,8 @@ def apply_feed(data, xml, duration_for):
                        category='강화학습', links=[['Isaac Lab 문서', LAB]])
             lessons.append(row)
         row.update(videoId=video_id, title=title, published=published, duration=duration_for(video_id))
+        row.setdefault('links', []).insert(0, ['핑크랩 원본 영상 및 공개 설명',
+                                               'https://www.youtube.com/watch?v=' + video_id])
         known.add(video_id)
         added += 1
     if added:
@@ -85,14 +88,29 @@ def apply_feed(data, xml, duration_for):
     return added
 
 
+def update_from_youtube(data):
+    count = successes = 0
+    for url in (FEED, PLAYLIST):
+        try:
+            count += apply_feed(data, download(url), video_metadata)
+            successes += 1
+        except (OSError, ValueError, ET.ParseError) as error:
+            print(f'::warning::Feed unavailable ({url}): {error}', file=sys.stderr)
+    if not successes:
+        raise RuntimeError('No PinkLAB feed available, leaving catalog intact')
+    return count
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--catalog', type=Path, default=CATALOG)
     parser.add_argument('--feed-file', type=Path)
     args = parser.parse_args()
     data = json.loads(args.catalog.read_text(encoding='utf8'))
-    feed = args.feed_file.read_bytes() if args.feed_file else download(FEED)
-    count = apply_feed(data, feed, (lambda _: None) if args.feed_file else video_metadata)
+    if args.feed_file:
+        count = apply_feed(data, args.feed_file.read_bytes(), lambda _: None)
+    else:
+        count = update_from_youtube(data)
     if count:
         tmp = args.catalog.with_suffix('.tmp')
         tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf8')

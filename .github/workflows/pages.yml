@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ['public/**', 'scripts/**', '.github/workflows/pages.yml']
   schedule:
-    - cron: '23 22 * * *'
+    - cron: '23 6,22 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -21,6 +21,8 @@ jobs:
       deploy: ${{ steps.plan.outputs.deploy }}
     steps:
       - uses: actions/checkout@v4
+      - name: Test catalog updates
+        run: python3 -B -m unittest discover -s scripts
       - name: Check the PinkLAB feed
         if: github.event_name != 'push'
         run: python3 scripts/update_catalog.py

@@ -1,14 +1,432 @@
 {
   "version": 1,
-  "updated": "2026-12-16T04:21:19Z",
+  "updated": "2026-12-16T22:04:22Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
       "https://www.youtube.com/playlist?list=PLF7gKbmQxJ10",
       "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
-    ]
+    ],
+    "ubuntu": "https://www.youtube.com/playlist?list=PLVsNizTWUw7HAcyW6bma7trGJfiTSDA44"
   },
   "lessons": [
+    {
+      "id": "yt-kz20p0Hy8xo",
+      "order": 1,
+      "label": "준비 1",
+      "category": "Ubuntu 기초",
+      "tags": [
+        "우분투",
+        "Ubuntu 24.04",
+        "Linux",
+        "리눅스",
+        "터미널",
+        "우분투와 리눅스"
+      ],
+      "videoId": "kz20p0Hy8xo",
+      "title": "[우분투 리눅스 기초 강의] 4강. 우분투 리눅스",
+      "author": "한빛미디어",
+      "published": "2024-11-01T03:00:50-07:00",
+      "duration": 519,
+      "links": [
+        [
+          "한빛미디어 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=kz20p0Hy8xo"
+        ],
+        [
+          "05:32부터 보기 · 우분투와 리눅스",
+          "https://www.youtube.com/watch?v=kz20p0Hy8xo&t=332s"
+        ],
+        [
+          "한빛미디어 · 우분투 리눅스 기초 전체 강의",
+          "https://www.youtube.com/playlist?list=PLVsNizTWUw7HAcyW6bma7trGJfiTSDA44"
+        ],
+        [
+          "Ubuntu 공식 터미널 입문서 (영문)",
+          "https://ubuntu.com/tutorials/command-line-for-beginners"
+        ]
+      ],
+      "prep": true,
+      "topic": "우분투와 리눅스",
+      "summarySource": "한빛미디어 · Ubuntu 24.04 LTS 강의 공개 설명 기준",
+      "summary": "리눅스 커널과 Ubuntu의 관계를 알아보고 Debian에서 Ubuntu로 이어지는 배경을 살펴본다. 이미 설치한 PC라면 버전 확인부터 시작하면 된다.",
+      "terms": {
+        "커널": "프로그램이 CPU, 메모리와 장치를 쓰도록 관리하는 운영체제의 핵심이다.",
+        "배포판": "커널과 기본 프로그램을 함께 제공하는 운영체제 구성이다.",
+        "LTS": "오랜 기간 유지보수 지원을 제공하는 버전이다."
+      },
+      "steps": [
+        "Ubuntu 바탕화면에서 Ctrl+Alt+T를 누르거나 앱 목록에서 터미널을 찾는다.",
+        "첫 줄을 입력하고 Enter를 눌러 Ubuntu 버전을 읽는다.",
+        "두 번째 줄의 커널 버전과 구분해 메모한다.",
+        "핑크랩의 기준인 Ubuntu 24.04와 내 버전을 대조한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nimport platform\nprint(\"운영체제\", platform.system())\nprint(\"커널 버전\", platform.release())"
+      ],
+      "commands": [
+        "grep PRETTY_NAME /etc/os-release\nuname -r"
+      ],
+      "practiceNote": "이미 Ubuntu를 쓰고 있다면 재설치할 필요 없이 버전만 확인하세요. 아래 실습은 Isaac Study에서 따로 만든 연습입니다. Ubuntu 터미널에서 맨 아래 명령을 한 줄씩 따라 하세요. Python은 선택 사항입니다."
+    },
+    {
+      "id": "yt-bU-kyhf1WvA",
+      "order": 2,
+      "label": "준비 2",
+      "category": "Ubuntu 기초",
+      "tags": [
+        "우분투",
+        "Ubuntu 24.04",
+        "Linux",
+        "리눅스",
+        "터미널",
+        "기본 명령어와 폴더 이동"
+      ],
+      "videoId": "bU-kyhf1WvA",
+      "title": "[우분투 리눅스 기초 강의] 12강. 필수 개념과 명령어 ② | 리눅스 기본 명령어",
+      "author": "한빛미디어",
+      "published": "2024-11-15T02:00:41-08:00",
+      "duration": 1421,
+      "links": [
+        [
+          "한빛미디어 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=bU-kyhf1WvA"
+        ],
+        [
+          "03:14부터 보기 · 기본 명령어와 폴더 이동",
+          "https://www.youtube.com/watch?v=bU-kyhf1WvA&t=194s"
+        ],
+        [
+          "한빛미디어 · 우분투 리눅스 기초 전체 강의",
+          "https://www.youtube.com/playlist?list=PLVsNizTWUw7HAcyW6bma7trGJfiTSDA44"
+        ],
+        [
+          "Ubuntu 공식 터미널 입문서 (영문)",
+          "https://ubuntu.com/tutorials/command-line-for-beginners"
+        ]
+      ],
+      "prep": true,
+      "topic": "기본 명령어와 폴더 이동",
+      "summarySource": "한빛미디어 · Ubuntu 24.04 LTS 강의 공개 설명 기준",
+      "summary": "디렉터리 구조와 기본 명령을 익힌다. 핑크랩 실습에서 자주 보이는 cd ~/nvidia-dli-lecture를 읽으려면 현재 위치와 홈 폴더부터 구분하면 된다.",
+      "terms": {
+        "터미널": "글자로 명령을 실행하고 결과를 받는 창이다.",
+        "pwd": "현재 작업 중인 폴더 경로를 출력한다.",
+        "ls": "폴더 안의 파일과 폴더 이름을 보여 준다.",
+        "cd": "작업할 폴더를 바꾼다.",
+        "~": "내 계정의 홈 폴더를 뜻한다."
+      },
+      "steps": [
+        "Ctrl+Alt+T로 터미널을 연다. 붙여넣기는 Ctrl+Shift+V다.",
+        "cd ~로 홈으로 이동하고 pwd로 주소를 읽는다.",
+        "mkdir -p로 연습 폴더를 만들고 그 안으로 들어간다.",
+        "pwd로 끝부분이 isaac-practice인지 확인하고 cd ..으로 한 단계 올라간다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom pathlib import Path\nfolder = Path.home() / \"isaac-practice\"\nprint(folder, \"폴더가 있나요?\", folder.is_dir())"
+      ],
+      "commands": [
+        "cd ~\npwd\nls\nmkdir -p ~/isaac-practice\ncd ~/isaac-practice\npwd\ncd ..\nls -ld isaac-practice"
+      ],
+      "practiceNote": "터미널이 처음이면 이 강의부터 보세요. mkdir -p는 폴더가 이미 있으면 그대로 둡니다. 아래 실습은 Isaac Study에서 따로 만든 연습입니다. Ubuntu 터미널에서 맨 아래 명령을 한 줄씩 따라 하세요. Python은 선택 사항입니다."
+    },
+    {
+      "id": "yt-mKBEzAxTMxc",
+      "order": 3,
+      "label": "준비 3",
+      "category": "Ubuntu 기초",
+      "tags": [
+        "우분투",
+        "Ubuntu 24.04",
+        "Linux",
+        "리눅스",
+        "터미널",
+        "자동 완성과 명령 기록"
+      ],
+      "videoId": "mKBEzAxTMxc",
+      "title": "[우분투 리눅스 기초 강의] 13강. 필수 개념과 명령어 ③ | 런레벨, 자동 완성과 히스토리",
+      "author": "한빛미디어",
+      "published": "2024-11-18T02:00:49-08:00",
+      "duration": 729,
+      "links": [
+        [
+          "한빛미디어 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=mKBEzAxTMxc"
+        ],
+        [
+          "06:40부터 보기 · 자동 완성과 명령 기록",
+          "https://www.youtube.com/watch?v=mKBEzAxTMxc&t=400s"
+        ],
+        [
+          "한빛미디어 · 우분투 리눅스 기초 전체 강의",
+          "https://www.youtube.com/playlist?list=PLVsNizTWUw7HAcyW6bma7trGJfiTSDA44"
+        ],
+        [
+          "Ubuntu 공식 터미널 입문서 (영문)",
+          "https://ubuntu.com/tutorials/command-line-for-beginners"
+        ]
+      ],
+      "prep": true,
+      "topic": "자동 완성과 명령 기록",
+      "summarySource": "한빛미디어 · Ubuntu 24.04 LTS 강의 공개 설명 기준",
+      "summary": "긴 경로를 매번 입력하는 수고를 줄인다. 06:40부터 자동 완성과 명령 기록을 먼저 익히면 Isaac Sim의 긴 파일 이름을 입력할 때 오타를 줄일 수 있다.",
+      "terms": {
+        "Tab": "입력 중인 이름의 나머지 부분이나 후보를 보여 준다.",
+        "히스토리": "셸에서 실행했던 명령 기록이다.",
+        "셸": "터미널에서 명령을 해석하고 실행하는 프로그램이다."
+      },
+      "steps": [
+        "아래 명령으로 연습 폴더를 준비한다.",
+        "새 줄에 cd ~/isaac-pr까지만 입력하고 Tab을 누른다.",
+        "완성된 경로를 확인한 뒤 Enter를 누르고 pwd를 실행한다.",
+        "위쪽 화살표로 이전 명령을 불러와 확인한 뒤 다시 실행한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nnames = [\"isaac-practice\", \"isaacsim\", \"Pictures\"]\nprint([s for s in names if s.startswith(\"isaac-pr\")])"
+      ],
+      "commands": [
+        "mkdir -p ~/isaac-practice\nls -d ~/isaac-pr*"
+      ],
+      "practiceNote": "시스템 시작 설정을 바꾸는 앞부분은 건너뛰어도 됩니다. 화살표로 가져온 명령은 Enter 전에 읽어 보세요. 아래 실습은 Isaac Study에서 따로 만든 연습입니다. Ubuntu 터미널에서 맨 아래 명령을 한 줄씩 따라 하세요. Python은 선택 사항입니다."
+    },
+    {
+      "id": "yt-GQxgP46nqzo",
+      "order": 4,
+      "label": "준비 4",
+      "category": "Ubuntu 기초",
+      "tags": [
+        "우분투",
+        "Ubuntu 24.04",
+        "Linux",
+        "리눅스",
+        "터미널",
+        "편집기와 vi"
+      ],
+      "videoId": "GQxgP46nqzo",
+      "title": "[우분투 리눅스 기초 강의] 14강. 필수 개념과 명령어 ④ | 에디터 사용법",
+      "author": "한빛미디어",
+      "published": "2024-11-19T02:00:25-08:00",
+      "duration": 892,
+      "links": [
+        [
+          "한빛미디어 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=GQxgP46nqzo"
+        ],
+        [
+          "00:37부터 보기 · 편집기와 vi",
+          "https://www.youtube.com/watch?v=GQxgP46nqzo&t=37s"
+        ],
+        [
+          "한빛미디어 · 우분투 리눅스 기초 전체 강의",
+          "https://www.youtube.com/playlist?list=PLVsNizTWUw7HAcyW6bma7trGJfiTSDA44"
+        ],
+        [
+          "Ubuntu 공식 터미널 입문서 (영문)",
+          "https://ubuntu.com/tutorials/command-line-for-beginners"
+        ]
+      ],
+      "prep": true,
+      "topic": "편집기와 vi",
+      "summarySource": "한빛미디어 · Ubuntu 24.04 LTS 강의 공개 설명 기준",
+      "summary": "리눅스 편집기에서 텍스트를 입력하고 저장하는 법을 다룬다. vi의 모드 전환과 도움말 사용법을 익혀 실습 파일을 열었을 때 빠져나오는 법도 연습한다.",
+      "terms": {
+        "vi": "터미널에서 실행하는 텍스트 편집기다.",
+        "일반 모드": "이동과 편집 명령을 받는 상태다. Esc로 돌아온다.",
+        "입력 모드": "i를 누른 뒤 글자를 입력하는 상태다."
+      },
+      "steps": [
+        "첫 세 명령으로 연습 폴더의 새 임시 파일을 연다.",
+        "i를 누르고 Hello Ubuntu를 입력한다.",
+        "Esc를 누른 뒤 :wq를 입력하고 Enter로 저장하고 닫는다.",
+        "터미널로 돌아와 마지막 줄로 저장 결과를 확인한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nmessage = \"Hello Ubuntu\"\nprint(message, \"문자 수\", len(message))"
+      ],
+      "commands": [
+        "mkdir -p ~/isaac-practice\nfile=$(mktemp ~/isaac-practice/note.XXXXXX)\nvi \"$file\"\ncat \"$file\""
+      ],
+      "practiceNote": "vi가 열린 뒤에는 저장하고 종료할 때까지 다음 터미널 명령을 입력하지 마세요. 변경을 버리고 닫으려면 Esc 후 :q!와 Enter를 누릅니다. 아래 실습은 Isaac Study에서 따로 만든 연습입니다. Ubuntu 터미널에서 맨 아래 명령을 한 줄씩 따라 하세요. Python은 선택 사항입니다."
+    },
+    {
+      "id": "yt-K4LZoOINMHY",
+      "order": 5,
+      "label": "준비 5",
+      "category": "Ubuntu 기초",
+      "tags": [
+        "우분투",
+        "Ubuntu 24.04",
+        "Linux",
+        "리눅스",
+        "터미널",
+        "파일 권한과 소유자"
+      ],
+      "videoId": "K4LZoOINMHY",
+      "title": "[우분투 리눅스 기초 강의] 17강. 필수 개념과 명령어 ⑦ | 파일의 허가권과 소유권",
+      "author": "한빛미디어",
+      "published": "2024-11-22T02:00:16-08:00",
+      "duration": 801,
+      "links": [
+        [
+          "한빛미디어 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=K4LZoOINMHY"
+        ],
+        [
+          "04:27부터 보기 · 파일 권한과 소유자",
+          "https://www.youtube.com/watch?v=K4LZoOINMHY&t=267s"
+        ],
+        [
+          "한빛미디어 · 우분투 리눅스 기초 전체 강의",
+          "https://www.youtube.com/playlist?list=PLVsNizTWUw7HAcyW6bma7trGJfiTSDA44"
+        ],
+        [
+          "Ubuntu 공식 터미널 입문서 (영문)",
+          "https://ubuntu.com/tutorials/command-line-for-beginners"
+        ]
+      ],
+      "prep": true,
+      "topic": "파일 권한과 소유자",
+      "summarySource": "한빛미디어 · Ubuntu 24.04 LTS 강의 공개 설명 기준",
+      "summary": "파일을 누가 읽고 쓰고 실행할 수 있는지 알아본다. 실습 스크립트가 열리지만 실행되지 않을 때 먼저 경로, 소유자, 실행 권한을 확인하는 습관을 들인다.",
+      "terms": {
+        "소유자": "파일의 주인으로 지정된 계정이다.",
+        "r·w·x": "각각 읽기, 쓰기, 실행 권한을 나타낸다.",
+        "권한 묶음": "소유자, 그룹, 그 밖의 사용자 순으로 세 칸씩 표시한다."
+      },
+      "steps": [
+        "whoami로 현재 사용자 이름을 확인한다.",
+        "ls -l로 시스템 파일과 실행 프로그램의 권한을 비교한다.",
+        "첫 글자 뒤의 아홉 글자를 세 묶음으로 나눈다.",
+        "내 계정에 적용되는 묶음과 x 유무를 메모한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nbits = \"rwxr-xr--\"\nfor i, label in enumerate([\"소유자\", \"그룹\", \"그 외\"]):\n    print(label, bits[3*i:3*i+3])"
+      ],
+      "commands": [
+        "whoami\nls -l /etc/passwd /usr/bin/ls\nls -ld ~"
+      ],
+      "practiceNote": "권한을 바꾸지 않고 조회만 합니다. 폴더의 x는 안으로 들어갈 수 있다는 의미입니다. 아래 실습은 Isaac Study에서 따로 만든 연습입니다. Ubuntu 터미널에서 맨 아래 명령을 한 줄씩 따라 하세요. Python은 선택 사항입니다."
+    },
+    {
+      "id": "yt-wSi4Q2rAbzk",
+      "order": 6,
+      "label": "준비 6",
+      "category": "Ubuntu 기초",
+      "tags": [
+        "우분투",
+        "Ubuntu 24.04",
+        "Linux",
+        "리눅스",
+        "터미널",
+        "apt와 패키지 관리"
+      ],
+      "videoId": "wSi4Q2rAbzk",
+      "title": "[우분투 리눅스 기초 강의] 20강. 필수 개념과 명령어 ⑩ | 편리한 패키지 설치 명령 apt",
+      "author": "한빛미디어",
+      "published": "2024-11-25T02:02:00-08:00",
+      "duration": 1218,
+      "links": [
+        [
+          "한빛미디어 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=wSi4Q2rAbzk"
+        ],
+        [
+          "02:42부터 보기 · apt와 패키지 관리",
+          "https://www.youtube.com/watch?v=wSi4Q2rAbzk&t=162s"
+        ],
+        [
+          "한빛미디어 · 우분투 리눅스 기초 전체 강의",
+          "https://www.youtube.com/playlist?list=PLVsNizTWUw7HAcyW6bma7trGJfiTSDA44"
+        ],
+        [
+          "Ubuntu 공식 터미널 입문서 (영문)",
+          "https://ubuntu.com/tutorials/command-line-for-beginners"
+        ]
+      ],
+      "prep": true,
+      "topic": "apt와 패키지 관리",
+      "summarySource": "한빛미디어 · Ubuntu 24.04 LTS 강의 공개 설명 기준",
+      "summary": "Ubuntu에서 프로그램을 패키지로 관리하는 방식과 apt의 기본 사용법을 살펴본다. 핑크랩 설치 명령을 실행하기 전에 설치 여부와 후보 버전을 읽어 본다.",
+      "terms": {
+        "패키지": "설치에 필요한 파일과 정보를 묶은 단위다.",
+        "저장소": "패키지와 버전 목록을 제공하는 곳이다.",
+        "apt": "Ubuntu에서 패키지를 조회하고 설치하거나 갱신하는 도구다.",
+        "sudo": "허용된 작업을 관리자 등 다른 사용자의 권한으로 실행한다."
+      },
+      "steps": [
+        "터미널에서 git 명령의 위치를 확인한다.",
+        "apt로 git의 설치 버전과 후보 버전을 비교한다.",
+        "모의 설치 결과에서 추가로 필요한 패키지가 있는지 읽는다.",
+        "이미 설치되어 있는 경우와 새로 설치가 필요한 경우의 차이를 메모한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom shutil import which\nprint(\"Git 위치\", which(\"git\") or \"명령을 찾지 못했어요\")"
+      ],
+      "commands": [
+        "command -v git\napt policy git\napt-get -s install git"
+      ],
+      "practiceNote": "여기서 -s는 설치를 미리 계산하는 옵션입니다. 관리자 권한이나 실제 패키지 변경 없이 진행합니다. 아래 실습은 Isaac Study에서 따로 만든 연습입니다. Ubuntu 터미널에서 맨 아래 명령을 한 줄씩 따라 하세요. Python은 선택 사항입니다."
+    },
+    {
+      "id": "yt-f2mUY_jEkUc",
+      "order": 7,
+      "label": "준비 7",
+      "category": "Ubuntu 기초",
+      "tags": [
+        "우분투",
+        "Ubuntu 24.04",
+        "Linux",
+        "리눅스",
+        "터미널",
+        "파일 찾기와 압축"
+      ],
+      "videoId": "f2mUY_jEkUc",
+      "title": "[우분투 리눅스 기초 강의] 21강. 필수 개념과 명령어 ⑪ | 파일 압축과 찾기, 시스템 설정",
+      "author": "한빛미디어",
+      "published": "2024-11-26T02:00:40-08:00",
+      "duration": 543,
+      "links": [
+        [
+          "한빛미디어 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=f2mUY_jEkUc"
+        ],
+        [
+          "05:22부터 보기 · 파일 찾기와 압축",
+          "https://www.youtube.com/watch?v=f2mUY_jEkUc&t=322s"
+        ],
+        [
+          "한빛미디어 · 우분투 리눅스 기초 전체 강의",
+          "https://www.youtube.com/playlist?list=PLVsNizTWUw7HAcyW6bma7trGJfiTSDA44"
+        ],
+        [
+          "Ubuntu 공식 터미널 입문서 (영문)",
+          "https://ubuntu.com/tutorials/command-line-for-beginners"
+        ]
+      ],
+      "prep": true,
+      "topic": "파일 찾기와 압축",
+      "summarySource": "한빛미디어 · Ubuntu 24.04 LTS 강의 공개 설명 기준",
+      "summary": "묶음 파일과 압축의 차이, 파일 위치 검색을 배운다. 실습 저장소를 내려받은 뒤 어느 폴더에서 README와 스크립트를 찾아야 하는지 확인해 본다.",
+      "terms": {
+        "find": "지정한 폴더 아래에서 조건에 맞는 파일을 찾는다.",
+        "경로": "폴더나 파일이 있는 위치를 나타낸다.",
+        "tar": "여러 파일을 한 묶음으로 만드는 도구다.",
+        ".gz": "gzip으로 압축한 파일에 흔히 쓰는 확장자다."
+      },
+      "steps": [
+        "이전 실습의 연습 폴더를 준비한다.",
+        "find로 만든 메모 파일을 찾아 경로를 읽는다.",
+        "강의 저장소가 있다면 README 위치를 확인한다.",
+        "목록에서 01_install 폴더를 찾고 Isaac Sim 1강으로 이동한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom pathlib import Path\nfolder = Path.home()/\"nvidia-dli-lecture\"\nfor doc in sorted(folder.glob(\"*/README.md\"))[:3]:\n    print(doc)"
+      ],
+      "commands": [
+        "mkdir -p ~/isaac-practice\nfind ~/isaac-practice -name \"note.*\"\nif [ -d ~/nvidia-dli-lecture ]; then find ~/nvidia-dli-lecture -maxdepth 2 -name README.md | sort | head; fi"
+      ],
+      "practiceNote": "아직 파일을 만들지 않았거나 강의 저장소를 받기 전이라면 검색 결과가 비어 있어도 정상입니다. 아래 실습은 Isaac Study에서 따로 만든 연습입니다. Ubuntu 터미널에서 맨 아래 명령을 한 줄씩 따라 하세요. Python은 선택 사항입니다."
+    },
     {
       "id": "course-01",
       "number": 1,
@@ -801,12 +1219,64 @@
       ]
     },
     {
+      "id": "yt-f30Hv1h8SjQ",
+      "order": 111,
+      "label": "11-1강",
+      "category": "URDF",
+      "tags": [
+        "URDF",
+        "xacro",
+        "Pinky Pro",
+        "로봇 모델링"
+      ],
+      "videoId": "f30Hv1h8SjQ",
+      "title": "pinky.urdf.xacro 코드 읽기 — 실제 로봇의 URDF는 xacro로 만든다 | 핑크랩 Isaac Sim 강좌 11-1",
+      "author": "핑크랩 PinkLAB",
+      "published": "2026-12-15T21:00:22-08:00",
+      "duration": 324,
+      "links": [
+        [
+          "핑크랩 PinkLAB 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=f30Hv1h8SjQ"
+        ],
+        [
+          "핑크랩 11강 · Xacro 코드 읽기",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/11_pinky_import/README.md"
+        ],
+        [
+          "실습 소스 · prepare_pinky.sh",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/11_pinky_import/prepare_pinky.sh"
+        ]
+      ],
+      "summarySource": "핑크랩 YouTube 공개 설명과 11강 실습 자료를 바탕으로 정리",
+      "summary": "실제 Pinky Pro 모델이 여러 Xacro 파일에서 하나의 URDF로 만들어지는 과정을 따라간다. 공통 부품을 불러오는 부분과 인수에 따라 달라지는 부분을 나눠 읽는다.",
+      "terms": {
+        "Xacro": "XML 매크로로 로봇 모델을 작성하는 도구다.",
+        "include": "다른 파일에 있는 정의를 불러온다.",
+        "arg": "변환할 때 값을 받을 수 있는 인수다.",
+        "매크로": "반복되는 부품 구조를 이름과 인수로 재사용하는 단위다."
+      },
+      "steps": [
+        "11강의 준비 작업을 마친다.",
+        "robot.urdf.xacro에서 불러오는 파일을 찾는다.",
+        "pinky.urdf.xacro에서 매크로와 조건, 계산식을 확인한다.",
+        "생성된 URDF를 열어 링크 18개와 관절 17개가 나오는지 대조한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom pathlib import Path\nimport xml.etree.ElementTree as ET\np = Path.home()/\"nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf\"\nif p.exists():\n    robot = ET.parse(p).getroot()\n    print(len(robot.findall(\"link\")), len(robot.findall(\"joint\")))\nelse:\n    print(\"11강의 모델 준비 단계를 먼저 진행하세요.\")"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\nls work/pinky_description/urdf\ngrep -c \"<link\" work/pinky_description/urdf/pinky.urdf\n~/isaacsim/python.sh 11_pinky_import/import_pinky.py --read-only"
+      ],
+      "practiceNote": "11강에서 모델을 생성한 Ubuntu PC에서 확인하세요. Python 예제는 생성된 파일을 읽기만 합니다."
+    },
+    {
       "id": "course-12",
       "number": 12,
       "order": 120,
       "category": "센서 및 카메라",
       "title": "Pinky Pro에 센서 구성",
-      "summary": "라이다와 영상, 거리, 관성 센서를 구성한다.",
+      "summary": "Pinky Pro에 장착한 라이다, 카메라, 초음파, IMU가 각각 무엇을 측정하는지 살펴본다. 같은 위치의 벽에서 충돌 설정만 바꿔 화면에 보이는 물체와 거리 센서가 감지하는 물체를 비교한다.",
       "tags": [
         "LiDAR",
         "카메라",
@@ -814,6 +1284,14 @@
         "IMU"
       ],
       "links": [
+        [
+          "핑크랩 12강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/12_pinky_sensors/README.md"
+        ],
+        [
+          "실습 소스 · pinky_sensors.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/12_pinky_sensors/pinky_sensors.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/12_pinky_sensors"
@@ -823,7 +1301,27 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 12강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "LiDAR": "여러 방향으로 광선을 보내 장애물까지의 거리를 측정한다.",
+        "Collider": "물리 엔진이 접촉이나 광선 충돌을 계산할 때 쓰는 형상이다.",
+        "IMU": "회전 속도와 가속도 등을 측정하는 관성 센서다.",
+        "초음파 센서": "정면의 가까운 물체까지 거리를 재는 데 쓴다."
+      },
+      "steps": [
+        "11강에서 준비한 로봇에 센서가 달린 위치를 확인한다.",
+        "기본 실행 결과에서 센서별 단위와 전방 거리를 기록한다.",
+        "벽 위치를 0.5 m로 지정한 결과와 기본값을 비교한다.",
+        "장애물 물리를 끄고 거리값과 카메라 화면 중 어느 쪽이 달라지는지 확인한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom math import isfinite\nscan = [float(\"inf\"), 0.08, 0.51, 1.25]  # m\nvalid = [d for d in scan if isfinite(d) and d >= 0.15]\nprint(\"가장 가까운 유효 거리(m)\", min(valid, default=None))"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 12_pinky_sensors/pinky_sensors.py",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 12_pinky_sensors/pinky_sensors.py --wall 0.5\n~/isaacsim/python.sh 12_pinky_sensors/pinky_sensors.py --no-obstacle-physics"
+      ],
+      "practiceNote": "11강의 모델 준비가 필요합니다. 같은 조건으로 한 번씩 실행해 결과를 비교하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-13",
@@ -831,12 +1329,20 @@
       "order": 130,
       "category": "로봇 모델링",
       "title": "Pinky Pro의 화면과 표시등",
-      "summary": "로봇의 표정 화면과 LED를 가상 모델에 반영한다.",
+      "summary": "LCD에는 표정 이미지를 입히고 LED에는 빛을 내는 색을 지정한다. 두 재질을 따로 바꾸면서 이미지 경로 문제와 밝기 설정 문제를 구분한다.",
       "tags": [
         "LCD",
         "LED"
       ],
       "links": [
+        [
+          "핑크랩 13강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/13_pinky_lcd_led/README.md"
+        ],
+        [
+          "실습 소스 · pinky_face_led.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/13_pinky_lcd_led/pinky_face_led.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/13_pinky_lcd_led"
@@ -846,7 +1352,26 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 13강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "텍스처": "표면에 입히는 이미지다.",
+        "Material": "표면의 색이나 빛 반응을 정하는 재질이다.",
+        "Emissive Color": "재질이 스스로 내는 빛의 색이다.",
+        "RGB": "빨강·초록·파랑의 세 성분으로 색을 지정한다."
+      },
+      "steps": [
+        "LCD 화면과 램프의 재질이 연결된 경로를 각각 찾는다.",
+        "happy 표정과 빨간색 LED를 지정해 실행한다.",
+        "RGB를 모두 0으로 설정한 뒤 LED만 꺼지는지 살핀다.",
+        "표정 순환 모드에서 이미지 누락 여부를 확인한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nrgb = (255, 128, 0)\nnormalized = [round(x / 255, 3) for x in rgb]\nprint(\"--led\", *normalized)"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 13_pinky_lcd_led/pinky_face_led.py --face happy --led 1 0 0\n~/isaacsim/python.sh 13_pinky_lcd_led/pinky_face_led.py --led 0 0 0\n~/isaacsim/python.sh 13_pinky_lcd_led/pinky_face_led.py --show"
+      ],
+      "practiceNote": "LED 인수는 0~1 범위입니다. 창을 여는 마지막 명령은 그래픽 환경에서 실행하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-14",
@@ -854,12 +1379,20 @@
       "order": 140,
       "category": "ROS 2 연동",
       "title": "Pinky Pro를 원격 조종하기",
-      "summary": "ROS 2 속도 명령을 받아 로봇을 조종한다.",
+      "summary": "ROS 2에서 속도 명령을 보내 시뮬레이터 속 Pinky Pro를 움직인다. 전진과 회전에 쓰는 값이 다르다는 점을 확인하고 키보드 조종으로 연결한다.",
       "tags": [
         "cmd_vel",
         "teleop"
       ],
       "links": [
+        [
+          "핑크랩 14강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/14_pinky_ros2/README.md"
+        ],
+        [
+          "실습 소스 · pinky_ros2.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/14_pinky_ros2/pinky_ros2.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/14_pinky_ros2"
@@ -873,7 +1406,28 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 14강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "토픽": "메시지를 주고받는 이름 있는 통로다.",
+        "Twist": "직선 속도와 회전 속도를 담는 메시지다.",
+        "/cmd_vel": "로봇이 목표 속도를 전달받는 토픽이다.",
+        "teleop": "사람이 키보드 등으로 원격 조종하는 방식이다."
+      },
+      "steps": [
+        "터미널 A에서 시뮬레이션을 시작한다.",
+        "B에서 /cmd_vel과 메시지 형식을 확인한다.",
+        "키보드 조종으로 직진과 제자리 회전을 구분해 본다.",
+        "조종을 멈추고 모든 성분이 0인 메시지를 한 번 보낸다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom math import degrees\nv, omega, seconds = 0.1, 0.5, 2\nprint(\"이동한 호의 길이(m)\", v * seconds)\nprint(\"방향 변화(도)\", round(degrees(omega * seconds), 1))"
+      ],
+      "commands": [
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 14_pinky_ros2/pinky_ros2.py",
+        "source /opt/ros/jazzy/setup.bash\nros2 topic list -t\nros2 run teleop_twist_keyboard teleop_twist_keyboard",
+        "source /opt/ros/jazzy/setup.bash\nros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist \"{}\""
+      ],
+      "practiceNote": "ROS 2 Jazzy에서 실물 로봇과 분리된 시뮬레이션을 사용하세요. B의 조종을 종료한 뒤 마지막 명령으로 정지를 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-15",
@@ -881,12 +1435,20 @@
       "order": 150,
       "category": "ROS 2 연동",
       "title": "Pinky Pro의 센서와 좌표 전달",
-      "summary": "센서 토픽과 좌표 변환을 외부에 전달한다.",
+      "summary": "ROS 2에서 라이다, 카메라, IMU와 주행 추정값을 읽는다. 센서가 로봇의 어디에 있는지 알려 주는 좌표 변환을 연결해 RViz에서 관측 위치를 확인한다.",
       "tags": [
         "TF",
         "RViz2"
       ],
       "links": [
+        [
+          "핑크랩 15강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/15_pinky_ros2_topics/README.md"
+        ],
+        [
+          "실습 소스 · pinky_ros2.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/14_pinky_ros2/pinky_ros2.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/15_pinky_ros2_topics"
@@ -900,7 +1462,29 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 15강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "TF": "시간에 따라 여러 좌표계 사이의 위치와 방향을 연결한다.",
+        "odom": "출발점을 기준으로 주행을 추정하는 좌표계다.",
+        "robot_state_publisher": "로봇 모델과 관절 상태로 링크 간 변환을 발행한다.",
+        "주기": "연속한 두 측정 사이의 시간이다."
+      },
+      "steps": [
+        "시뮬레이터를 켜고 별도 터미널에서 토픽 이름과 형식을 읽는다.",
+        "센서별 메시지를 한 번씩 받아 frame_id를 기록한다.",
+        "로봇 모델로 좌표 변환 발행기를 실행한다.",
+        "odom에서 라이다까지 변환이 이어지는지 확인한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\ntimes = [0.0, 0.1, 0.2, 0.3]  # 초 단위 시각\nhz = (len(times) - 1) / (times[-1] - times[0])\nprint(\"평균 발행 빈도(Hz)\", round(hz, 2))"
+      ],
+      "commands": [
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 14_pinky_ros2/pinky_ros2.py",
+        "source /opt/ros/jazzy/setup.bash\nros2 topic list -t\nros2 topic echo /odom --once\nros2 topic echo /scan --once\nros2 topic echo /imu --once\nros2 topic echo /camera/image_raw --once --no-arr",
+        "source /opt/ros/jazzy/setup.bash\nros2 run robot_state_publisher robot_state_publisher --ros-args -p use_sim_time:=true \\\n    -p robot_description:=\"$(cat ~/nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf)\"",
+        "source /opt/ros/jazzy/setup.bash\nros2 run tf2_ros tf2_echo odom rplidar_link --ros-args -p use_sim_time:=true"
+      ],
+      "practiceNote": "각 명령 묶음은 새 터미널에서 실행하세요. 발행기를 유지한 채 마지막 출력에서 센서 위치를 확인합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-16",
@@ -908,11 +1492,19 @@
       "order": 160,
       "category": "시뮬레이션 실습",
       "title": "코드로 핑크시티 구성",
-      "summary": "Pinky Pro가 주행할 축소 도시를 만든다.",
+      "summary": "코드로 가로·세로 3 m인 핑크시티를 만들고 USD로 저장한다. 주행할 길과 장애물을 살핀 뒤 로봇을 올려 다음 지도 제작 실습에 쓸 경로를 정한다.",
       "tags": [
         "PinkCity"
       ],
       "links": [
+        [
+          "핑크랩 16강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/16_pink_city/README.md"
+        ],
+        [
+          "실습 소스 · pink_city.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/16_pink_city/pink_city.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/16_pink_city"
@@ -922,7 +1514,26 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 16강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "프로시저 생성": "배치 규칙을 코드로 작성해 장면을 만드는 방법이다.",
+        "USD": "장면의 구조와 속성을 기록하고 조합하는 형식이다.",
+        "월드 좌표": "장면 전체에서 공유하는 위치 기준이다."
+      },
+      "steps": [
+        "도시 생성 스크립트로 USD를 저장한다.",
+        "도시만 열어 도로가 이어지는 지점과 경계를 찾는다.",
+        "로봇이 있는 모드에서 W·A·S·D로 한 바퀴 운전한다.",
+        "라이다로 다시 관찰할 수 있는 출발 지점을 표시한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\n# 3 m 정사각형 도시를 5 cm 격자로 나누면\nside = round(3 / 0.05)\nprint(\"한 변의 칸 수\", side, \"전체 칸 수\", side ** 2)"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 16_pink_city/pink_city.py --save work/pink_city/pink_city.usd",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 16_pink_city/pink_city.py --gui            # 도시만\n~/isaacsim/python.sh 16_pink_city/pink_city.py --robot --gui    # Pinky Pro 를 올려 W A S D 로 운전"
+      ],
+      "practiceNote": "도시 보기 창을 닫은 뒤 로봇 모드를 시작하세요. 격자 크기는 복습용 가정입니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-17",
@@ -930,12 +1541,24 @@
       "order": 170,
       "category": "ROS 2 연동",
       "title": "핑크시티 지도 작성",
-      "summary": "로봇이 이동하는 공간의 지도를 만든다.",
+      "summary": "핑크시티에서 이동하면서 라이다와 이동 추정값으로 지도를 만든다. 처음 본 장소에 다시 돌아와 벽이 어긋나지 않는지 점검하고 다음 강의에서 읽을 지도를 저장한다.",
       "tags": [
         "SLAM",
         "slam_toolbox"
       ],
       "links": [
+        [
+          "핑크랩 17강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/17_pinky_slam/README.md"
+        ],
+        [
+          "실습 소스 · pink_city.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/16_pink_city/pink_city.py"
+        ],
+        [
+          "실습 소스 · mapper_params.yaml",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/17_pinky_slam/mapper_params.yaml"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/17_pinky_slam"
@@ -949,7 +1572,28 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 17강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "SLAM": "자기 위치와 주변 지도를 함께 추정한다.",
+        "점유 격자": "공간을 칸으로 나누어 장애물 유무와 미관측 영역을 표시한다.",
+        "use_sim_time": "시뮬레이터의 시계를 기준으로 시간을 맞추는 설정이다."
+      },
+      "steps": [
+        "시뮬레이터와 로봇 좌표 변환 발행기를 먼저 켠다.",
+        "slam_toolbox를 시뮬레이션 시간으로 시작한다.",
+        "README의 RViz 설정과 키보드 조종으로 길을 따라 천천히 이동한다.",
+        "출발점에 돌아와 지도를 저장하고 YAML과 지도 이미지가 함께 있는지 확인한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\ncells = [-1, 0, 0, 100, -1, 0]  # -1은 미관측\nseen = sum(x >= 0 for x in cells)\nprint(f\"관측한 면적 {seen / len(cells):.1%}\")"
+      ],
+      "commands": [
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 16_pink_city/pink_city.py --ros2 --gui",
+        "source /opt/ros/jazzy/setup.bash\nros2 run robot_state_publisher robot_state_publisher --ros-args -p use_sim_time:=true \\\n    -p robot_description:=\"$(cat ~/nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf)\"",
+        "source /opt/ros/jazzy/setup.bash\nros2 launch slam_toolbox online_async_launch.py \\\n    slam_params_file:=$HOME/nvidia-dli-lecture/17_pinky_slam/mapper_params.yaml use_sim_time:=true",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\n# 지도를 완성한 뒤 실행\nros2 run nav2_map_server map_saver_cli -f ~/nvidia-dli-lecture/work/pink_city/pink_city_map --ros-args -p use_sim_time:=true"
+      ],
+      "practiceNote": "앞의 세 묶음은 서로 다른 터미널에 두세요. 이미 저장한 지도가 있다면 마지막 명령에서 파일 이름을 바꾸세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-18",
@@ -957,12 +1601,24 @@
       "order": 180,
       "category": "ROS 2 연동",
       "title": "지도 위에서 목적지로 주행",
-      "summary": "위치 추정과 내비게이션으로 목표 지점에 접근한다.",
+      "summary": "17강 지도를 다시 열고 라이다가 본 벽과 지도 벽을 맞춰 현재 위치를 추정한다. RViz에서 목적지를 지정한 뒤 Nav2가 만든 경로와 도착 자세를 확인한다.",
       "tags": [
         "AMCL",
         "Nav2"
       ],
       "links": [
+        [
+          "핑크랩 18강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/18_pinky_nav2/README.md"
+        ],
+        [
+          "실습 소스 · pink_city.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/16_pink_city/pink_city.py"
+        ],
+        [
+          "실습 소스 · nav2_params.yaml",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/18_pinky_nav2/nav2_params.yaml"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/18_pinky_nav2"
@@ -976,7 +1632,27 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 18강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "AMCL": "여러 위치 후보를 센서 측정과 대조하며 로봇 위치를 좁혀 간다.",
+        "Nav2": "ROS 2의 경로 계획과 이동 제어 도구 모음이다.",
+        "초기 자세": "시작할 때 알려 주는 대략적인 위치와 방향이다."
+      },
+      "steps": [
+        "17강의 지도 파일과 Pinky 내비게이션 패키지를 준비한다.",
+        "도시와 좌표 발행기를 실행하고 Nav2를 시작한다.",
+        "RViz에서 초기 자세를 맞춰 라이다 점들이 벽과 겹치는지 확인한다.",
+        "목표 위치와 방향을 지정하고 도착 오차를 기록한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom math import dist\ngoal = (1.0, 0.5)\narrived = (0.97, 0.54)\nprint(\"위치 오차(cm)\", round(dist(goal, arrived) * 100, 1))"
+      ],
+      "commands": [
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 16_pink_city/pink_city.py --ros2 --gui",
+        "source /opt/ros/jazzy/setup.bash\nros2 run robot_state_publisher robot_state_publisher --ros-args -p use_sim_time:=true \\\n    -p robot_description:=\"$(cat ~/nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf)\"",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\nsource ~/pinky_pro/install/setup.bash\nros2 launch pinky_navigation bringup_launch.xml \\\n    map:=$HOME/nvidia-dli-lecture/work/pink_city/pink_city_map.yaml \\\n    params_file:=$HOME/nvidia-dli-lecture/18_pinky_nav2/nav2_params.yaml use_sim_time:=True"
+      ],
+      "practiceNote": "세 묶음을 별도 터미널에서 실행하세요. 17강의 지도 생성 노드는 종료하고 기존 지도를 사용합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-19",
@@ -984,12 +1660,20 @@
       "order": 190,
       "category": "센서 및 카메라",
       "title": "도로 영상과 정답 마스크 수집",
-      "summary": "시뮬레이션에서 도로 인식용 학습 데이터를 모은다.",
+      "summary": "핑크시티의 여러 위치에서 카메라 영상과 픽셀별 정답 마스크를 한 쌍씩 수집한다. 소량의 미리보기로 도로 경계와 중앙선이 정확히 겹치는지 확인한 다음 전체 데이터를 만든다.",
       "tags": [
         "세그먼테이션",
         "마스크"
       ],
       "links": [
+        [
+          "핑크랩 19강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/19_road_dataset/README.md"
+        ],
+        [
+          "실습 소스 · collect_dataset.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/19_road_dataset/collect_dataset.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/19_road_dataset"
@@ -999,7 +1683,26 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 19강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "마스크": "각 픽셀에 분류 번호를 기록한 정답 그림이다.",
+        "클래스": "도로, 중앙선처럼 구분하려는 대상의 종류다.",
+        "합성 데이터": "시뮬레이터에서 장면과 정답을 함께 생성한 자료다."
+      },
+      "steps": [
+        "별도 폴더에 20장만 시험 수집한다.",
+        "preview 폴더에서 그림자와 차선 경계를 확대해 본다.",
+        "이상한 쌍이 없다면 기본 설정으로 400장을 만든다.",
+        "영상과 마스크의 대응이 빠진 번호가 없는지 확인한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nimages = {\"001\", \"002\", \"003\"}\nmasks = {\"001\", \"003\"}\nprint(\"정답이 없는 영상 번호\", sorted(images - masks))"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 19_road_dataset/collect_dataset.py --count 20 --out work/road_dataset_test",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 19_road_dataset/collect_dataset.py"
+      ],
+      "practiceNote": "첫 번째 결과를 work/road_dataset_test/preview에서 확인한 뒤 본 수집을 시작하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-20",
@@ -1007,11 +1710,23 @@
       "order": 200,
       "category": "시뮬레이션 실습",
       "title": "도로 영역 분할 모델 훈련",
-      "summary": "수집 데이터로 도로와 배경을 나누는 모델을 학습한다.",
+      "summary": "19강 자료로 영상의 각 픽셀을 다섯 종류로 구분하는 모델을 학습한다. PyTorch에서 만든 모델을 ONNX로 저장하고 별도 프로그램에서 읽어 주행 노드에 전달할 준비를 한다.",
       "tags": [
         "세그먼테이션"
       ],
       "links": [
+        [
+          "핑크랩 20강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/20_road_segmentation/README.md"
+        ],
+        [
+          "실습 소스 · train.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/20_road_segmentation/train.py"
+        ],
+        [
+          "실습 소스 · check_onnx.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/20_road_segmentation/check_onnx.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/20_road_segmentation"
@@ -1021,7 +1736,27 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 20강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "세그먼테이션": "이미지의 각 위치에 클래스를 붙이는 작업이다.",
+        "PyTorch": "텐서 연산과 모델 학습을 지원하는 도구다.",
+        "ONNX": "학습한 모델을 다른 실행 환경에 전달할 때 쓰는 형식이다."
+      },
+      "steps": [
+        "19강 데이터와 PyTorch의 GPU 사용 가능 여부를 확인한다.",
+        "README의 ONNX 관련 패키지를 준비하고 학습을 실행한다.",
+        "검증 결과에서 도로와 중앙선 경계가 구분되는지 확인한다.",
+        "저장한 모델을 검사 스크립트로 읽는다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\n# 도로 하나에 대한 예측과 정답의 겹침 정도\ntruth = {1, 2, 3, 4}\nprediction = {2, 3, 4, 5}\nprint(\"IoU\", len(truth & prediction) / len(truth | prediction))"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh -c \"import torch; print(torch.__version__, torch.cuda.is_available())\"",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 20_road_segmentation/train.py",
+        "cd ~/nvidia-dli-lecture\npython3 20_road_segmentation/check_onnx.py"
+      ],
+      "practiceNote": "학습은 Isaac Sim의 Python을, 마지막 검사는 시스템 python3를 사용합니다. 환경별 의존성을 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-21",
@@ -1029,12 +1764,24 @@
       "order": 210,
       "category": "로봇 제어",
       "title": "카메라 기반 차선 추종",
-      "summary": "분할 결과를 주행 제어에 활용한다.",
+      "summary": "ONNX 모델의 도로 분할 결과에서 오른쪽 차로의 목표 지점을 찾는다. 화면 중심에 대한 치우침을 회전 명령으로 바꾸고 디버그 영상으로 코너에서의 반응을 살핀다.",
       "tags": [
         "카메라",
         "차선 추종"
       ],
       "links": [
+        [
+          "핑크랩 21강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/21_lane_follow/README.md"
+        ],
+        [
+          "실습 소스 · pink_city.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/16_pink_city/pink_city.py"
+        ],
+        [
+          "실습 소스 · lane_follow.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/21_lane_follow/lane_follow.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/21_lane_follow"
@@ -1044,7 +1791,27 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 21강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "추론": "학습된 모델로 새 영상의 결과를 계산한다.",
+        "횡방향 오차": "목표 지점이 기준선에서 좌우로 벗어난 양이다.",
+        "피드백 제어": "현재 오차를 다시 입력으로 사용해 움직임을 수정한다."
+      },
+      "steps": [
+        "20강의 모델을 준비하고 지정한 시작 자세에서 도시를 연다.",
+        "별도 창에서 /lane/debug를 구독한다.",
+        "차선 추종 노드를 켜고 목표 지점과 진행 방향을 확인한다.",
+        "직선과 교차로에서 오차 변화가 어떻게 다른지 기록한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nwidth, target_x = 640, 400\nerror = (target_x - width / 2) / (width / 2)\nprint(\"중심 대비 상대 오차\", error)\nprint(\"우측\" if error > 0 else \"좌측\" if error < 0 else \"중앙\")"
+      ],
+      "commands": [
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 16_pink_city/pink_city.py --ros2 --gui --hide-lidar --start -1.15 0.5 -90",
+        "source /opt/ros/jazzy/setup.bash\nros2 run rqt_image_view rqt_image_view /lane/debug",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\npython3 ~/nvidia-dli-lecture/21_lane_follow/lane_follow.py"
+      ],
+      "practiceNote": "세 터미널을 순서대로 여세요. 다른 속도 명령 발행기를 먼저 종료해야 제어 결과를 구분할 수 있습니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-22",
@@ -1052,12 +1819,28 @@
       "order": 220,
       "category": "로봇 제어",
       "title": "이름으로 목적지 지정하기",
-      "summary": "장소 이름과 위치 추정을 주행 제어에 결합한다.",
+      "summary": "지도에서 위치를 추정하는 기능과 카메라로 차선을 따라가는 기능을 합친다. 장소 이름으로 경유지를 지정하고 교차로에서 선택한 방향이 목적지와 맞는지 확인한다.",
       "tags": [
         "위치 추정",
         "차선 추종"
       ],
       "links": [
+        [
+          "핑크랩 22강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/22_city_mission/README.md"
+        ],
+        [
+          "실습 소스 · pink_city.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/16_pink_city/pink_city.py"
+        ],
+        [
+          "실습 소스 · nav2_params.yaml",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/18_pinky_nav2/nav2_params.yaml"
+        ],
+        [
+          "실습 소스 · city_driver.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/22_city_mission/city_driver.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/22_city_mission"
@@ -1067,7 +1850,29 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 22강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "경유지": "최종 지점에 가기 전에 거치는 위치다.",
+        "위치 추정": "현재 로봇이 지도 위 어디에 있는지 계산한다.",
+        "차선 추종": "관측한 차선에 따라 진행 방향을 계속 수정한다."
+      },
+      "steps": [
+        "지도와 도로 모델 파일이 모두 있는지 확인한다.",
+        "시뮬레이터, 좌표 변환, 위치 추정 노드를 차례로 실행한다.",
+        "README의 RViz 설정으로 현재 위치를 확인한다.",
+        "핑크랩과 공원을 지정해 실제 방문 순서와 회전 지점을 기록한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nroute = [\"아파트\", \"아카데미\", \"핑크랩\", \"공원\"]\nfor start, end in zip(route, route[1:]):\n    print(start, \"→\", end)"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\nls work/pink_city/pink_city_map.yaml work/road_model/road_seg.onnx",
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 16_pink_city/pink_city.py --ros2 --gui --hide-lidar",
+        "source /opt/ros/jazzy/setup.bash\nros2 run robot_state_publisher robot_state_publisher --ros-args -p use_sim_time:=true \\\n    -p robot_description:=\"$(cat ~/nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf)\"",
+        "source /opt/ros/jazzy/setup.bash\nros2 launch nav2_bringup localization_launch.py \\\n    map:=$HOME/nvidia-dli-lecture/work/pink_city/pink_city_map.yaml \\\n    params_file:=$HOME/nvidia-dli-lecture/18_pinky_nav2/nav2_params.yaml use_sim_time:=True",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\npython3 ~/nvidia-dli-lecture/22_city_mission/city_driver.py 핑크랩 공원"
+      ],
+      "practiceNote": "첫 묶음은 파일 확인용입니다. 이후 묶음은 새 터미널마다 실행하고 21강 단독 노드는 종료하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-23",
@@ -1075,13 +1880,33 @@
       "order": 230,
       "category": "시뮬레이션 실습",
       "title": "Script Editor로 장면 조작",
-      "summary": "SIL과 HIL의 개념을 살펴보고 스크립트로 장면을 다룬다.",
+      "summary": "Isaac Sim의 Script Editor에서 장면을 바꾸고 로봇을 움직인다. USD 속성을 직접 읽는 작업과 실행 중인 물리 객체를 다루는 작업을 분리해 비교한다.",
       "tags": [
         "SIL",
         "HIL",
         "Script Editor"
       ],
       "links": [
+        [
+          "핑크랩 23강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/23_script_editor/README.md"
+        ],
+        [
+          "실습 소스 · 01_usd_api.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/23_script_editor/01_usd_api.py"
+        ],
+        [
+          "실습 소스 · 02_core_api.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/23_script_editor/02_core_api.py"
+        ],
+        [
+          "실습 소스 · 03_drive_pinky.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/23_script_editor/03_drive_pinky.py"
+        ],
+        [
+          "실습 소스 · import_pinky.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/11_pinky_import/import_pinky.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/23_script_editor"
@@ -1091,7 +1916,26 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 23강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "Script Editor": "실행 중인 앱 안에서 Python을 실행하는 편집기다.",
+        "Prim": "USD 장면 경로로 찾을 수 있는 객체다.",
+        "SIL": "시뮬레이션에 제어 소프트웨어를 연결해 시험하는 방식이다.",
+        "HIL": "실제 하드웨어를 시험 루프에 포함하는 방식이다."
+      },
+      "steps": [
+        "01_usd_api.py를 열고 Script Editor에서 대상 경로와 속성을 확인한다.",
+        "02_core_api.py를 실행해 시뮬레이션 상태와 객체의 관계를 살핀다.",
+        "11강 스크립트로 Pinky 장면을 저장하고 GUI에서 연다.",
+        "03_drive_pinky.py의 코드를 편집기에 넣어 재생 상태와 동작을 확인한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom pathlib import PurePosixPath\nprim = PurePosixPath(\"/World/pinky/robot_lamp\")\nprint(\"대상\", prim.name, \"상위 경로\", prim.parent)"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 11_pinky_import/import_pinky.py --wheels 0 0 --seconds 0.5 --save work/pinky_scene.usd"
+      ],
+      "practiceNote": "터미널 명령은 장면 준비용입니다. 01~03 소스는 README에 지정된 장면과 재생 상태에서 Script Editor로 실행하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-24",
@@ -1099,12 +1943,20 @@
       "order": 240,
       "category": "ROS 2 연동",
       "title": "컨테이너에서 Isaac ROS 실행",
-      "summary": "컨테이너 환경에서 사람 영역 분할을 실행한다.",
+      "summary": "Docker 안에서 GPU가 보이는지 확인하고 Isaac ROS의 사람 분할 모델에 녹화된 카메라 데이터를 입력한다. 입력 영상과 출력 마스크를 따로 확인해 문제 구간을 찾는다.",
       "tags": [
         "Isaac ROS",
         "컨테이너"
       ],
       "links": [
+        [
+          "핑크랩 24강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/24_isaac_ros/README.md"
+        ],
+        [
+          "실습 소스 · download_assets.sh",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/24_isaac_ros/download_assets.sh"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/24_isaac_ros"
@@ -1118,7 +1970,29 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 24강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "컨테이너": "프로그램에 필요한 도구와 라이브러리를 격리하는 실행 환경이다.",
+        "ROS bag": "토픽 메시지를 시간 순서대로 기록한 자료다.",
+        "U-Net": "영상의 각 영역을 분류하는 데 쓰이는 신경망 구조다."
+      },
+      "steps": [
+        "README대로 Docker, NVIDIA 컨테이너 도구와 Isaac ROS 작업 공간을 준비한다.",
+        "GPU 목록을 확인하고 컨테이너에서 실습 자료와 분할 모델을 준비한다.",
+        "분할 노드를 띄우고 별도 컨테이너 터미널에서 bag을 반복 재생한다.",
+        "마스크 토픽의 빈도와 사람 윤곽을 확인한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\n# 1이 사람, 0이 배경인 작은 출력 예\nmask = [[0, 1, 1], [0, 1, 0]]\npixels = [v for row in mask for v in row]\nprint(f\"사람 영역 {sum(pixels)/len(pixels):.1%}\")"
+      ],
+      "commands": [
+        "docker run --rm --gpus all ubuntu nvidia-smi",
+        "isaac-ros activate",
+        "ros2 launch isaac_ros_examples isaac_ros_examples.launch.py launch_fragments:=unet \\\n    interface_specs_file:=${ISAAC_ROS_WS}/isaac_ros_assets/isaac_ros_unet/quickstart_interface_specs.json \\\n    engine_file_path:=${ISAAC_ROS_WS}/isaac_ros_assets/models/peoplesemsegnet/\\\ndeployable_quantized_vanilla_unet_onnx_v2.0/1/model.plan \\\n    input_binding_names:=['input_1:0']",
+        "ros2 bag play -l ${ISAAC_ROS_WS}/isaac_ros_assets/isaac_ros_unet/quickstart.bag",
+        "ros2 topic hz /unet/colored_segmentation_mask"
+      ],
+      "practiceNote": "원문은 디스크 여유 공간 80 GB 이상을 권장합니다. 첫 두 명령은 호스트용입니다. 나머지는 각각 isaac-ros activate로 진입한 터미널에서 실행하세요. 모델 설치 전 원문의 이용 조건을 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-25",
@@ -1126,12 +2000,20 @@
       "order": 250,
       "category": "ROS 2 연동",
       "title": "가상 카메라와 Isaac ROS 연결",
-      "summary": "시뮬레이션 카메라 입력을 사람 분할 처리에 연결한다.",
+      "summary": "녹화 영상 대신 Isaac Sim의 카메라를 Isaac ROS에 연결한다. 시뮬레이션 재생과 정지에 따라 입력 토픽과 사람 분할 결과가 함께 변하는지 검사한다.",
       "tags": [
         "SIL",
         "Isaac ROS"
       ],
       "links": [
+        [
+          "핑크랩 25강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/25_isaac_ros_sim/README.md"
+        ],
+        [
+          "실습 소스 · person_watch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/25_isaac_ros_sim/person_watch.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/25_isaac_ros_sim"
@@ -1145,7 +2027,29 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 25강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "스테레오 카메라": "왼쪽과 오른쪽 시점의 영상을 얻는 카메라다.",
+        "TensorRT 엔진": "특정 환경에서 모델 추론에 쓰도록 변환된 실행 파일이다.",
+        "노드": "ROS 2에서 하나의 처리 기능을 수행하는 구성 요소다."
+      },
+      "steps": [
+        "24강의 모델을 준비하고 호스트에서 Isaac Sim을 연다.",
+        "README에 지정된 카메라 예제 장면을 재생한다.",
+        "컨테이너 안에서 영상 토픽을 확인하고 분할 노드를 시작한다.",
+        "별도 컨테이너 터미널에서 준비한 person_watch.py로 사람 인식 출력을 비교한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\n# 카메라와 마스크의 시각이 같은 기준일 때\ncaptured = [1.00, 1.10, 1.20]\nreceived = [1.05, 1.16, 1.24]\nprint(\"지연(ms)\", [round(1000*(b-a)) for a,b in zip(captured, received)])"
+      ],
+      "commands": [
+        "source /opt/ros/jazzy/setup.bash\ncd ~/isaacsim\n./isaac-sim.sh",
+        "cp ~/nvidia-dli-lecture/25_isaac_ros_sim/person_watch.py ~/isaac_ros-dev/",
+        "isaac-ros activate",
+        "ros2 topic list\nros2 launch isaac_ros_unet isaac_ros_unet_tensor_rt_isaac_sim.launch.py \\\n    engine_file_path:=${ISAAC_ROS_WS}/isaac_ros_assets/models/peoplesemsegnet/deployable_quantized_vanilla_unet_onnx_v2.0/1/model.plan \\\n    input_binding_names:=['input_1:0']",
+        "python3 person_watch.py"
+      ],
+      "practiceNote": "앱 실행과 파일 복사는 호스트에서 진행합니다. 마지막 두 묶음은 각각 활성화한 컨테이너에서 실행하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-26",
@@ -1153,12 +2057,24 @@
       "order": 260,
       "category": "시뮬레이션 실습",
       "title": "연산 자원에 제약을 둔 시험",
-      "summary": "CPU 사용 환경을 조정하여 로봇 컴퓨터 조건을 흉내 낸다.",
+      "summary": "시뮬레이터와 로봇 컴퓨터 역할의 컨테이너를 구분해 자원 제약을 흉내 낸다. CPU 사용량과 분할 처리 빈도를 함께 읽어 느려진 지점을 추적한다.",
       "tags": [
         "HIL",
         "CPU"
       ],
       "links": [
+        [
+          "핑크랩 26강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/26_hil/README.md"
+        ],
+        [
+          "실습 소스 · person_watch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/25_isaac_ros_sim/person_watch.py"
+        ],
+        [
+          "실습 소스 · computer_monitor.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/26_hil/computer_monitor.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/26_hil"
@@ -1168,7 +2084,28 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 26강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "진단 메시지": "노드나 시스템의 상태 정보를 모은 메시지다.",
+        "처리량": "단위 시간에 처리한 영상이나 요청의 수다.",
+        "CPU 할당량": "컨테이너가 사용할 수 있는 CPU 시간의 상한이다."
+      },
+      "steps": [
+        "25강의 사람 분할 환경을 다시 실행한다.",
+        "호스트에서 모니터 파일을 복사하고 컨테이너에서 실행한다.",
+        "다른 터미널에서 /diagnostics와 처리 빈도를 기록한다.",
+        "제약을 비교할 때는 원래 설정을 먼저 적고 실험 후 복원한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nbaseline, limited = 24, 18  # 비교용 초당 프레임\nprint(f\"처리량 감소 {(baseline-limited)/baseline:.0%}\")"
+      ],
+      "commands": [
+        "cp ~/nvidia-dli-lecture/25_isaac_ros_sim/person_watch.py ~/nvidia-dli-lecture/26_hil/computer_monitor.py ~/isaac_ros-dev/",
+        "isaac-ros activate",
+        "python3 computer_monitor.py",
+        "ros2 topic echo --once /diagnostics"
+      ],
+      "practiceNote": "아래에는 관측 명령만 담았습니다. 마지막 두 명령은 각각 컨테이너 안에서 실행합니다. 실제 별도 하드웨어를 연결한 시험과는 조건이 다릅니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-27",
@@ -1176,12 +2113,20 @@
       "order": 270,
       "category": "시뮬레이션 실습",
       "title": "팔레트잭 합성 데이터 제작",
-      "summary": "가상 창고에서 학습용 이미지를 생성한다.",
+      "summary": "Replicator로 가상 창고에서 팔레트잭 영상과 검출용 상자를 함께 만든다. 배경이 단순한 자료와 창고 자료를 나눠 두고 다음 강의의 비교 실험을 준비한다.",
       "tags": [
         "Replicator",
         "합성 데이터"
       ],
       "links": [
+        [
+          "핑크랩 27강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/27_palletjack_sdg/README.md"
+        ],
+        [
+          "실습 소스 · make_dataset.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/27_palletjack_sdg/make_dataset.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/27_palletjack_sdg"
@@ -1191,7 +2136,27 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 27강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "Replicator": "가상 장면에서 영상과 정답을 생성하는 도구다.",
+        "바운딩 박스": "물체를 감싸는 사각 영역이다.",
+        "시드": "난수 생성 과정을 재현할 때 사용하는 시작값이다."
+      },
+      "steps": [
+        "기본 설정으로 창고 장면의 데이터를 생성한다.",
+        "plain 옵션과 별도 폴더를 지정해 100장을 추가한다.",
+        "Camera 아래 영상과 object_detection 파일의 번호를 맞춘다.",
+        "팔레트잭 일부가 가려진 영상의 정답 상자를 확인한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nx1, y1, x2, y2 = 80, 90, 200, 140\narea = max(0, x2-x1) * max(0, y2-y1)\nprint(\"상자 면적(픽셀²)\", area)"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 27_palletjack_sdg/make_dataset.py",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 27_palletjack_sdg/make_dataset.py --count 100 --plain --seed 1 \\\n    --out work/palletjack_dataset/plain",
+        "cd ~/nvidia-dli-lecture\nls work/palletjack_dataset/warehouse work/palletjack_dataset/warehouse/Camera"
+      ],
+      "practiceNote": "생성 시간이 긴 경우 README의 GUI 미리보기부터 확인하세요. 두 종류의 저장 폴더는 분리합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-28",
@@ -1199,11 +2164,19 @@
       "order": 280,
       "category": "시뮬레이션 실습",
       "title": "합성 데이터로 팔레트잭 검출",
-      "summary": "합성 영상으로 훈련한 모델을 실제 사진에 적용한다.",
+      "summary": "합성 영상의 상자를 YOLO 학습 형식으로 바꾸고 검출기를 학습한다. 서로 다른 배경에서 훈련한 모델을 동일한 검증 자료와 실제 창고 사진에서 비교한다.",
       "tags": [
         "YOLO"
       ],
       "links": [
+        [
+          "핑크랩 28강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/28_palletjack_detect/README.md"
+        ],
+        [
+          "실습 소스 · to_yolo.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/28_palletjack_detect/to_yolo.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/28_palletjack_detect"
@@ -1213,7 +2186,27 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 28강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "정규화 좌표": "위치와 크기를 영상의 폭과 높이에 대한 비율로 표현한다.",
+        "검증 세트": "학습에 쓰지 않고 성능 확인에 남겨 둔 자료다.",
+        "도메인 차이": "가상 영상과 실제 사진의 외관이나 환경 차이다."
+      },
+      "steps": [
+        "27강의 두 폴더와 YOLO 가상환경을 준비한다.",
+        "변환을 실행하고 data.yaml의 학습·검증 경로를 확인한다.",
+        "전체 데이터 모델을 학습하고 README의 단순 배경 모델과 대조한다.",
+        "같은 사진과 검출 기준에서 놓친 물체와 잘못 찾은 물체를 센다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nw, h = 640, 480\nx1, y1, x2, y2 = 80, 60, 240, 180\nbox = ((x1+x2)/(2*w), (y1+y2)/(2*h), (x2-x1)/w, (y2-y1)/h)\nprint(\"중심 x, 중심 y, 폭, 높이\", box)"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/yolo_venv/bin/python 28_palletjack_detect/to_yolo.py \\\n    work/palletjack_dataset/warehouse work/palletjack_dataset/plain",
+        "cd ~/nvidia-dli-lecture\ncat work/palletjack_yolo/data.yaml",
+        "cd ~/nvidia-dli-lecture/work\n~/yolo_venv/bin/yolo detect train model=yolo11n.pt data=$PWD/palletjack_yolo/data.yaml epochs=40 imgsz=640 \\\n    batch=16 project=$PWD/palletjack_runs name=all"
+      ],
+      "practiceNote": "명령은 전체 데이터 모델 기준입니다. 단순 배경 모델은 원문의 다른 출력 이름을 사용하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-29",
@@ -1221,12 +2214,16 @@
       "order": 290,
       "category": "Isaac Lab",
       "title": "Isaac Lab 설정과 둘러보기",
-      "summary": "강화학습의 기본 개념을 살펴보고 실습 환경을 준비한다.",
+      "summary": "Isaac Sim에 Isaac Lab을 연결하고 학습 환경 목록과 로봇 팔 데모를 확인한다. 로봇이 관측을 받은 뒤 행동을 선택하고 보상을 받는 한 단계를 구분한다.",
       "tags": [
         "Isaac Lab",
         "강화학습"
       ],
       "links": [
+        [
+          "핑크랩 29강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/29_isaac_lab/README.md"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/29_isaac_lab"
@@ -1237,17 +2234,26 @@
         ]
       ],
       "terms": {
-        "강화학습": "환경에서 행동을 선택하고 그 결과로 얻는 보상을 이용해 정책을 학습하는 방식."
+        "환경": "행동을 적용하고 다음 상태와 보상을 계산하는 곳이다.",
+        "관측": "정책이 입력받는 센서값이나 상태 정보다.",
+        "정책": "관측을 바탕으로 행동을 정하는 규칙이다.",
+        "보상": "한 행동의 결과를 평가하는 수치다."
       },
-      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "summarySource": "핑크랩 GitHub의 29강 공개 실습 문서와 소스를 바탕으로 정리",
       "steps": [
-        "관측과 행동이 정책에 어떻게 연결되는지 정리한다.",
-        "강의 실습 문서의 버전에 맞춰 Isaac Lab 환경을 준비한다.",
-        "환경 목록에서 Cartpole을 확인한다."
+        "README에서 Isaac Sim 5.1과 맞는 Isaac Lab v2.3.2 설치 경로를 확인한다.",
+        "_isaac_sim 연결 및 학습 라이브러리 설치를 마친다.",
+        "Cartpole을 검색해 환경 이름을 기록한다.",
+        "팔 데모를 열어 관측과 행동으로 쓸 수 있는 변수를 각각 고른다."
       ],
       "commands": [
-        "cd ~/IsaacLab\n./isaaclab.sh -p scripts/environments/list_envs.py --keyword Cartpole"
-      ]
+        "cd ~/IsaacLab\n./isaaclab.sh -p scripts/environments/list_envs.py --keyword Cartpole",
+        "cd ~/IsaacLab\n./isaaclab.sh -p scripts/demos/arms.py"
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nrewards = [1, 1, 0, -1]\ngamma = 0.9\ntotal = sum((gamma**i) * r for i, r in enumerate(rewards))\nprint(\"할인 누적 보상\", round(total, 3))"
+      ],
+      "practiceNote": "아래는 설치 후 점검 명령입니다. 두 번째 데모에는 그래픽 화면이 필요합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-30",
@@ -1255,11 +2261,15 @@
       "order": 300,
       "category": "Isaac Lab",
       "title": "Cartpole 프로젝트 첫 훈련",
-      "summary": "Cartpole 작업 환경을 만들고 학습을 시작한다.",
+      "summary": "레일 위 카트를 밀어 막대를 세우는 Cartpole 과제를 만든다. 외부 프로젝트에 Direct 방식을 선택하고 SKRL로 학습을 시작해 환경 등록과 로그 생성을 확인한다.",
       "tags": [
         "Cartpole"
       ],
       "links": [
+        [
+          "핑크랩 30강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/30_cartpole_train/README.md"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/30_cartpole_train"
@@ -1269,15 +2279,26 @@
           "https://isaac-sim.github.io/IsaacLab/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "summarySource": "핑크랩 GitHub의 30강 공개 실습 문서와 소스를 바탕으로 정리",
       "steps": [
-        "Isaac Lab에서 실습 프로젝트를 만든다.",
-        "Cartpole 환경을 선택하고 강의 문서의 학습 명령을 실행한다.",
-        "훈련 로그와 체크포인트를 찾아둔다."
+        "프로젝트 생성기에서 외부 프로젝트와 Direct 방식을 선택한다.",
+        "README와 같은 프로젝트 경로와 Cartpole 이름을 사용한다.",
+        "생성된 패키지 설치 후 과제가 목록에 등록됐는지 확인한다.",
+        "학습을 시작해 로그와 체크포인트가 만들어지는지 확인한다."
       ],
       "commands": [
-        "cd ~/IsaacLab\n./isaaclab.sh --new"
-      ]
+        "cd ~/IsaacLab\n./isaaclab.sh --new",
+        "cd ~/Cartpole\n~/IsaacLab/isaaclab.sh -p scripts/skrl/train.py --task=Template-Cartpole-v0"
+      ],
+      "terms": {
+        "Direct 환경": "관측과 보상 등을 환경 코드에서 직접 구현하는 방식이다.",
+        "에피소드": "초기화부터 종료까지 한 번의 시행이다.",
+        "SKRL": "강화학습 알고리즘을 실행하는 라이브러리다."
+      },
+      "code": [
+        "# Python 3 · 별도 복습 예제\n# 막대의 기울기 크기만 비교하는 연습\nfrom math import degrees\nangles = [0.04, -0.15, 0.02]\nprint(\"최대 기울기(도)\", round(degrees(max(map(abs, angles))), 2))"
+      ],
+      "practiceNote": "두 명령 사이에 README의 프로젝트 설정과 패키지 등록 과정이 필요합니다. 기존 Cartpole 폴더를 덮어쓰지 마세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-31",
@@ -1285,12 +2306,16 @@
       "order": 310,
       "category": "Isaac Lab",
       "title": "Cartpole 학습 결과 읽기",
-      "summary": "훈련한 정책을 재생하고 학습 곡선과 과제 구현을 살펴본다.",
+      "summary": "저장한 Cartpole 정책을 여러 환경에서 재생한다. TensorBoard의 보상과 에피소드 길이를 함께 읽고 코드에서 언제 막대가 넘어졌다고 판단하는지 찾는다.",
       "tags": [
         "Cartpole",
         "학습 곡선"
       ],
       "links": [
+        [
+          "핑크랩 31강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/31_cartpole_code/README.md"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/31_cartpole_code"
@@ -1300,7 +2325,26 @@
           "https://isaac-sim.github.io/IsaacLab/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 31강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "체크포인트": "학습 중에 저장한 모델 상태다.",
+        "TensorBoard": "시간이나 학습 단계에 따라 지표를 그리는 도구다.",
+        "리셋": "종료된 환경을 다음 시행의 초기 상태로 되돌리는 작업이다."
+      },
+      "steps": [
+        "30강에서 만든 프로젝트의 로그 위치를 찾는다.",
+        "32개 환경으로 정책을 재생하고 실패한 환경의 리셋을 관찰한다.",
+        "TensorBoard에서 보상과 길이가 함께 늘어나는 구간을 찾는다.",
+        "환경 코드의 종료 조건과 보상 함수를 비교한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom statistics import mean\nlengths = [18, 25, 21, 95, 110, 104]\nprint(\"초반 평균\", mean(lengths[:3]))\nprint(\"후반 평균\", mean(lengths[-3:]))"
+      ],
+      "commands": [
+        "cd ~/Cartpole\n~/IsaacLab/isaaclab.sh -p scripts/skrl/play.py --task=Template-Cartpole-v0 --num_envs=32",
+        "cd ~/Cartpole\n~/IsaacLab/isaaclab.sh -p -m tensorboard.main --logdir logs/skrl/cartpole_direct"
+      ],
+      "practiceNote": "외부 프로젝트 폴더에서 실행하세요. TensorBoard가 안내하는 로컬 주소를 PC 브라우저로 엽니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-32",
@@ -1308,12 +2352,28 @@
       "order": 320,
       "category": "강화학습",
       "title": "회전 역진자의 보상 설계",
-      "summary": "역진자를 세우는 정책을 학습하도록 보상을 구성한다.",
+      "summary": "로터리 역진자를 아래에서 위로 올리는 과정과 세운 뒤 버티는 과정을 나눠 생각한다. 에너지 보상 항을 뺀 학습과 넣은 학습을 같은 평가 조건에서 비교한다.",
       "tags": [
         "보상",
         "회전 역진자"
       ],
       "links": [
+        [
+          "핑크랩 32강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/32_pinklab_pendulum/README.md"
+        ],
+        [
+          "실습 소스 · pendulum_env.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/32_pinklab_pendulum/pendulum_env.py"
+        ],
+        [
+          "실습 소스 · train.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/32_pinklab_pendulum/train.py"
+        ],
+        [
+          "실습 소스 · play.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/32_pinklab_pendulum/play.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/32_pinklab_pendulum"
@@ -1323,7 +2383,28 @@
           "https://isaac-sim.github.io/IsaacLab/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 32강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "역진자": "무게중심을 회전축보다 위로 세워 균형을 잡는 진자다.",
+        "스윙업": "진자에 에너지를 더해 위로 올리는 동작이다.",
+        "보상 가중치": "각 평가 항목이 총보상에 반영되는 크기다."
+      },
+      "steps": [
+        "pendulum_env.py에서 각도 기준과 에너지 항을 찾는다.",
+        "에너지 가중치를 0으로 두고 기준 정책을 학습한다.",
+        "256개 환경에서 8초 동안 재생하고 결과를 저장한다.",
+        "기본 가중치로 다시 학습해 같은 재생 조건에서 성공률을 비교한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\n# 아래쪽을 0도로 놓은 점질량 진자의 위치 에너지\nfrom math import cos, radians\nfor angle in (0, 90, 180):\n    height = 0.2 * (1 - cos(radians(angle)))\n    print(angle, \"도\", round(0.1 * 9.81 * height, 3), \"J\")"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/train.py --headless --energy_weight 0 --max_iterations 300",
+        "cd ~/nvidia-dli-lecture\n~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/play.py --headless --num_envs 256 --seconds 8",
+        "cd ~/nvidia-dli-lecture\n~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/train.py --headless",
+        "cd ~/nvidia-dli-lecture\n~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/play.py --headless --num_envs 256 --seconds 8"
+      ],
+      "practiceNote": "각 학습 직후 재생하세요. 두 실행의 반복 횟수가 다를 수 있으므로 가중치만 비교하려면 반복 수도 맞추세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-33",
@@ -1331,12 +2412,24 @@
       "order": 330,
       "category": "강화학습",
       "title": "현실 오차를 반영한 역진자 훈련",
-      "summary": "지연과 마찰, 센서 잡음을 바꿔 역진자를 다시 학습한다.",
+      "summary": "명령 지연과 마찰, 센서 잡음이 32강 정책에 미치는 영향을 확인한다. 변동 조건을 학습에도 넣은 뒤 동일한 지연과 잡음에서 다시 평가한다.",
       "tags": [
         "Sim-to-Real",
         "Domain Randomization"
       ],
       "links": [
+        [
+          "핑크랩 33강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/33_pendulum_real/README.md"
+        ],
+        [
+          "실습 소스 · play.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/32_pinklab_pendulum/play.py"
+        ],
+        [
+          "실습 소스 · train.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/32_pinklab_pendulum/train.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/33_pendulum_real"
@@ -1346,7 +2439,27 @@
           "https://isaac-sim.github.io/IsaacLab/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 33강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "지연": "명령을 계산한 시점과 반영되는 시점의 차이다.",
+        "관측 잡음": "측정값에 섞이는 불규칙한 오차다.",
+        "도메인 무작위화": "학습 중 물리나 센서 조건을 변동시켜 다양한 상황을 경험하게 한다."
+      },
+      "steps": [
+        "기존 정책의 체크포인트 위치를 기록한다.",
+        "지연 40 ms와 센서 잡음을 적용해 기준 결과를 얻는다.",
+        "realistic 옵션으로 변동 조건을 포함해 다시 학습한다.",
+        "새 정책을 같은 조건에서 평가해 성공 횟수의 차이를 센다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom collections import deque\nqueue = deque([0, 0])  # 주기 20 ms 두 번만큼 지연\nfor command in [1, 2, 3, 4]:\n    queue.append(command)\n    print(\"입력\", command, \"적용\", queue.popleft())"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/play.py --headless --num_envs 256 --seconds 8 \\\n    --delay 40 --sensor_noise",
+        "cd ~/nvidia-dli-lecture\n~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/train.py --headless --realistic --max_iterations 2000",
+        "cd ~/nvidia-dli-lecture\n~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/play.py --headless --num_envs 256 --seconds 8 \\\n    --delay 40 --sensor_noise"
+      ],
+      "practiceNote": "32강 스크립트를 그대로 사용합니다. 재생 로그에서 선택된 체크포인트가 맞는지 확인하고 필요하면 README의 지정 옵션을 쓰세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-34",
@@ -1354,12 +2467,16 @@
       "order": 340,
       "category": "Isaac Lab",
       "title": "ANYmal 보행 정책 훈련",
-      "summary": "사족 로봇이 걸을 수 있도록 정책을 학습한다.",
+      "summary": "ANYmal C가 목표 속도를 따라 걷도록 평지 과제를 학습한다. 12개 관절의 목표와 몸통의 실제 속도를 구분하고 추종 오차와 넘어진 횟수를 함께 본다.",
       "tags": [
         "ANYmal",
         "사족보행"
       ],
       "links": [
+        [
+          "핑크랩 34강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/34_quadruped/README.md"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/34_quadruped"
@@ -1369,7 +2486,26 @@
           "https://isaac-sim.github.io/IsaacLab/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 34강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "사족 보행": "네 다리의 접촉과 움직임으로 균형을 유지하며 이동한다.",
+        "PPO": "정책 변화 폭을 제한하며 성능을 개선하는 강화학습 알고리즘이다.",
+        "속도 추종": "명령 속도와 실제 속도의 차이를 줄이는 일이다."
+      },
+      "steps": [
+        "Isaac Lab에서 평지 ANYmal C 과제 이름을 확인한다.",
+        "RSL-RL 학습을 시작하고 로그 폴더를 확인한다.",
+        "TensorBoard로 속도 추종 관련 항목과 에피소드 길이를 비교한다.",
+        "README의 재생 단계에서 방향 전환 시 자세를 관찰한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\ntarget = [0.4, 0.4, 0.2]\nactual = [0.3, 0.42, 0.25]\nmae = sum(abs(x-y) for x,y in zip(target, actual))/len(target)\nprint(\"평균 절대 속도 오차(m/s)\", round(mae, 3))"
+      ],
+      "commands": [
+        "cd ~/IsaacLab\n./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/train.py --task Isaac-Velocity-Flat-Anymal-C-v0 --headless",
+        "cd ~/IsaacLab\n./isaaclab.sh -p -m tensorboard.main --logdir logs/rsl_rl/anymal_c_flat"
+      ],
+      "practiceNote": "학습과 TensorBoard를 서로 다른 터미널에서 시작합니다. 29강의 RSL-RL 설치를 먼저 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-35",
@@ -1377,12 +2513,24 @@
       "order": 350,
       "category": "ROS 2 연동",
       "title": "핑크시티에서 두 로봇을 동시에 운영",
-      "summary": "각 로봇의 ROS 2 이름 공간을 구분하고 동시에 주행시킨다.",
+      "summary": "한 도시에 Pinky Pro 두 대를 넣고 ROS 2 이름을 나눠 각각 목적지를 지정한다. 두 로봇의 센서와 속도 명령이 섞이지 않는지 따로 확인한 뒤 동시에 주행한다.",
       "tags": [
         "namespace",
         "Nav2"
       ],
       "links": [
+        [
+          "핑크랩 35강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/35_two_pinkys/README.md"
+        ],
+        [
+          "실습 소스 · two_pinkys.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/35_two_pinkys/two_pinkys.py"
+        ],
+        [
+          "실습 소스 · two_pinky_nav2.launch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/35_two_pinkys/two_pinky_nav2.launch.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/35_two_pinkys"
@@ -1396,7 +2544,27 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 35강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "네임스페이스": "같은 토픽 이름을 로봇별 경로로 구분하는 접두 경로다.",
+        "TF 트리": "여러 좌표계의 연결 구조다.",
+        "동시 주행": "여러 로봇이 같은 공간에서 각자 목표를 따라 이동한다."
+      },
+      "steps": [
+        "두 대가 있는 장면을 열고 각각의 시작 위치를 확인한다.",
+        "토픽 목록에서 로봇 이름별로 속도와 센서 경로를 대조한다.",
+        "두 Nav2 실행 구성을 시작한다.",
+        "한 대씩 목표를 시험한 뒤 동시 이동 시 경로가 만나는 곳을 살핀다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfor robot in (\"pinky1\", \"pinky2\"):\n    print([f\"/{robot}/{topic}\" for topic in (\"scan\", \"cmd_vel\")])"
+      ],
+      "commands": [
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 35_two_pinkys/two_pinkys.py --gui",
+        "source /opt/ros/jazzy/setup.bash\nros2 topic list",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\nsource ~/pinky_pro/install/setup.bash\nros2 launch ~/nvidia-dli-lecture/35_two_pinkys/two_pinky_nav2.launch.py"
+      ],
+      "practiceNote": "18강 지도와 내비게이션 환경이 필요합니다. 이름 분리만으로 로봇 간 경로 조율까지 보장되지는 않습니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-36",
@@ -1404,11 +2572,27 @@
       "order": 360,
       "category": "ROS 2 연동",
       "title": "자율주행 시험 반복 자동화",
-      "summary": "ROS 2 서비스로 가상 환경의 시험 절차를 제어한다.",
+      "summary": "ROS 2 서비스로 시뮬레이션의 상태와 출발 조건을 바꿔 자율주행 시험을 반복한다. 같은 목표로 여러 번 달린 뒤 성공률과 도착 오차를 결과 파일로 비교한다.",
       "tags": [
         "ROS 2 서비스"
       ],
       "links": [
+        [
+          "핑크랩 36강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/36_auto_test/README.md"
+        ],
+        [
+          "실습 소스 · pink_city.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/16_pink_city/pink_city.py"
+        ],
+        [
+          "실습 소스 · nav2_params.yaml",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/18_pinky_nav2/nav2_params.yaml"
+        ],
+        [
+          "실습 소스 · nav_test.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/36_auto_test/nav_test.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/36_auto_test"
@@ -1422,7 +2606,29 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 36강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "서비스": "요청을 보내고 응답을 받는 ROS 2 통신 방식이다.",
+        "지터": "시험 조건에 더하는 작은 변동이다.",
+        "재현성": "같은 조건으로 다시 시험했을 때 결과가 일관된 정도다."
+      },
+      "steps": [
+        "시뮬레이터 제어 옵션을 켜고 사용 가능한 서비스를 조회한다.",
+        "README에 따라 상태 조회와 초기화를 시험한다.",
+        "좌표 발행기와 Nav2를 실행하고 위치 추정을 확인한다.",
+        "12회 시험을 실행하고 JSON에서 실패한 조건을 따로 모은다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nerrors = [0.03, 0.12, 0.07, 0.05]\nfor tolerance in (0.08, 0.14):\n    passed = sum(e <= tolerance for e in errors)\n    print(tolerance, \"m 기준 통과\", passed, \"/\", len(errors))"
+      ],
+      "commands": [
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\nsource common/isaac_ros_env.sh\n~/isaacsim/python.sh 16_pink_city/pink_city.py --ros2 --sim-control --gui",
+        "source /opt/ros/jazzy/setup.bash\nros2 service list | grep -E \"entit|simulat|world\"",
+        "source /opt/ros/jazzy/setup.bash\nros2 run robot_state_publisher robot_state_publisher --ros-args -p use_sim_time:=true \\\n    -p robot_description:=\"$(cat ~/nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf)\"",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\nsource ~/pinky_pro/install/setup.bash\nros2 launch pinky_navigation bringup_launch.xml \\\n    map:=$HOME/nvidia-dli-lecture/work/pink_city/pink_city_map.yaml \\\n    params_file:=$HOME/nvidia-dli-lecture/18_pinky_nav2/nav2_params.yaml use_sim_time:=True",
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\npython3 36_auto_test/nav_test.py --trials 12 --out work/nav_test_result.json"
+      ],
+      "practiceNote": "서비스 확인과 주행 시험 사이에 README의 초기화 단계를 진행하세요. 위치 오차 외의 실제 성공 조건도 결과 파일에서 확인합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-37",
@@ -1430,11 +2636,23 @@
       "order": 370,
       "category": "로봇 모델링",
       "title": "PL-2M 시뮬레이션 모델 불러오기",
-      "summary": "이동형 양팔 로봇을 Isaac Sim 환경에 구성한다.",
+      "summary": "이동형 양팔 로봇 PL-2M의 모델을 읽어 링크와 관절 구성을 파악한다. 시뮬레이터에 불러온 뒤 팔꿈치 한 곳의 움직임으로 관절 축과 각도 단위를 검사한다.",
       "tags": [
         "PL-2M"
       ],
       "links": [
+        [
+          "핑크랩 37강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/37_pl2m_import/README.md"
+        ],
+        [
+          "실습 소스 · prepare_pl2m.sh",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/37_pl2m_import/prepare_pl2m.sh"
+        ],
+        [
+          "실습 소스 · import_pl2m.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/37_pl2m_import/import_pl2m.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/37_pl2m_import"
@@ -1444,7 +2662,27 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 37강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "URDF": "링크와 관절의 연결을 XML로 기술하는 형식이다.",
+        "관절 축": "회전하거나 이동하는 기준 방향이다.",
+        "자유도": "서로 독립적으로 움직일 수 있는 변수의 개수다."
+      },
+      "steps": [
+        "prepare_pl2m.sh의 준비 과정을 마친다.",
+        "읽기 전용 모드에서 모델의 관절 이름과 연결 구조를 확인한다.",
+        "기본 가져오기를 실행해 빠진 부품이 없는지 살핀다.",
+        "팔꿈치 목표를 90도로 바꿔 회전 방향과 최종 자세를 기록한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom math import radians\nfor deg in (0, 45, 90):\n    print(deg, \"도 →\", round(radians(deg), 3), \"rad\")"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 37_pl2m_import/import_pl2m.py --read-only",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 37_pl2m_import/import_pl2m.py",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 37_pl2m_import/import_pl2m.py --elbow 90 --seconds 6"
+      ],
+      "practiceNote": "첫 명령은 모델을 읽는 단계입니다. 가져오기 전에 메시 파일 경로부터 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-38",
@@ -1452,11 +2690,19 @@
       "order": 380,
       "category": "시뮬레이션 실습",
       "title": "MuJoCo 전시장을 Isaac Sim으로 이식",
-      "summary": "기존 가상 부스 장면을 새 시뮬레이터로 옮긴다.",
+      "summary": "MuJoCo의 부스 장면을 읽어 Isaac Sim에서 다시 구성한다. 가구의 크기와 회전을 원본과 대조하고 PL-2M을 올려 바닥과 로봇의 높이가 맞는지 본다.",
       "tags": [
         "MuJoCo"
       ],
       "links": [
+        [
+          "핑크랩 38강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/38_pl2m_booth/README.md"
+        ],
+        [
+          "실습 소스 · make_booth.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/38_pl2m_booth/make_booth.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/38_pl2m_booth"
@@ -1466,7 +2712,26 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 38강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "MuJoCo": "로봇과 물체의 물리 동작을 계산하는 시뮬레이터다.",
+        "반치수": "상자 중심에서 각 면까지 거리로 전체 길이의 절반이다.",
+        "쿼터니언": "네 성분으로 3차원 회전을 나타내는 표현이다."
+      },
+      "steps": [
+        "부스 XML을 읽기 전용으로 분석한다.",
+        "상자의 크기 표기와 회전 기준을 원본에서 찾는다.",
+        "로봇을 포함한 장면을 GUI로 연다.",
+        "탁자와 바닥 높이, 물체 방향이 원본과 일치하는지 확인한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nhalf_size = (0.6, 0.3, 0.4)\nprint(\"상자 전체 크기(m)\", [2*x for x in half_size])"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 38_pl2m_booth/make_booth.py --read-only",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 38_pl2m_booth/make_booth.py --robot --gui"
+      ],
+      "practiceNote": "37강의 PL-2M 준비 파일과 부스 XML을 먼저 확보하세요. 반치수 변환 예제는 상자에 해당합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-39",
@@ -1474,12 +2739,20 @@
       "order": 390,
       "category": "로봇 제어",
       "title": "PL-2M의 이동·팔·그리퍼 구동",
-      "summary": "구동 부위별 설정값을 조정한다.",
+      "summary": "PL-2M의 바퀴, 팔, 그리퍼를 분리해 구동 특성을 측정한다. 목표를 한 번에 바꾸거나 천천히 바꿨을 때의 추종 지연과 흔들림을 비교한다.",
       "tags": [
         "Drive",
         "Gripper"
       ],
       "links": [
+        [
+          "핑크랩 39강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/39_pl2m_drive/README.md"
+        ],
+        [
+          "실습 소스 · pl2m_drive.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/39_pl2m_drive/pl2m_drive.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/39_pl2m_drive"
@@ -1489,7 +2762,28 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 39강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "Drive": "관절이 목표 위치나 속도를 따르도록 힘을 만드는 설정이다.",
+        "강성": "위치 오차에 반응하는 강도다.",
+        "감쇠": "속도 차이에 반응해 진동을 줄이는 항이다.",
+        "계단 입력": "목표값을 순간적으로 바꾸는 시험 신호다."
+      },
+      "steps": [
+        "바퀴 시험으로 회전 방향과 속도 응답을 확인한다.",
+        "팔 시험 결과를 JSON으로 저장한다.",
+        "목표를 넘은 최대 각도와 안정되는 시점을 찾는다.",
+        "그리퍼가 닫힐 때 좌우 움직임을 비교한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\ntarget = 30  # 도\nangles = [0, 20, 33, 31, 30]\npeak = max(0, max(angles)-target)\nprint(f\"목표 초과율 {peak/target:.1%}\")"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 39_pl2m_drive/pl2m_drive.py --test wheels",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 39_pl2m_drive/pl2m_drive.py --test arms --out work/pl2m/arms_step.json",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 39_pl2m_drive/pl2m_drive.py --test gripper"
+      ],
+      "practiceNote": "37~38강의 장면을 준비한 후 세 시험을 하나씩 실행하세요. 각도와 속도의 단위를 섞지 않도록 합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-40",
@@ -1497,11 +2791,19 @@
       "order": 400,
       "category": "로봇 제어",
       "title": "로봇 팔의 중력 보상",
-      "summary": "중력에 따른 팔의 움직임을 관찰하고 보상을 적용한다.",
+      "summary": "팔을 뻗을수록 관절이 더 큰 중력 토크를 받는 이유를 알아본다. 자세가 같을 때 중력 보상 적용 전후에 팔이 목표에서 얼마나 처지는지 비교한다.",
       "tags": [
         "중력 보상"
       ],
       "links": [
+        [
+          "핑크랩 40강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/40_pl2m_gravity/README.md"
+        ],
+        [
+          "실습 소스 · pl2m_gravity.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/40_pl2m_gravity/pl2m_gravity.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/40_pl2m_gravity"
@@ -1511,7 +2813,26 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 40강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "토크": "힘이 물체를 회전시키는 효과다.",
+        "모멘트 암": "회전축에서 힘의 작용선까지 수직 거리다.",
+        "중력 보상": "자세에 따른 중력 토크를 예상해 반대 방향으로 더하는 제어다."
+      },
+      "steps": [
+        "단순한 질량과 거리를 사용해 토크 크기를 계산한다.",
+        "공식 시험의 출력과 계산값을 대조한다.",
+        "비교 시험에서 보상 유무에 따른 목표와 실제 각도를 기록한다.",
+        "팔을 더 멀리 뻗었을 때 오차가 큰 관절을 찾는다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nmass = 0.5  # kg, 수평으로 떨어진 거리만 사용\nfor lever in (0.1, 0.3):\n    print(lever, \"m →\", round(mass*9.81*lever, 3), \"N·m\")"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 40_pl2m_gravity/pl2m_gravity.py --test formula",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 40_pl2m_gravity/pl2m_gravity.py --test compare --out work/pl2m/gravity_compare.json"
+      ],
+      "practiceNote": "복습 계산은 점질량 하나의 예입니다. 로봇의 여러 링크에 작용하는 토크는 실습 코드에서 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-41",
@@ -1519,12 +2840,28 @@
       "order": 410,
       "category": "ROS 2 연동",
       "title": "PL-2M에 ROS 2 궤적 연결",
-      "summary": "팔의 경로 명령과 로봇 내부 중력 보상을 구성한다.",
+      "summary": "ROS 2에서 받은 관절 궤적을 시간에 맞게 나눠 보내고 시뮬레이터 내부에서 중력을 보상한다. 명령 발행 주기와 실제 관절 상태 갱신을 따로 측정한다.",
       "tags": [
         "궤적",
         "ROS 2"
       ],
       "links": [
+        [
+          "핑크랩 41강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/41_pl2m_ros2/README.md"
+        ],
+        [
+          "실습 소스 · send_pose.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/41_pl2m_ros2/send_pose.py"
+        ],
+        [
+          "실습 소스 · pl2m_ros2.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/41_pl2m_ros2/pl2m_ros2.py"
+        ],
+        [
+          "실습 소스 · trajectory_server.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/41_pl2m_ros2/trajectory_server.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/41_pl2m_ros2"
@@ -1538,7 +2875,27 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 41강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "궤적": "시간별 목표 자세를 순서대로 모은 자료다.",
+        "보간": "두 목표 사이의 중간 위치를 계산하는 과정이다.",
+        "액션": "진행 상황과 최종 결과를 받는 ROS 2 요청 방식이다."
+      },
+      "steps": [
+        "PL-2M 시뮬레이터를 실행한다.",
+        "별도 터미널에서 궤적 서버를 시작한다.",
+        "/joint_command와 /joint_states 및 액션 목록을 확인한다.",
+        "README의 자세 전송 실습 중 상태 발행 빈도와 흔들림을 관찰한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\n# 50 Hz, 0.1초 동안 0에서 1 rad까지 선형 보간\nsteps = round(50 * 0.1)\nfor i in range(steps+1):\n    print(round(i/50, 2), \"초\", i/steps, \"rad\")"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\n~/isaacsim/python.sh 41_pl2m_ros2/pl2m_ros2.py",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\npython3 41_pl2m_ros2/trajectory_server.py",
+        "source /opt/ros/jazzy/setup.bash\nros2 topic list\nros2 action list\nros2 topic hz /joint_states"
+      ],
+      "practiceNote": "세 묶음을 별도 터미널에서 실행하세요. hz 관측은 Ctrl+C로 종료합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-42",
@@ -1546,11 +2903,35 @@
       "order": 420,
       "category": "로봇 제어",
       "title": "MoveIt으로 충돌 없는 팔 경로 계획",
-      "summary": "목표 자세까지 안전하게 이동할 경로를 계획한다.",
+      "summary": "MoveIt에 목표 자세를 주고 장애물과 충돌하지 않는 관절 경로를 찾는다. 계획만 계산하는 경우와 실제로 시뮬레이션에 궤적을 전달하는 경우를 분리해서 본다.",
       "tags": [
         "MoveIt"
       ],
       "links": [
+        [
+          "핑크랩 42강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/42_pl2m_moveit/README.md"
+        ],
+        [
+          "실습 소스 · add_obstacle.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/42_pl2m_moveit/add_obstacle.py"
+        ],
+        [
+          "실습 소스 · pl2m_moveit.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/42_pl2m_moveit/pl2m_moveit.py"
+        ],
+        [
+          "실습 소스 · trajectory_server.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/41_pl2m_ros2/trajectory_server.py"
+        ],
+        [
+          "실습 소스 · moveit.launch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/42_pl2m_moveit/moveit.launch.py"
+        ],
+        [
+          "실습 소스 · move_arm.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/42_pl2m_moveit/move_arm.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/42_pl2m_moveit"
@@ -1560,7 +2941,28 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 42강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "MoveIt": "로봇 팔의 운동 계획과 실행을 지원하는 도구 모음이다.",
+        "계획 장면": "로봇의 상태와 충돌 검사 대상이 되는 주변 환경이다.",
+        "계획 그룹": "한 번에 움직임을 계획하는 관절 묶음이다."
+      },
+      "steps": [
+        "준비 스크립트로 MoveIt 패키지를 구성한다.",
+        "장면과 궤적 서버를 열고 MoveIt을 시작한다.",
+        "준비 자세에서 왼팔 경로를 plan-only로 확인한다.",
+        "양팔 운반 자세로 전환한 뒤 원위치로 돌린다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\n# 예시 경로에서 인접 목표 간 최대 각도 변화\npath = [0, 8, 14, 35, 40]\nchanges = [abs(b-a) for a,b in zip(path,path[1:])]\nprint(\"가장 큰 변화(도)\", max(changes))"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\n~/isaacsim/python.sh 42_pl2m_moveit/pl2m_moveit.py",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\npython3 41_pl2m_ros2/trajectory_server.py",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\nros2 launch 42_pl2m_moveit/moveit.launch.py",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\npython3 42_pl2m_moveit/move_arm.py both ready\npython3 42_pl2m_moveit/move_arm.py left carry --plan-only\npython3 42_pl2m_moveit/move_arm.py both carry\npython3 42_pl2m_moveit/move_arm.py both home"
+      ],
+      "practiceNote": "각 묶음은 별도 터미널에서 실행하고 다음 명령 전에 이전 동작의 완료를 확인하세요. 숫자 예제는 충돌 검사 기능을 수행하지 않습니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-43",
@@ -1568,12 +2970,36 @@
       "order": 430,
       "category": "로봇 제어",
       "title": "그리퍼로 컵 집기",
-      "summary": "컵을 집어 들어 올리는 동작을 구성한다.",
+      "summary": "컵에 접근해 그리퍼를 닫고 들어 올리는 과정을 관찰한다. 손가락의 접촉과 마찰, 집은 뒤 바뀌는 하중이 물체와 팔의 움직임에 미치는 영향을 구분한다.",
       "tags": [
         "그리퍼",
         "하중"
       ],
       "links": [
+        [
+          "핑크랩 43강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/43_pl2m_pick/README.md"
+        ],
+        [
+          "실습 소스 · pl2m_pick.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/43_pl2m_pick/pl2m_pick.py"
+        ],
+        [
+          "실습 소스 · trajectory_server.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/41_pl2m_ros2/trajectory_server.py"
+        ],
+        [
+          "실습 소스 · moveit.launch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/42_pl2m_moveit/moveit.launch.py"
+        ],
+        [
+          "실습 소스 · move_arm.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/42_pl2m_moveit/move_arm.py"
+        ],
+        [
+          "실습 소스 · pick_cup.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/43_pl2m_pick/pick_cup.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/43_pl2m_pick"
@@ -1583,7 +3009,28 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 43강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "파지": "손가락이 물체와 접촉해 안정적으로 쥔 상태다.",
+        "마찰": "접촉면의 미끄러짐을 방해하는 힘이다.",
+        "페이로드": "로봇이 손에 들고 운반하는 추가 하중이다."
+      },
+      "steps": [
+        "컵이 있는 시뮬레이션을 열고 궤적 서버와 MoveIt을 시작한다.",
+        "양팔을 준비 자세로 옮긴다.",
+        "왼손의 접근, 닫기, 들어 올리기를 순서대로 관찰한다.",
+        "컵이 미끄러지는 현상과 팔 자체가 처지는 현상을 나눠 기록한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\ncup, contents = 0.08, 0.12  # kg\nprint(\"추가 하중의 무게(N)\", round((cup+contents)*9.81, 2))"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\n~/isaacsim/python.sh 43_pl2m_pick/pl2m_pick.py",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\npython3 41_pl2m_ros2/trajectory_server.py",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\nros2 launch 42_pl2m_moveit/moveit.launch.py rviz:=false",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\npython3 42_pl2m_moveit/move_arm.py both ready\npython3 43_pl2m_pick/pick_cup.py left"
+      ],
+      "practiceNote": "42강 환경에서 터미널 네 개를 사용합니다. 예제 질량은 계산 연습용입니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-44",
@@ -1591,12 +3038,32 @@
       "order": 440,
       "category": "ROS 2 연동",
       "title": "Nav2로 전시장 주행",
-      "summary": "라이다와 오도메트리로 가상 부스에서 이동한다.",
+      "summary": "부스 배치에서 이동용 지도를 만들고 바퀴 오도메트리와 라이다로 PL-2M 위치를 추정한다. 목적지와 지도상 추정 위치, 시뮬레이터의 참값을 따로 비교한다.",
       "tags": [
         "Nav2",
         "오도메트리"
       ],
       "links": [
+        [
+          "핑크랩 44강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/44_pl2m_nav/README.md"
+        ],
+        [
+          "실습 소스 · make_map.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/44_pl2m_nav/make_map.py"
+        ],
+        [
+          "실습 소스 · pl2m_nav.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/44_pl2m_nav/pl2m_nav.py"
+        ],
+        [
+          "실습 소스 · nav2.launch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/44_pl2m_nav/nav2.launch.py"
+        ],
+        [
+          "실습 소스 · go_to.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/44_pl2m_nav/go_to.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/44_pl2m_nav"
@@ -1610,7 +3077,28 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 44강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "오도메트리": "바퀴 움직임 등으로 누적 이동량을 추정한다.",
+        "참값": "시뮬레이터가 알고 있는 실제 배치값이다.",
+        "도착 오차": "목표와 최종 위치 또는 방향의 차이다."
+      },
+      "steps": [
+        "부스 지도를 생성하고 로봇 장면을 연다.",
+        "Nav2를 실행해 라이다와 지도 벽의 정렬을 확인한다.",
+        "drinks 목적지로 이동을 요청한다.",
+        "추정 위치가 정확해도 목표에 못 미친 경우와 위치 추정 자체가 틀린 경우를 구분한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom math import dist\ngoal, estimate, truth = (1, 1), (1, 0.98), (1, 0.94)\nprint(\"추정 오차(m)\", round(dist(estimate, truth), 3))\nprint(\"도착 오차(m)\", round(dist(goal, truth), 3))"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\npython3 44_pl2m_nav/make_map.py",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\n~/isaacsim/python.sh 44_pl2m_nav/pl2m_nav.py",
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\nros2 launch 44_pl2m_nav/nav2.launch.py",
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\npython3 44_pl2m_nav/go_to.py drinks"
+      ],
+      "practiceNote": "지도 생성이 끝나면 시뮬레이터와 Nav2를 유지하고 새 터미널에서 이동 명령을 보냅니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-45",
@@ -1618,12 +3106,36 @@
       "order": 450,
       "category": "센서 및 카메라",
       "title": "표식으로 정밀 도킹",
-      "summary": "ArUco 표식으로 목표 앞 정렬을 조정한다.",
+      "summary": "Nav2로 작업대 부근까지 가고 카메라에 보이는 두 ArUco 마커로 마지막 위치와 각도를 맞춘다. 정렬 후 다시 빠져나가며 속도 명령을 담당하는 노드가 어떻게 바뀌는지 살핀다.",
       "tags": [
         "ArUco",
         "도킹"
       ],
       "links": [
+        [
+          "핑크랩 45강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/45_pl2m_dock/README.md"
+        ],
+        [
+          "실습 소스 · aruco_node.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/45_pl2m_dock/aruco_node.py"
+        ],
+        [
+          "실습 소스 · pl2m_dock.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/45_pl2m_dock/pl2m_dock.py"
+        ],
+        [
+          "실습 소스 · nav2.launch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/44_pl2m_nav/nav2.launch.py"
+        ],
+        [
+          "실습 소스 · dock.launch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/45_pl2m_dock/dock.launch.py"
+        ],
+        [
+          "실습 소스 · dock.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/45_pl2m_dock/dock.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/45_pl2m_dock"
@@ -1633,7 +3145,28 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 45강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "ArUco": "카메라가 식별할 수 있는 사각 패턴 마커다.",
+        "도킹": "지정한 작업 위치에 방향과 거리를 맞춰 정렬하는 동작이다.",
+        "Yaw": "수직축을 중심으로 도는 방향각이다."
+      },
+      "steps": [
+        "44강 지도를 준비하고 마커가 있는 장면을 연다.",
+        "내비게이션과 도킹 노드를 실행한다.",
+        "두 마커가 보일 때 중심의 좌우 오차와 거리 차이를 확인한다.",
+        "drinks에서 접근, 정렬, 이탈 순서와 속도 명령 전환을 기록한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nleft, right = 195, 465  # 마커 중심의 가로 픽셀\nimage_width = 640\noffset = (left+right)/2 - image_width/2\nprint(\"화면 중앙에서 벗어난 픽셀\", offset)"
+      ],
+      "commands": [
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 45_pl2m_dock/pl2m_dock.py",
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\nros2 launch 44_pl2m_nav/nav2.launch.py",
+        "source /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\ncd ~/nvidia-dli-lecture\nros2 launch 45_pl2m_dock/dock.launch.py rsp:=false",
+        "source /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\ncd ~/nvidia-dli-lecture\npython3 45_pl2m_dock/dock.py drinks --nav --undock"
+      ],
+      "practiceNote": "서로 다른 터미널을 사용하세요. 한 시점에 한 노드만 이동 명령을 보내는지 확인합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-46",
@@ -1641,12 +3174,40 @@
       "order": 460,
       "category": "시뮬레이션 실습",
       "title": "컵 운반 임무 구성",
-      "summary": "이동과 도킹, 물체 집기를 하나의 작업 흐름에 연결한다.",
+      "summary": "이동, 정밀 정렬, 팔 동작을 순서대로 묶어 컵 운반 과제를 수행한다. 한 단계의 완료 신호가 다음 동작의 시작 조건으로 쓰이는 지점을 찾는다.",
       "tags": [
         "Nav2",
         "그리퍼"
       ],
       "links": [
+        [
+          "핑크랩 46강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/46_pl2m_mission/README.md"
+        ],
+        [
+          "실습 소스 · pl2m_mission.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/46_pl2m_mission/pl2m_mission.py"
+        ],
+        [
+          "실습 소스 · trajectory_server.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/41_pl2m_ros2/trajectory_server.py"
+        ],
+        [
+          "실습 소스 · moveit.launch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/42_pl2m_moveit/moveit.launch.py"
+        ],
+        [
+          "실습 소스 · nav2.launch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/44_pl2m_nav/nav2.launch.py"
+        ],
+        [
+          "실습 소스 · dock.launch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/45_pl2m_dock/dock.launch.py"
+        ],
+        [
+          "실습 소스 · mission.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/46_pl2m_mission/mission.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/46_pl2m_mission"
@@ -1656,7 +3217,28 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 46강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "상태 전이": "완료나 실패 같은 조건이 충족될 때 다음 동작으로 넘어가는 과정이다.",
+        "도킹 해제": "작업을 마치고 이동 가능한 거리까지 물러나는 과정이다.",
+        "운반 자세": "이동 중 물체를 유지하도록 정한 팔의 자세다."
+      },
+      "steps": [
+        "미션 장면에 컵과 작업대가 있는지 확인한다.",
+        "궤적 서버와 MoveIt, Nav2와 도킹 노드를 두 터미널에서 준비한다.",
+        "미션을 실행하고 집기 전 정렬이 끝났는지 관찰한다.",
+        "이동과 내려놓기 중 실패하면 직전 완료 단계를 기록한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nchecks = [(\"이동\", True), (\"도킹\", True), (\"집기\", False), (\"운반\", True)]\nfor stage, ok in checks:\n    print(stage, \"완료\" if ok else \"확인 필요\")\n    if not ok:\n        break"
+      ],
+      "commands": [
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 46_pl2m_mission/pl2m_mission.py",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\npython3 41_pl2m_ros2/trajectory_server.py &\nros2 launch 42_pl2m_moveit/moveit.launch.py rviz:=false",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\nros2 launch 44_pl2m_nav/nav2.launch.py rsp:=false rviz:=false &\nros2 launch 45_pl2m_dock/dock.launch.py rsp:=false",
+        "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\npython3 46_pl2m_mission/mission.py"
+      ],
+      "practiceNote": "네 터미널을 사용합니다. & 기호가 있는 줄은 백그라운드에서 실행되므로 중복 기동에 유의하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-47",
@@ -1664,12 +3246,28 @@
       "order": 470,
       "category": "센서 및 카메라",
       "title": "카메라로 컵의 위치 추정",
-      "summary": "객체 검출과 깊이 데이터를 이용해 컵의 위치를 구한다.",
+      "summary": "가상 컵 영상으로 YOLO 검출기를 학습하고 머리 카메라의 색상 영상에서 컵을 찾는다. 검출 위치에 깊이 정보와 카메라 파라미터를 적용해 공간 좌표로 바꾼다.",
       "tags": [
         "YOLO",
         "깊이 영상"
       ],
       "links": [
+        [
+          "핑크랩 47강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/47_pl2m_vision/README.md"
+        ],
+        [
+          "실습 소스 · cup_detector.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/47_pl2m_vision/cup_detector.py"
+        ],
+        [
+          "실습 소스 · locate.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/47_pl2m_vision/locate.py"
+        ],
+        [
+          "실습 소스 · make_dataset.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/47_pl2m_vision/make_dataset.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/47_pl2m_vision"
@@ -1679,7 +3277,26 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 47강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "깊이 영상": "픽셀마다 카메라 기준 깊이 정보를 담은 영상이다.",
+        "초점거리": "카메라의 투영 배율을 결정하는 값으로 픽셀 단위로도 표현한다.",
+        "역투영": "픽셀과 깊이로 카메라 좌표계의 3차원 위치를 구한다."
+      },
+      "steps": [
+        "컵 합성 데이터를 만들고 data.yaml을 확인한다.",
+        "YOLO 가상환경에서 학습을 실행한다.",
+        "원문의 시뮬레이터와 검출 노드를 켜고 컵 상자와 깊이값을 대조한다.",
+        "좌표를 변환해 컵의 기준 위치와 차이를 측정한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nu, v, z = 360, 260, 0.8  # 픽셀과 깊이(m)\ncx, cy, fx, fy = 320, 240, 400, 400\nprint(\"카메라 기준(m)\", ((u-cx)*z/fx, (v-cy)*z/fy, z))"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 47_pl2m_vision/make_dataset.py",
+        "cd ~/nvidia-dli-lecture\n~/yolo_venv/bin/yolo detect train data=work/cup_yolo/data.yaml model=yolo11n.pt epochs=40 imgsz=640 \\\n    project=$PWD/work/cup_train name=cups"
+      ],
+      "practiceNote": "28강의 YOLO 가상환경을 사용합니다. 아래는 데이터 생성과 학습 명령이며 실시간 검출 순서는 README에서 이어집니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-48",
@@ -1687,12 +3304,48 @@
       "order": 480,
       "category": "시뮬레이션 실습",
       "title": "카메라 기반 컵 운반",
-      "summary": "검출한 위치를 기준으로 컵을 집고 운반한다.",
+      "summary": "컵 배치를 바꾸고 여러 번 관측한 결과로 원하는 색의 컵을 선택한다. 팔이 닿는 영역을 기준으로 차체 위치를 결정한 뒤 관측한 지점으로 손을 뻗는다.",
       "tags": [
         "깊이",
         "모바일 매니퓰레이션"
       ],
       "links": [
+        [
+          "핑크랩 48강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/48_pl2m_find_pick/README.md"
+        ],
+        [
+          "실습 소스 · reach_map.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/48_pl2m_find_pick/reach_map.py"
+        ],
+        [
+          "실습 소스 · pl2m_vision.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/47_pl2m_vision/pl2m_vision.py"
+        ],
+        [
+          "실습 소스 · trajectory_server.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/41_pl2m_ros2/trajectory_server.py"
+        ],
+        [
+          "실습 소스 · moveit.launch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/42_pl2m_moveit/moveit.launch.py"
+        ],
+        [
+          "실습 소스 · nav2.launch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/44_pl2m_nav/nav2.launch.py"
+        ],
+        [
+          "실습 소스 · dock.launch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/45_pl2m_dock/dock.launch.py"
+        ],
+        [
+          "실습 소스 · cup_detector.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/47_pl2m_vision/cup_detector.py"
+        ],
+        [
+          "실습 소스 · find_pick.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/48_pl2m_find_pick/find_pick.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/48_pl2m_find_pick"
@@ -1702,7 +3355,28 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 48강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "도달 영역": "팔이 특정 자세로 접근할 수 있는 위치의 집합이다.",
+        "기준 좌표계": "여러 관측값을 일관되게 표현하는 공통 기준이다.",
+        "이상값": "주변 측정과 크게 달라 확인이 필요한 값이다."
+      },
+      "steps": [
+        "컵을 섞은 장면을 열고 이동 및 팔 제어 노드를 실행한다.",
+        "47강 모델로 검출을 시작한다.",
+        "노란 컵을 지정하고 여러 번 얻은 좌표를 비교한다.",
+        "선택한 차체 위치에서 컵을 실제로 집었는지 확인한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom statistics import median\nobservations = [0.40, 0.42, 0.39, 1.20, 0.41]\nprint(\"관측 위치의 중앙값(m)\", median(observations))"
+      ],
+      "commands": [
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 47_pl2m_vision/pl2m_vision.py --shuffle 4 --front",
+        "source /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\ncd ~/nvidia-dli-lecture\npython3 41_pl2m_ros2/trajectory_server.py &\nros2 launch 42_pl2m_moveit/moveit.launch.py rviz:=false &\nros2 launch 44_pl2m_nav/nav2.launch.py rsp:=false rviz:=false &\nros2 launch 45_pl2m_dock/dock.launch.py rsp:=false",
+        "source /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\ncd ~/nvidia-dli-lecture\n~/yolo_venv/bin/python 47_pl2m_vision/cup_detector.py",
+        "source /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\ncd ~/nvidia-dli-lecture\npython3 48_pl2m_find_pick/find_pick.py --cup cup_yellow"
+      ],
+      "practiceNote": "47강 학습 모델과 README에 나온 도달 영역 자료가 필요합니다. 네 묶음을 각각 다른 터미널에서 실행하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-49",
@@ -1710,12 +3384,24 @@
       "order": 490,
       "category": "시뮬레이션 실습",
       "title": "TensorRT 추론 성능 비교",
-      "summary": "모델을 변환하고 로봇 환경에서의 처리 성능을 살펴본다.",
+      "summary": "같은 컵 검출 모델의 실행 방식을 TensorRT로 바꿔 추론 시간과 정확도를 비교한다. 모델 자체가 빨라진 정도와 카메라 입력부터 출력까지의 개선 폭이 다른 이유를 살핀다.",
       "tags": [
         "TensorRT",
         "추론"
       ],
       "links": [
+        [
+          "핑크랩 49강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/49_tensorrt/README.md"
+        ],
+        [
+          "실습 소스 · make_dataset.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/47_pl2m_vision/make_dataset.py"
+        ],
+        [
+          "실습 소스 · export_compare.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/49_tensorrt/export_compare.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/49_tensorrt"
@@ -1725,7 +3411,27 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 49강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "TensorRT": "GPU에서 신경망 추론을 최적화하는 도구다.",
+        "지연 시간": "한 입력이 결과로 나오기까지 걸리는 시간이다.",
+        "병목": "전체 처리 속도를 제한하는 단계다."
+      },
+      "steps": [
+        "47강 모델과 다른 시험용 데이터를 생성한다.",
+        "가상환경에 필요한 패키지를 준비하고 변환·비교 스크립트를 실행한다.",
+        "같은 입력에서 검출 성능과 추론 시간을 비교한다.",
+        "전체 처리 시간에 전처리와 전송 시간이 포함되는지 확인한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nbefore, after, other = 12, 4, 20  # ms\nprint(\"모델 속도 배수\", before/after)\nprint(\"전체 속도 배수\", round((before+other)/(after+other), 2))"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 47_pl2m_vision/make_dataset.py --count 200 --seed 1 --out work/cup_yolo_test",
+        "cd ~/nvidia-dli-lecture\n~/yolo_venv/bin/python -c \"import tensorrt; print(tensorrt.__version__)\"",
+        "cd ~/nvidia-dli-lecture\n~/yolo_venv/bin/python 49_tensorrt/export_compare.py"
+      ],
+      "practiceNote": "원문의 TensorRT 설치와 GPU 환경 확인을 먼저 마치세요. 다른 장비에서 만든 엔진의 호환성도 확인합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-50",
@@ -1733,7 +3439,7 @@
       "order": 500,
       "category": "USD",
       "title": "OpenUSD 장면을 여러 파일로 관리",
-      "summary": "레이어와 컴포지션 기능으로 장면을 나눠 관리한다.",
+      "summary": "하나의 USD 장면을 여러 파일로 나눠 재사용한다. 재배치 레이어를 끄거나 큰 자산을 불러오지 않도록 설정해 어떤 정보가 어느 파일에 있는지 확인한다.",
       "tags": [
         "OpenUSD",
         "Reference",
@@ -1742,6 +3448,18 @@
         "Layer"
       ],
       "links": [
+        [
+          "핑크랩 50강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/50_usd_layers/README.md"
+        ],
+        [
+          "실습 소스 · make_layers.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/50_usd_layers/make_layers.py"
+        ],
+        [
+          "실습 소스 · show_layers.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/50_usd_layers/show_layers.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/50_usd_layers"
@@ -1752,13 +3470,29 @@
         ]
       ],
       "terms": {
-        "Payload": "필요할 때 불러오거나 내려놓을 수 있는 OpenUSD 컴포지션 연결.",
-        "Variant": "동일한 장면 요소의 대안 구성을 선택할 수 있는 방식."
+        "Reference": "다른 파일의 장면 구조를 현재 장면에 참조로 연결한다.",
+        "Payload": "필요할 때 불러오도록 선택할 수 있는 외부 구성이다.",
+        "Variant": "같은 대상의 여러 구성 중 하나를 선택하는 기능이다.",
+        "레이어": "장면 속성이나 변경 사항을 담는 단위다."
       },
-      "summarySource": "핑크랩 공개 커리큘럼",
+      "summarySource": "핑크랩 GitHub의 50강 공개 실습 문서와 소스를 바탕으로 정리",
       "code": [
+        "# Python 3 · 별도 복습 예제\n# 같은 키를 가진 두 설정을 겹쳐 보는 단순 예\nbase = {\"cup\": \"A\", \"table\": \"B\"}\nedit = {\"cup\": \"C\"}\nprint(\"변경 적용\", {**base, **edit})\nprint(\"변경 해제\", base)",
         "# 참고 예제 · USD 레이어 계층 간단히 확인\nimport omni.usd\n\nstage = omni.usd.get_context().get_stage()\nif stage is not None:\n    for layer in stage.GetLayerStack():\n        print(layer.identifier)"
-      ]
+      ],
+      "steps": [
+        "부스 장면을 여러 USD 파일로 생성한다.",
+        "기본 구성을 열어 참조 경로와 선택된 변형을 정리한다.",
+        "rearrange.usda를 음소거해 원래 배치와 비교한다.",
+        "payload를 제외해 어떤 대상이 빠지는지 확인한다."
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 50_usd_layers/make_layers.py",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 50_usd_layers/show_layers.py",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 50_usd_layers/show_layers.py --mute rearrange.usda",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 50_usd_layers/show_layers.py --no-payload"
+      ],
+      "practiceNote": "첫 코드는 속성 덮어쓰기의 간단한 비유입니다. 두 번째 코드는 장면을 연 Isaac Sim Script Editor에서 실행하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-51",
@@ -1766,11 +3500,19 @@
       "order": 510,
       "category": "Isaac Sim 기초",
       "title": "장면 조작용 익스텐션 제작",
-      "summary": "UI 버튼으로 물체의 위치를 초기화하는 기능을 구성한다.",
+      "summary": "컵을 다시 놓는 동작을 Isaac Sim 확장 기능의 버튼으로 만든다. 활성화부터 종료까지 창과 이벤트가 언제 생성되고 정리되는지 확인한다.",
       "tags": [
         "Extension"
       ],
       "links": [
+        [
+          "핑크랩 51강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/51_extension/README.md"
+        ],
+        [
+          "실습 소스 · open_with_extension.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/51_extension/open_with_extension.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/51_extension"
@@ -1780,7 +3522,27 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 51강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "Extension": "앱에 필요한 기능을 더하는 모듈이다.",
+        "extension.toml": "확장 정보와 의존성 등을 선언하는 설정 파일이다.",
+        "콜백": "버튼 클릭 같은 이벤트가 발생했을 때 호출되는 함수다.",
+        "Undo": "이전 상태를 복원해 작업을 취소하는 기능이다."
+      },
+      "steps": [
+        "설정 파일에서 확장 모듈 이름과 의존성을 확인한다.",
+        "확장을 포함한 앱을 열고 컵의 현재 배치를 기록한다.",
+        "버튼으로 재배치한 뒤 실행 취소 결과를 확인한다.",
+        "창을 닫고 테스트 모드로 동작을 재검사한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\ncups = {\"red\": (2, 1), \"blue\": (4, 1)}\nbefore = cups.copy()\ncups[\"red\"] = (0, 0)\nprint(\"변경\", cups)\ncups = before\nprint(\"복원\", cups)"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 51_extension/open_with_extension.py",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 51_extension/open_with_extension.py --test"
+      ],
+      "practiceNote": "먼저 50강 장면 파일을 준비하세요. 확장을 껐다 켰을 때 창이나 이벤트가 중복되지 않는지도 살펴보세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-52",
@@ -1788,11 +3550,31 @@
       "order": 520,
       "category": "Isaac Lab",
       "title": "OpenArm Reach 및 PL-2M 팔 학습",
-      "summary": "목표 위치에 도달하는 로봇 팔 정책을 학습한다.",
+      "summary": "OpenArm Reach 과제로 목표 도달 학습을 살펴본 뒤 PL-2M 왼팔에 적용한다. 손끝 위치만 가까운 경우와 방향까지 맞춘 경우를 각각 평가한다.",
       "tags": [
         "OpenArm Reach"
       ],
       "links": [
+        [
+          "핑크랩 52강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/52_openarm_reach/README.md"
+        ],
+        [
+          "실습 소스 · pl2m_reach_env.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/52_openarm_reach/pl2m_reach_env.py"
+        ],
+        [
+          "실습 소스 · reach_samples.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/52_openarm_reach/reach_samples.py"
+        ],
+        [
+          "실습 소스 · train.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/52_openarm_reach/train.py"
+        ],
+        [
+          "실습 소스 · play.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/52_openarm_reach/play.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/52_openarm_reach"
@@ -1802,7 +3584,29 @@
           "https://isaac-sim.github.io/IsaacLab/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 52강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "엔드 이펙터": "로봇 팔 끝에서 작업을 수행하는 부분이다.",
+        "Reach": "손끝이 목표 위치나 자세에 도달하도록 학습하는 과제다.",
+        "방향 오차": "목표와 실제 자세의 회전 차이다."
+      },
+      "steps": [
+        "기본 OpenArm 과제에서 위치와 방향 보상을 찾는다.",
+        "PL-2M 모델 경로를 확인하고 도달 가능한 목표를 표본으로 만든다.",
+        "왼팔 정책을 학습한다.",
+        "256개 환경에서 재생해 손끝 위치와 방향 오차를 각각 기록한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nfrom math import dist\ntarget, tip = (0.3, 0, 0.8), (0.27, 0, 0.76)\nprint(\"손끝 거리(cm)\", round(dist(target, tip)*100, 1))\nprint(\"한 축의 각도 오차(도)\", abs((355-5+180)%360-180))"
+      ],
+      "commands": [
+        "cd ~/IsaacLab\n./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/train.py --task Isaac-Reach-OpenArm-v0 --headless",
+        "cd ~/nvidia-dli-lecture\nls work/pl2m/pl2m.urdf",
+        "cd ~/nvidia-dli-lecture\n~/IsaacLab/isaaclab.sh -p 52_openarm_reach/reach_samples.py --headless",
+        "cd ~/nvidia-dli-lecture\n~/IsaacLab/isaaclab.sh -p 52_openarm_reach/train.py --headless",
+        "cd ~/nvidia-dli-lecture\n~/IsaacLab/isaaclab.sh -p 52_openarm_reach/play.py --headless --num_envs 256 --seconds 12"
+      ],
+      "practiceNote": "29강 Isaac Lab과 37강 PL-2M 모델이 필요합니다. 첫 과제와 왼팔 학습은 별도 실험입니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-53",
@@ -1810,11 +3614,23 @@
       "order": 530,
       "category": "시뮬레이션 실습",
       "title": "가상 전시장으로 경로 검증",
-      "summary": "장애물을 배치하고 바뀐 이동 경로를 점검한다.",
+      "summary": "가상 부스에 새 상자를 놓고 저장된 로봇 이동 경로가 막히는지 검토한다. 위치와 적재 높이를 바꾸며 통로 여유와 쌓인 상자의 안정성을 따로 본다.",
       "tags": [
         "디지털 트윈"
       ],
       "links": [
+        [
+          "핑크랩 53강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/53_booth_twin/README.md"
+        ],
+        [
+          "실습 소스 · twin.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/53_booth_twin/twin.py"
+        ],
+        [
+          "실습 소스 · review.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/53_booth_twin/review.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/53_booth_twin"
@@ -1824,7 +3640,26 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 53강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "디지털 트윈": "현실 공간이나 설비를 가상으로 재현해 변화를 시험하는 모델이다.",
+        "여유 거리": "두 물체의 경계 사이에 남는 거리다.",
+        "적재 단수": "상자를 수직 방향으로 쌓은 층수다."
+      },
+      "steps": [
+        "50강의 장면과 README에 지정한 경로 자료를 확인한다.",
+        "현재 배치를 사진으로 저장한다.",
+        "새 위치에 3단으로 놓고 같은 경로에서 간격이 줄어든 곳을 찾는다.",
+        "원문에서 위치 흔들림과 낙하 시험 조건을 바꿔 결과를 비교한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\n# 평행한 양쪽 경계 사이의 단순 폭 비교\naisle, box, robot = 1.20, 0.45, 0.60\nspare = aisle - box - robot\nprint(\"남은 총 폭(cm)\", round(spare*100, 1))"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 53_booth_twin/review.py --photo now.png",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 53_booth_twin/review.py --at 6.5 -3.0 --layers 3 --photo a.png"
+      ],
+      "practiceNote": "예제는 폭만 비교합니다. 실제 장면에서는 회전 시 필요한 공간과 적재 상태도 함께 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-54",
@@ -1832,12 +3667,32 @@
       "order": 540,
       "category": "센서 및 카메라",
       "title": "로봇 카메라에 인식 모델 결합",
-      "summary": "영상에서 이름으로 물체를 찾고 거리 추정 등을 실험한다.",
+      "summary": "한 카메라 장면에 여러 사전 학습 모델을 적용해 말로 지정한 대상 찾기, 영상 질문 응답과 깊이 예측을 비교한다. 물체의 이름을 맞힌 경우에도 거리 추정이 달라질 수 있음을 확인한다.",
       "tags": [
         "객체 검출",
         "거리 추정"
       ],
       "links": [
+        [
+          "핑크랩 54강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/54_pl2m_models/README.md"
+        ],
+        [
+          "실습 소스 · models.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/54_pl2m_models/models.py"
+        ],
+        [
+          "실습 소스 · pl2m_vision.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/47_pl2m_vision/pl2m_vision.py"
+        ],
+        [
+          "실습 소스 · dock.launch.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/45_pl2m_dock/dock.launch.py"
+        ],
+        [
+          "실습 소스 · try_models.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/54_pl2m_models/try_models.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/54_pl2m_models"
@@ -1847,7 +3702,26 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 54강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "프롬프트": "원하는 물체나 질문을 글로 적어 모델에 주는 입력이다.",
+        "시각 질의응답": "이미지와 질문을 함께 입력해 답을 얻는 작업이다.",
+        "단안 깊이": "카메라 한 시점의 영상으로 추정하는 깊이 정보다."
+      },
+      "steps": [
+        "README의 모델 의존성과 저장 공간을 확인한다.",
+        "로봇을 작업대 앞에 둔 장면을 연다.",
+        "별도 터미널에서 여러 모델을 실행하고 비교 그림을 저장한다.",
+        "질문을 바꿀 때의 검출 결과와 깊이 추정 순서를 실제 배치와 대조한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\n# 가까운 물체일수록 추정값이 작은 예시\ndepth = {\"컵\": 0.4, \"의자\": 1.3, \"탁자\": 0.9}\nprint(\"가까운 순서\", sorted(depth, key=depth.get))"
+      ],
+      "commands": [
+        "# 터미널 1\nsource /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 47_pl2m_vision/pl2m_vision.py --start drinks --docked\n# 터미널 2\nsource /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\nros2 launch 45_pl2m_dock/dock.launch.py",
+        "source /opt/ros/jazzy/setup.bash\nsource ~/pinklab_robotworld2026/install/setup.bash\ncd ~/nvidia-dli-lecture\n~/yolo_venv/bin/python 54_pl2m_models/try_models.py --save models.png"
+      ],
+      "practiceNote": "첫 실행에서는 모델 파일을 내려받을 수 있습니다. 깊이 출력이 상대적인 값인지 미터 단위인지 모델별로 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "course-55",
@@ -1855,12 +3729,36 @@
       "order": 550,
       "category": "시뮬레이션 실습",
       "title": "MobilityGen 주행 데이터 구성",
-      "summary": "주행을 기록한 뒤 재생하여 영상을 생성한다.",
+      "summary": "MobilityGen에 Pinky Pro를 등록하고 주행을 기록한다. 저장된 움직임을 재생해 영상을 나중에 렌더링하는 방식으로 주행 수집과 영상 생성을 분리한다.",
       "tags": [
         "MobilityGen",
         "합성 데이터"
       ],
       "links": [
+        [
+          "핑크랩 55강 · 전체 실습 순서와 준비 사항",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/55_pinky_mobilitygen/README.md"
+        ],
+        [
+          "실습 소스 · pinky_robot.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/55_pinky_mobilitygen/pinky_robot.py"
+        ],
+        [
+          "실습 소스 · read_data.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/55_pinky_mobilitygen/read_data.py"
+        ],
+        [
+          "실습 소스 · prepare.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/55_pinky_mobilitygen/prepare.py"
+        ],
+        [
+          "실습 소스 · record.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/55_pinky_mobilitygen/record.py"
+        ],
+        [
+          "실습 소스 · replay.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/55_pinky_mobilitygen/replay.py"
+        ],
         [
           "핑크랩 강의별 실습 문서와 코드",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/55_pinky_mobilitygen"
@@ -1870,7 +3768,28 @@
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 GitHub의 55강 공개 실습 문서와 소스를 바탕으로 정리",
+      "terms": {
+        "MobilityGen": "로봇 주행 데이터의 수집과 재생을 지원하는 도구다.",
+        "기록": "시간에 따른 로봇의 상태와 주행 정보를 남기는 단계다.",
+        "리플레이": "저장한 상태를 시간 순으로 재현하는 과정이다.",
+        "렌더링": "가상 장면에서 센서용 영상 등을 계산하는 작업이다."
+      },
+      "steps": [
+        "로봇 등록 코드와 준비 스크립트에서 모델 경로를 확인한다.",
+        "준비 작업을 실행하고 120초 동안 주행을 기록한다.",
+        "README의 자료 읽기 단계에서 저장 위치와 시간 순서를 확인한다.",
+        "기록을 재생해 생성된 영상이 주행 시점과 맞는지 확인한다."
+      ],
+      "code": [
+        "# Python 3 · 별도 복습 예제\nseconds, fps = 120, 10\nframes = seconds * fps\nprint(\"예상 영상 수\", frames)\nprint(\"장당 0.5 MB 가정\", frames*0.5, \"MB\")"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 55_pinky_mobilitygen/prepare.py",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 55_pinky_mobilitygen/record.py --seconds 120",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 55_pinky_mobilitygen/replay.py"
+      ],
+      "practiceNote": "기록이 끝난 뒤 재생하세요. 예제의 초당 프레임 수와 크기는 저장 공간을 가늠하기 위한 가정입니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
     },
     {
       "id": "yt-XwrURQryZ-E",

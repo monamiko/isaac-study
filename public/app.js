@@ -153,7 +153,7 @@ function card(lesson) {
     (lesson.duration ? '<span class="length">' + duration(lesson.duration) + '</span>' : '') + '</div>' +
     '<div class="card-copy"><div class="tags"><span>' + esc(lesson.category) + '</span>' +
     (isNew(lesson.published || lesson.added) ? '<span class="new-tag">신규</span>' : '') + '</div>' +
-    '<h3>' + esc(lesson.title) + '</h3><p>' + esc(metadata) + '</p><span class="status ' + saved.status + '">' +
+    '<h3>' + esc(lesson.topic || lesson.title) + '</h3><p>' + esc(metadata) + '</p><span class="status ' + saved.status + '">' +
     statuses[saved.status] + '</span></div></a><button class="star ' + (saved.favorite ? 'selected' : '') +
     '" data-action="favorite" data-id="' + esc(lesson.id) + '" aria-pressed="' + saved.favorite +
     '" aria-label="' + esc(lesson.title) + ' 즐겨찾기">' + (saved.favorite ? '★' : '☆') + '</button></article>';
@@ -168,19 +168,32 @@ function categoryProgress() {
   }).join('') + '</div>';
 }
 
+function ubuntuIntro() {
+  const prep = lessons.filter(item => item.prep);
+  if (!prep.length) return '';
+  const commandLine = prep.find(item => item.order === 2) || prep[0];
+  const done = prep.filter(item => record(item).status === 'done').length;
+  return '<section class="panel ubuntu"><div><h2>Ubuntu가 처음이라면</h2>' +
+    '<p>한빛미디어 · Ubuntu 24.04 기초 · ' + done + '/' + prep.length + ' 완료</p></div>' +
+    '<div class="row"><a class="btn secondary" href="#courses/' + esc(commandLine.id) +
+    '">기본 명령어부터 시작하기</a><button class="text-link" data-action="category" data-value="Ubuntu 기초">' +
+    '기초 ' + prep.length + '강 보기 →</button></div></section>';
+}
+
 function home() {
   const summary = stats(lessons, state);
   const recent = lessons.filter(item => record(item).visited)
     .sort((a, b) => record(b).visited.localeCompare(record(a).visited));
   const resume = recent.find(item => record(item).status === 'active') ||
-    lessons.find(item => item.videoId && record(item).status === 'new') || recent[0];
+    lessons.find(item => !item.prep && item.videoId && record(item).status === 'new') ||
+    lessons.find(item => item.prep && record(item).status === 'new') || recent[0];
   const latest = lessons.filter(item => item.videoId).sort(latestFirst).slice(0, 3);
   const favorites = lessons.filter(item => record(item).favorite).slice(0, 3);
   return '<section class="hero"><div class="orb" aria-hidden="true"><i></i><b></b></div><div class="hero-copy">' +
     '<p class="eyebrow"><span></span> NVIDIA ISAAC SIM &amp; ISAAC LAB</p><h1>나의 로보틱스<br>학습 대시보드<span>.</span></h1>' +
     '<p>핑크랩 강의를 따라 로봇을 만들고, 실습과 배움을 기록하세요.</p><div class="row">' +
     (resume ? '<a class="btn primary" href="#courses/' + esc(resume.id) + '">' + (recent.length ? '이어서 학습하기' : '첫 강의 시작하기') + ' <span aria-hidden="true">→</span></a>' : '') +
-    '<a class="btn secondary" href="#courses">강의 둘러보기</a></div></div></section>' + metricsStanza(summary) +
+    '<a class="btn secondary" href="#courses">강의 둘러보기</a></div></div></section>' + ubuntuIntro() + metricsStanza(summary) +
     '<section class="panel resume"><div><h2>학습 이어가기</h2>' +
     (resume ? '<p>' + esc([number(resume), resume.title].filter(Boolean).join(' · ')) + '</p>' : '<p>강의를 열면 여기에 표시됩니다.</p>') +
     '</div>' + (resume ? '<a class="text-link" href="#courses/' + esc(resume.id) + '">강의 열기 →</a>' : '') + '</section>' +
@@ -201,7 +214,7 @@ function courseResults() {
   const compact = value => value.replace(/[^\p{L}\p{N}]/gu, '');
   const items = lessons.filter(item => {
     const saved = record(item);
-    const text = [item.title, item.category, number(item), item.summary, ...(item.tags || []),
+    const text = [item.title, item.author, item.topic, item.category, number(item), item.summary, ...(item.tags || []),
       ...Object.keys(item.terms || {})].join(' ').toLowerCase();
     const normalized = compact(text);
     return words.every(word => text.includes(word) || (compact(word) && normalized.includes(compact(word)))) &&
@@ -215,7 +228,7 @@ function courseResults() {
 
 function coursePage() {
   const playable = lessons.filter(item => item.videoId).length;
-  return heading('강의 라이브러리', '핑크랩 공식 커리큘럼과 실습 영상 · 재생 가능 ' + playable + '개',
+  return heading('강의 라이브러리', '핑크랩 실습 과정 · 한빛미디어 Ubuntu 기초 · 재생 가능 ' + playable + '개',
     '<a class="btn secondary" href="#settings">영상 직접 추가</a>') +
     '<section class="panel filters" aria-label="강의 필터">' +
     '<label class="search"><span>검색</span><input type="search" name="search" placeholder="강의 제목, URDF, 센서 등" value="' + esc(filter.search) + '"></label>' +
@@ -231,13 +244,14 @@ function detail(lesson) {
   const saved = record(lesson);
   const index = lessons.indexOf(lesson);
   const neighboring = (item, label) => item ? '<a class="btn secondary" href="#courses/' + esc(item.id) + '">' + label + '</a>' : '<span></span>';
-  const metadata = [number(lesson), lesson.category, lesson.duration ? duration(lesson.duration) : '',
+  const metadata = [number(lesson), lesson.category, lesson.author, lesson.duration ? duration(lesson.duration) : '',
     lesson.published ? day(lesson.published) : lesson.videoId ? '등록일 미확인' : '영상 링크 확인 대기'].filter(Boolean);
   const detailList = (label, list) => list?.length ? '<h3>' + label + '</h3><ol>' +
     list.map(text => '<li>' + esc(text) + '</li>').join('') + '</ol>' : '';
   const blocks = (label, list) => list?.length ? '<h3>' + label + '</h3>' +
     list.map(text => '<pre><code>' + esc(text) + '</code></pre>').join('') : '';
-  return '<a class="text-link back" href="#courses">← 강의 목록</a>' +
+  return (lesson.prep ? '<button class="text-link back" data-action="category" data-value="Ubuntu 기초">← Ubuntu 기초 목록</button>' :
+    '<a class="text-link back" href="#courses">← 강의 목록</a>') +
     heading(lesson.title, metadata.join(' · '),
       '<button class="btn secondary" data-action="favorite" data-id="' + esc(lesson.id) + '" aria-pressed="' + saved.favorite + '">' +
       (saved.favorite ? '★ 즐겨찾기' : '☆ 즐겨찾기') + '</button>') +
@@ -245,7 +259,7 @@ function detail(lesson) {
     (lesson.videoId ? '<div class="player" id="player"><button class="play" data-action="play" data-id="' + esc(lesson.id) +
       '"><span aria-hidden="true">▶</span> 앱에서 재생</button></div><div class="row player-links">' +
       link(watch(lesson), 'YouTube에서 열기', 'btn secondary') + '<small>앱 내 재생이 제한되면 원본 영상으로 열 수 있습니다.</small></div>'
-      : '<p class="empty">연결할 영상 주소를 아직 확인하지 못했습니다.</p><div class="row">' +
+      : '<p class="empty">아래 자료로 먼저 실습할 수 있습니다. 핑크랩 영상이 공개되고 강의 번호가 확인되면 자동으로 연결됩니다.</p><div class="row">' +
       link(channel, '핑크랩 채널', 'btn secondary') + '<button class="btn secondary" data-action="link" data-id="' + esc(lesson.id) + '">영상 연결</button></div>') +
     '</section><div class="between neighbors">' + neighboring(lessons[index - 1], '← 이전 강의') +
     neighboring(lessons[index + 1], '다음 강의 →') + '</div>' +
@@ -257,7 +271,7 @@ function detail(lesson) {
     (lesson.practiceNote ? '<p class="practice-note">' + esc(lesson.practiceNote) + '</p>' : '') +
     detailList('참고 실습 순서', lesson.steps) + blocks('예제 코드', lesson.code) + blocks('터미널 명령어', lesson.commands) +
     '<h3>출처와 참고 문서</h3><ul>' + [...(lesson.links || []),
-      ['핑크랩 커리큘럼', source]].map(([label, url]) => '<li>' + link(url, label) + '</li>').join('') +
+      ...(lesson.prep ? [] : [['핑크랩 커리큘럼', source]])].map(([label, url]) => '<li>' + link(url, label) + '</li>').join('') +
     '</ul></section></div><div><section class="panel study-controls"><h2>학습 관리</h2>' +
     '<label>학습 상태<select name="lessonStatus">' + opts(Object.entries(statuses), saved.status) + '</select></label>' +
     '<label class="check"><input name="practiced" type="checkbox"' + (saved.practiced ? ' checked' : '') + '> 실습 완료</label></section>' +
@@ -300,10 +314,11 @@ function settingsPage() {
     (standalone.matches ? '설치 안내' : '앱 설치') + '</button><button class="btn secondary" data-action="app-update">앱 업데이트 확인</button>' +
     (pendingUpdate ? '<button class="btn primary" data-action="apply">새 버전 적용</button>' : '') + '</div></section>' +
     '<section class="panel"><h2>강의 목록</h2><p>카탈로그 변경일 ' + day(catalog.updated) +
-    '<br>이 기기에서 마지막 확인 ' + day(state.checked) + '</p>' +
+    '<br>마지막 수동 확인 ' + day(state.checked) + '</p>' +
     '<button class="btn primary" data-action="refresh">강의 목록 업데이트</button><ul>' +
     '<li>' + link('https://www.youtube.com/playlist?list=PLF7gKbmQxJ10', 'Isaac Sim 재생목록') + '</li>' +
-    '<li>' + link('https://www.youtube.com/playlist?list=PLTOIVjwmRGRs', '펜듈럼 Sim-to-Real 재생목록') + '</li></ul></section>' +
+    '<li>' + link('https://www.youtube.com/playlist?list=PLTOIVjwmRGRs', '펜듈럼 Sim-to-Real 재생목록') + '</li>' +
+    '<li>' + link('https://www.youtube.com/playlist?list=PLVsNizTWUw7HAcyW6bma7trGJfiTSDA44', '한빛미디어 Ubuntu 기초') + '</li></ul></section>' +
     '<section class="panel"><h2>영상 직접 추가</h2><form id="add-video">' +
     '<label>YouTube 주소 또는 영상 ID<input name="video" required maxlength="500" placeholder="https://youtu.be/…"></label>' +
     '<label>기존 커리큘럼 강의에 연결<select name="lessonLink">' +
@@ -318,7 +333,7 @@ function settingsPage() {
     '<section class="panel"><h2>학습 데이터</h2><p>백업에는 진도, 즐겨찾기, 노트, 추가 영상이 들어갑니다. 백업을 불러오면 현재 데이터가 교체됩니다.</p>' +
     '<div class="row"><button class="btn secondary" data-action="backup">JSON 백업</button>' +
     '<label class="btn secondary upload">백업 불러오기<input type="file" name="restore" accept="application/json,.json"></label></div>' +
-    '<h3>콘텐츠 출처</h3><p>Isaac Study는 비상업적 개인 학습 앱입니다. 영상은 핑크랩 YouTube에서 제공됩니다.</p>' +
+    '<h3>콘텐츠 출처</h3><p>Isaac Study는 비상업적 개인 학습 앱입니다. 로봇 강의는 핑크랩, Ubuntu 기초는 한빛미디어의 YouTube 원본 영상으로 연결됩니다.</p>' +
     link(channel, '핑크랩 YouTube') + ' · ' + link('https://pinklab.art/', '핑크랩 홈페이지') + '</section></div>' +
     '<dialog id="install-help"><h2>홈 화면에 설치</h2><p>Android Chrome에서 앱 주소를 열고 ⋮ 메뉴의 <b>홈 화면에 추가 → 설치</b>를 선택하세요.</p>' +
     '<p>Windows Chrome 또는 Edge에서는 주소창의 설치 아이콘이나 브라우저의 앱 메뉴를 이용하세요.</p><form method="dialog"><button class="btn primary">닫기</button></form></dialog>';
@@ -335,9 +350,37 @@ function refreshResults() {
   if (results) results.innerHTML = courseResults();
 }
 
+// Refresh the lesson catalog independently of the study record and app shell.
+let lastCheck = 0;
+let checking = false;
+async function checkPublishedLessons() {
+  if (checking || !navigator.onLine || document.hidden || Date.now() - lastCheck < 3600000) return;
+  checking = true;
+  try {
+    const data = await getCatalog(true);
+    lastCheck = Date.now();
+    if (!(Date.parse(data.updated) > Date.parse(catalog.updated))) return;
+    const { view, id } = currentRoute();
+    const wasWaiting = id && lessons.some(item => item.id === id && !item.videoId);
+    localStorage.setItem(catalogKey, JSON.stringify(data));
+    catalog = data;
+    loadLessons();
+    // Avoid interrupting playback, text input and the manual add form.
+    if (view === 'courses' && !id) refreshResults();
+    else if (view === 'home' || view === 'progress' || view === 'notes') render();
+    else if (wasWaiting && lessons.some(item => item.id === id && item.videoId)) {
+      if (main.querySelector('textarea:focus, select:focus')) notify('영상이 연결됐습니다. 강의를 다시 열면 볼 수 있습니다.');
+      else render();
+    }
+  } catch { /* Keep using the last working offline copy. */ }
+  finally { checking = false; }
+}
+
 async function refreshCatalog() {
   try {
     const data = await getCatalog(true);
+    if (Date.parse(data.updated) < Date.parse(catalog.updated)) return notify('기기에 더 최신 강의 목록이 있습니다.');
+    lastCheck = Date.now();
     const oldVideos = new Set(lessons.map(item => item.videoId).filter(Boolean));
     localStorage.setItem(catalogKey, JSON.stringify(data));
     catalog = data;
@@ -515,7 +558,14 @@ async function boot() {
   render(Boolean(location.hash));
   if (startupWarning) notify(startupWarning);
   window.addEventListener('hashchange', () => render(true));
-  window.addEventListener('online', connection);
+  window.addEventListener('online', () => {
+    connection();
+    lastCheck = 0;
+    checkPublishedLessons();
+  });
+  document.addEventListener('visibilitychange', checkPublishedLessons);
+  setInterval(checkPublishedLessons, 3600000);
+  checkPublishedLessons();
   window.addEventListener('offline', connection);
   systemTheme.addEventListener('change', theme);
   document.querySelector('#theme').addEventListener('click', () => {
