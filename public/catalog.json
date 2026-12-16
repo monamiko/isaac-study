@@ -1,0 +1,1676 @@
+{
+  "version": 1,
+  "updated": "2026-12-16T03:00:00Z",
+  "sources": {
+    "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
+    "playlists": [
+      "https://www.youtube.com/playlist?list=PLF7gKbmQxJ10",
+      "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "course-01",
+      "number": 1,
+      "order": 10,
+      "category": "설치 및 환경 설정",
+      "title": "Isaac Sim 설치하기 (Ubuntu 24.04) | 핑크랩 Isaac Sim 강좌 1강",
+      "summary": "GPU와 드라이버를 확인하고 시뮬레이터 설치를 검증한다.",
+      "tags": [
+        "Ubuntu",
+        "RTX",
+        "NVIDIA Driver"
+      ],
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/01_install"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "terms": {
+        "GPU 드라이버": "운영체제와 GPU 사이에서 연산과 그래픽 기능을 제공하는 소프트웨어.",
+        "Headless": "그래픽 창을 표시하지 않고 시뮬레이터를 실행하는 방식."
+      },
+      "steps": [
+        "Ubuntu와 GPU 드라이버 상태를 확인한다.",
+        "실습 저장소의 1강 안내로 Isaac Sim 5.1을 준비한다.",
+        "호환성 검사 뒤 창 없이 큐브 낙하 실습을 실행한다."
+      ],
+      "commands": [
+        "nvidia-smi"
+      ],
+      "videoId": "61xN_RzFJMg",
+      "duration": 323,
+      "published": "2026-12-03T15:53:04-08:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "course-02",
+      "number": 2,
+      "order": 20,
+      "category": "Isaac Sim 기초",
+      "title": "Isaac Sim 처음 실행하기와 화면 구성 | 핑크랩 Isaac Sim 강좌 2강",
+      "summary": "시뮬레이터를 시작하고 화면의 주요 작업 영역을 살펴본다.",
+      "tags": [
+        "Viewport",
+        "Stage",
+        "Property"
+      ],
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/02_launch"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "terms": {
+        "Viewport": "장면을 보고 조작하는 화면.",
+        "Stage": "OpenUSD 장면의 객체 계층을 보여 주는 패널."
+      },
+      "videoId": "0fHqXgMwXCA",
+      "duration": 294,
+      "published": "2026-12-03T19:21:24-08:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "course-03",
+      "number": 3,
+      "order": 30,
+      "category": "Isaac Sim 기초",
+      "title": "Isaac Sim 첫 장면 만들기 — 큐브를 떨어뜨리며 배우는 물리 | 핑크랩 Isaac Sim 강좌 3강",
+      "summary": "큐브, 지면, 충돌 설정으로 낙하를 재현한다.",
+      "tags": [
+        "PhysX",
+        "강체",
+        "중력"
+      ],
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/03_first_scene"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "terms": {
+        "강체": "시뮬레이션에서 질량과 속도를 가지고 움직이는 물체.",
+        "충돌체": "충돌 계산에 사용하는 형태. 화면에 보이는 메시와 다를 수 있다."
+      },
+      "steps": [
+        "큐브와 Physics Scene을 만든다.",
+        "강체와 충돌체 속성 및 바닥을 추가한다.",
+        "낙하 결과를 보고 장면을 USD로 저장한다.",
+        "강의 코드에서 물리 설정을 하나씩 빼서 차이를 관찰한다."
+      ],
+      "videoId": "JppqFyyZNP4",
+      "duration": 443,
+      "published": "2026-12-04T17:20:52-08:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼",
+      "code": [
+        "# 참고 예제 · Isaac Sim Script Editor에서 현재 장면 검사\nimport omni.usd\n\nstage = omni.usd.get_context().get_stage()\nif stage is not None:\n    for prim in stage.Traverse():\n        print(prim.GetPath(), prim.GetTypeName())"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 03_first_scene/falling_cube.py"
+      ]
+    },
+    {
+      "id": "course-04",
+      "number": 4,
+      "order": 40,
+      "category": "로봇 모델링",
+      "title": "Isaac Sim에서 바퀴 로봇 직접 만들기 — Xform · 관절 · 구동 | 핑크랩 Isaac Sim 강좌 4강",
+      "summary": "로봇 몸체와 바퀴를 구성하고 구동 관절을 연결한다.",
+      "tags": [
+        "Xform",
+        "Joint",
+        "Drive"
+      ],
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/04_build_robot"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "terms": {
+        "Xform": "장면에서 이동, 회전, 크기 변환을 표현하는 USD 프림.",
+        "회전 관절": "하나의 회전축을 중심으로 움직이는 두 물체의 연결."
+      },
+      "videoId": "uCNTxiviVjY",
+      "duration": 857,
+      "published": "2026-12-05T16:00:07-08:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "course-05",
+      "number": 5,
+      "order": 50,
+      "category": "로봇 제어",
+      "title": "Isaac Sim 로봇 조종하기 — Differential Controller와 키보드 | 핑크랩 Isaac Sim 강좌 5강",
+      "summary": "좌우 바퀴의 속도를 지정하여 로봇을 조종한다.",
+      "tags": [
+        "Articulation Root",
+        "Differential Controller"
+      ],
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/05_control"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "terms": {
+        "차동 구동": "양쪽 바퀴의 속도 차이로 로봇의 방향을 바꾸는 구동 방식."
+      },
+      "videoId": "7jTzHlqvFtw",
+      "duration": 543,
+      "published": "2026-12-06T14:51:42-08:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "course-06",
+      "number": 6,
+      "order": 60,
+      "category": "센서 및 카메라",
+      "title": "Isaac Sim 로봇에 카메라와 라이다 달기 | 핑크랩 Isaac Sim 강좌 6강",
+      "summary": "두 센서를 로봇에 장착하고 출력을 살펴본다.",
+      "tags": [
+        "RGB",
+        "LiDAR"
+      ],
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/06_sensors"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "terms": {
+        "라이다": "레이저 신호로 거리를 측정하는 센서.",
+        "RGB": "빨강, 초록, 파랑 세 채널로 영상을 표현하는 방식."
+      },
+      "videoId": "oiR1hZJBBaw",
+      "duration": 737,
+      "published": "2026-12-07T21:00:31-08:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "course-07",
+      "number": 7,
+      "order": 70,
+      "category": "ROS 2 연동",
+      "title": "Isaac Sim과 ROS 2 연결하기 — 라이다 · 카메라를 토픽으로, RViz2로 확인 | 핑크랩 Isaac Sim 강좌 7강",
+      "summary": "Isaac Sim 센서 출력을 ROS 2에 전달한다.",
+      "tags": [
+        "LaserScan",
+        "Image",
+        "RViz2"
+      ],
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/07_ros2"
+        ],
+        [
+          "ROS 2 Jazzy 문서",
+          "https://docs.ros.org/en/jazzy/"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "terms": {
+        "토픽": "ROS 2 노드가 메시지를 주고받는 이름 있는 채널.",
+        "LaserScan": "평면 레이저 스캔을 전달하는 ROS 메시지 형식.",
+        "RViz2": "ROS 2 데이터를 시각화하는 도구."
+      },
+      "steps": [
+        "ROS 2 Jazzy 실행 환경과 Isaac Sim ROS 2 Bridge를 준비한다.",
+        "Action Graph에서 라이다와 카메라 토픽을 구성한다.",
+        "재생 중 토픽과 메시지 형식을 터미널에서 확인한다.",
+        "RViz2에 라이다와 영상을 표시한다."
+      ],
+      "commands": [
+        "ros2 topic list\nros2 topic info /scan_lidar\nros2 topic info /rgb"
+      ],
+      "videoId": "5e1bUX8UcLk",
+      "duration": 932,
+      "published": "2026-12-08T21:00:16-08:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "yt-giYzOLA7-7g",
+      "label": "7-1강",
+      "order": 71,
+      "category": "Isaac Sim 기초",
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "giYzOLA7-7g",
+      "title": "3~7강의 스크립트 코드 읽기 — 마우스로 누른 것이 코드의 어느 줄인가 | 핑크랩 Isaac Sim 강좌 7-1",
+      "duration": 398,
+      "published": "2026-12-09T19:04:43-08:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "course-08",
+      "number": 8,
+      "order": 80,
+      "category": "URDF",
+      "title": "Isaac Sim으로 URDF 로봇 가져오기 — Carter | 핑크랩 Isaac Sim 강좌 8강",
+      "summary": "Carter URDF 파일을 읽고 로봇을 시뮬레이터로 불러온다.",
+      "tags": [
+        "Carter",
+        "URDF Importer"
+      ],
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/08_urdf_import"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "terms": {
+        "URDF": "로봇의 링크, 관절 및 물리·시각 속성을 XML로 표현하는 형식."
+      },
+      "videoId": "5quk45ypDUU",
+      "duration": 455,
+      "published": "2026-12-11T05:00:35+00:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "yt-4vSelWLJlI0",
+      "label": "8-1강",
+      "order": 81,
+      "category": "URDF",
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/08_urdf_import"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "4vSelWLJlI0",
+      "title": "carter.urdf 코드 읽기 — 설계도 파일 한 개가 로봇이 되기까지 | 핑크랩 Isaac Sim 강좌 8-1",
+      "duration": 363,
+      "published": "2026-12-12T09:00:39+00:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "course-09",
+      "number": 9,
+      "order": 90,
+      "category": "로봇 제어",
+      "title": "URDF로 가져온 로봇 운전하기 — 차동 제어기와 속도 제한 | 핑크랩 Isaac Sim 강좌 9강",
+      "summary": "가져온 Carter의 바퀴 제어와 속도 한계를 설정한다.",
+      "tags": [
+        "Differential Controller",
+        "속도 제한"
+      ],
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/09_carter_drive"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "4wdNqXbVJb0",
+      "duration": 682,
+      "published": "2026-12-13T05:00:14+00:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "course-10",
+      "number": 10,
+      "order": 100,
+      "category": "센서 및 카메라",
+      "title": "가져온 로봇에 센서 달기 — 카메라 · 라이다, 그리고 Nova Carter | 핑크랩 Isaac Sim 강좌 10강",
+      "summary": "센서를 직접 붙이고 센서가 구성된 로봇과 비교한다.",
+      "tags": [
+        "Nova Carter",
+        "카메라",
+        "라이다"
+      ],
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/10_carter_sensors"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "qb1b0nuNZWI",
+      "duration": 830,
+      "published": "2026-12-14T05:00:34+00:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "course-11",
+      "number": 11,
+      "order": 110,
+      "category": "URDF",
+      "title": "내 로봇 가져오기 — Pinky Pro를 Isaac Sim으로 | 핑크랩 Isaac Sim 강좌 11강",
+      "summary": "Pinky Pro의 모델을 가져온 뒤 바퀴 구동을 설정한다.",
+      "tags": [
+        "Pinky Pro",
+        "모터"
+      ],
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/11_pinky_import"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "J2EgIgfMCw0",
+      "duration": 758,
+      "published": "2026-12-15T05:00:34+00:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "course-12",
+      "number": 12,
+      "order": 120,
+      "category": "센서 및 카메라",
+      "title": "Pinky Pro에 센서 구성",
+      "summary": "라이다와 영상, 거리, 관성 센서를 구성한다.",
+      "tags": [
+        "LiDAR",
+        "카메라",
+        "초음파",
+        "IMU"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/12_pinky_sensors"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-13",
+      "number": 13,
+      "order": 130,
+      "category": "로봇 모델링",
+      "title": "Pinky Pro의 화면과 표시등",
+      "summary": "로봇의 표정 화면과 LED를 가상 모델에 반영한다.",
+      "tags": [
+        "LCD",
+        "LED"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/13_pinky_lcd_led"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-14",
+      "number": 14,
+      "order": 140,
+      "category": "ROS 2 연동",
+      "title": "Pinky Pro를 원격 조종하기",
+      "summary": "ROS 2 속도 명령을 받아 로봇을 조종한다.",
+      "tags": [
+        "cmd_vel",
+        "teleop"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/14_pinky_ros2"
+        ],
+        [
+          "ROS 2 Jazzy 문서",
+          "https://docs.ros.org/en/jazzy/"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-15",
+      "number": 15,
+      "order": 150,
+      "category": "ROS 2 연동",
+      "title": "Pinky Pro의 센서와 좌표 전달",
+      "summary": "센서 토픽과 좌표 변환을 외부에 전달한다.",
+      "tags": [
+        "TF",
+        "RViz2"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/15_pinky_ros2_topics"
+        ],
+        [
+          "ROS 2 Jazzy 문서",
+          "https://docs.ros.org/en/jazzy/"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-16",
+      "number": 16,
+      "order": 160,
+      "category": "시뮬레이션 실습",
+      "title": "코드로 핑크시티 구성",
+      "summary": "Pinky Pro가 주행할 축소 도시를 만든다.",
+      "tags": [
+        "PinkCity"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/16_pink_city"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-17",
+      "number": 17,
+      "order": 170,
+      "category": "ROS 2 연동",
+      "title": "핑크시티 지도 작성",
+      "summary": "로봇이 이동하는 공간의 지도를 만든다.",
+      "tags": [
+        "SLAM",
+        "slam_toolbox"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/17_pinky_slam"
+        ],
+        [
+          "ROS 2 Jazzy 문서",
+          "https://docs.ros.org/en/jazzy/"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-18",
+      "number": 18,
+      "order": 180,
+      "category": "ROS 2 연동",
+      "title": "지도 위에서 목적지로 주행",
+      "summary": "위치 추정과 내비게이션으로 목표 지점에 접근한다.",
+      "tags": [
+        "AMCL",
+        "Nav2"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/18_pinky_nav2"
+        ],
+        [
+          "ROS 2 Jazzy 문서",
+          "https://docs.ros.org/en/jazzy/"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-19",
+      "number": 19,
+      "order": 190,
+      "category": "센서 및 카메라",
+      "title": "도로 영상과 정답 마스크 수집",
+      "summary": "시뮬레이션에서 도로 인식용 학습 데이터를 모은다.",
+      "tags": [
+        "세그먼테이션",
+        "마스크"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/19_road_dataset"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-20",
+      "number": 20,
+      "order": 200,
+      "category": "시뮬레이션 실습",
+      "title": "도로 영역 분할 모델 훈련",
+      "summary": "수집 데이터로 도로와 배경을 나누는 모델을 학습한다.",
+      "tags": [
+        "세그먼테이션"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/20_road_segmentation"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-21",
+      "number": 21,
+      "order": 210,
+      "category": "로봇 제어",
+      "title": "카메라 기반 차선 추종",
+      "summary": "분할 결과를 주행 제어에 활용한다.",
+      "tags": [
+        "카메라",
+        "차선 추종"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/21_lane_follow"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-22",
+      "number": 22,
+      "order": 220,
+      "category": "로봇 제어",
+      "title": "이름으로 목적지 지정하기",
+      "summary": "장소 이름과 위치 추정을 주행 제어에 결합한다.",
+      "tags": [
+        "위치 추정",
+        "차선 추종"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/22_city_mission"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-23",
+      "number": 23,
+      "order": 230,
+      "category": "시뮬레이션 실습",
+      "title": "Script Editor로 장면 조작",
+      "summary": "SIL과 HIL의 개념을 살펴보고 스크립트로 장면을 다룬다.",
+      "tags": [
+        "SIL",
+        "HIL",
+        "Script Editor"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/23_script_editor"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-24",
+      "number": 24,
+      "order": 240,
+      "category": "ROS 2 연동",
+      "title": "컨테이너에서 Isaac ROS 실행",
+      "summary": "컨테이너 환경에서 사람 영역 분할을 실행한다.",
+      "tags": [
+        "Isaac ROS",
+        "컨테이너"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/24_isaac_ros"
+        ],
+        [
+          "ROS 2 Jazzy 문서",
+          "https://docs.ros.org/en/jazzy/"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-25",
+      "number": 25,
+      "order": 250,
+      "category": "ROS 2 연동",
+      "title": "가상 카메라와 Isaac ROS 연결",
+      "summary": "시뮬레이션 카메라 입력을 사람 분할 처리에 연결한다.",
+      "tags": [
+        "SIL",
+        "Isaac ROS"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/25_isaac_ros_sim"
+        ],
+        [
+          "ROS 2 Jazzy 문서",
+          "https://docs.ros.org/en/jazzy/"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-26",
+      "number": 26,
+      "order": 260,
+      "category": "시뮬레이션 실습",
+      "title": "연산 자원에 제약을 둔 시험",
+      "summary": "CPU 사용 환경을 조정하여 로봇 컴퓨터 조건을 흉내 낸다.",
+      "tags": [
+        "HIL",
+        "CPU"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/26_hil"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-27",
+      "number": 27,
+      "order": 270,
+      "category": "시뮬레이션 실습",
+      "title": "팔레트잭 합성 데이터 제작",
+      "summary": "가상 창고에서 학습용 이미지를 생성한다.",
+      "tags": [
+        "Replicator",
+        "합성 데이터"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/27_palletjack_sdg"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-28",
+      "number": 28,
+      "order": 280,
+      "category": "시뮬레이션 실습",
+      "title": "합성 데이터로 팔레트잭 검출",
+      "summary": "합성 영상으로 훈련한 모델을 실제 사진에 적용한다.",
+      "tags": [
+        "YOLO"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/28_palletjack_detect"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-29",
+      "number": 29,
+      "order": 290,
+      "category": "Isaac Lab",
+      "title": "Isaac Lab 설정과 둘러보기",
+      "summary": "강화학습의 기본 개념을 살펴보고 실습 환경을 준비한다.",
+      "tags": [
+        "Isaac Lab",
+        "강화학습"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/29_isaac_lab"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "terms": {
+        "강화학습": "환경에서 행동을 선택하고 그 결과로 얻는 보상을 이용해 정책을 학습하는 방식."
+      },
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-30",
+      "number": 30,
+      "order": 300,
+      "category": "Isaac Lab",
+      "title": "Cartpole 프로젝트 첫 훈련",
+      "summary": "Cartpole 작업 환경을 만들고 학습을 시작한다.",
+      "tags": [
+        "Cartpole"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/30_cartpole_train"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-31",
+      "number": 31,
+      "order": 310,
+      "category": "Isaac Lab",
+      "title": "Cartpole 학습 결과 읽기",
+      "summary": "훈련한 정책을 재생하고 학습 곡선과 과제 구현을 살펴본다.",
+      "tags": [
+        "Cartpole",
+        "학습 곡선"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/31_cartpole_code"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-32",
+      "number": 32,
+      "order": 320,
+      "category": "강화학습",
+      "title": "회전 역진자의 보상 설계",
+      "summary": "역진자를 세우는 정책을 학습하도록 보상을 구성한다.",
+      "tags": [
+        "보상",
+        "회전 역진자"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/32_pinklab_pendulum"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-33",
+      "number": 33,
+      "order": 330,
+      "category": "강화학습",
+      "title": "현실 오차를 반영한 역진자 훈련",
+      "summary": "지연과 마찰, 센서 잡음을 바꿔 역진자를 다시 학습한다.",
+      "tags": [
+        "Sim-to-Real",
+        "Domain Randomization"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/33_pendulum_real"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-34",
+      "number": 34,
+      "order": 340,
+      "category": "Isaac Lab",
+      "title": "ANYmal 보행 정책 훈련",
+      "summary": "사족 로봇이 걸을 수 있도록 정책을 학습한다.",
+      "tags": [
+        "ANYmal",
+        "사족보행"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/34_quadruped"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-35",
+      "number": 35,
+      "order": 350,
+      "category": "ROS 2 연동",
+      "title": "핑크시티에서 두 로봇을 동시에 운영",
+      "summary": "각 로봇의 ROS 2 이름 공간을 구분하고 동시에 주행시킨다.",
+      "tags": [
+        "namespace",
+        "Nav2"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/35_two_pinkys"
+        ],
+        [
+          "ROS 2 Jazzy 문서",
+          "https://docs.ros.org/en/jazzy/"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-36",
+      "number": 36,
+      "order": 360,
+      "category": "ROS 2 연동",
+      "title": "자율주행 시험 반복 자동화",
+      "summary": "ROS 2 서비스로 가상 환경의 시험 절차를 제어한다.",
+      "tags": [
+        "ROS 2 서비스"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/36_auto_test"
+        ],
+        [
+          "ROS 2 Jazzy 문서",
+          "https://docs.ros.org/en/jazzy/"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-37",
+      "number": 37,
+      "order": 370,
+      "category": "로봇 모델링",
+      "title": "PL-2M 시뮬레이션 모델 불러오기",
+      "summary": "이동형 양팔 로봇을 Isaac Sim 환경에 구성한다.",
+      "tags": [
+        "PL-2M"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/37_pl2m_import"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-38",
+      "number": 38,
+      "order": 380,
+      "category": "시뮬레이션 실습",
+      "title": "MuJoCo 전시장을 Isaac Sim으로 이식",
+      "summary": "기존 가상 부스 장면을 새 시뮬레이터로 옮긴다.",
+      "tags": [
+        "MuJoCo"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/38_pl2m_booth"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-39",
+      "number": 39,
+      "order": 390,
+      "category": "로봇 제어",
+      "title": "PL-2M의 이동·팔·그리퍼 구동",
+      "summary": "구동 부위별 설정값을 조정한다.",
+      "tags": [
+        "Drive",
+        "Gripper"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/39_pl2m_drive"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-40",
+      "number": 40,
+      "order": 400,
+      "category": "로봇 제어",
+      "title": "로봇 팔의 중력 보상",
+      "summary": "중력에 따른 팔의 움직임을 관찰하고 보상을 적용한다.",
+      "tags": [
+        "중력 보상"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/40_pl2m_gravity"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-41",
+      "number": 41,
+      "order": 410,
+      "category": "ROS 2 연동",
+      "title": "PL-2M에 ROS 2 궤적 연결",
+      "summary": "팔의 경로 명령과 로봇 내부 중력 보상을 구성한다.",
+      "tags": [
+        "궤적",
+        "ROS 2"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/41_pl2m_ros2"
+        ],
+        [
+          "ROS 2 Jazzy 문서",
+          "https://docs.ros.org/en/jazzy/"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-42",
+      "number": 42,
+      "order": 420,
+      "category": "로봇 제어",
+      "title": "MoveIt으로 충돌 없는 팔 경로 계획",
+      "summary": "목표 자세까지 안전하게 이동할 경로를 계획한다.",
+      "tags": [
+        "MoveIt"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/42_pl2m_moveit"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-43",
+      "number": 43,
+      "order": 430,
+      "category": "로봇 제어",
+      "title": "그리퍼로 컵 집기",
+      "summary": "컵을 집어 들어 올리는 동작을 구성한다.",
+      "tags": [
+        "그리퍼",
+        "하중"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/43_pl2m_pick"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-44",
+      "number": 44,
+      "order": 440,
+      "category": "ROS 2 연동",
+      "title": "Nav2로 전시장 주행",
+      "summary": "라이다와 오도메트리로 가상 부스에서 이동한다.",
+      "tags": [
+        "Nav2",
+        "오도메트리"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/44_pl2m_nav"
+        ],
+        [
+          "ROS 2 Jazzy 문서",
+          "https://docs.ros.org/en/jazzy/"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-45",
+      "number": 45,
+      "order": 450,
+      "category": "센서 및 카메라",
+      "title": "표식으로 정밀 도킹",
+      "summary": "ArUco 표식으로 목표 앞 정렬을 조정한다.",
+      "tags": [
+        "ArUco",
+        "도킹"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/45_pl2m_dock"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-46",
+      "number": 46,
+      "order": 460,
+      "category": "시뮬레이션 실습",
+      "title": "컵 운반 임무 구성",
+      "summary": "이동과 도킹, 물체 집기를 하나의 작업 흐름에 연결한다.",
+      "tags": [
+        "Nav2",
+        "그리퍼"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/46_pl2m_mission"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-47",
+      "number": 47,
+      "order": 470,
+      "category": "센서 및 카메라",
+      "title": "카메라로 컵의 위치 추정",
+      "summary": "객체 검출과 깊이 데이터를 이용해 컵의 위치를 구한다.",
+      "tags": [
+        "YOLO",
+        "깊이 영상"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/47_pl2m_vision"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-48",
+      "number": 48,
+      "order": 480,
+      "category": "시뮬레이션 실습",
+      "title": "카메라 기반 컵 운반",
+      "summary": "검출한 위치를 기준으로 컵을 집고 운반한다.",
+      "tags": [
+        "깊이",
+        "모바일 매니퓰레이션"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/48_pl2m_find_pick"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-49",
+      "number": 49,
+      "order": 490,
+      "category": "시뮬레이션 실습",
+      "title": "TensorRT 추론 성능 비교",
+      "summary": "모델을 변환하고 로봇 환경에서의 처리 성능을 살펴본다.",
+      "tags": [
+        "TensorRT",
+        "추론"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/49_tensorrt"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-50",
+      "number": 50,
+      "order": 500,
+      "category": "USD",
+      "title": "OpenUSD 장면을 여러 파일로 관리",
+      "summary": "레이어와 컴포지션 기능으로 장면을 나눠 관리한다.",
+      "tags": [
+        "OpenUSD",
+        "Reference",
+        "Payload",
+        "Variant",
+        "Layer"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/50_usd_layers"
+        ],
+        [
+          "OpenUSD 문서",
+          "https://openusd.org/release/"
+        ]
+      ],
+      "terms": {
+        "Payload": "필요할 때 불러오거나 내려놓을 수 있는 OpenUSD 컴포지션 연결.",
+        "Variant": "동일한 장면 요소의 대안 구성을 선택할 수 있는 방식."
+      },
+      "summarySource": "핑크랩 공개 커리큘럼",
+      "code": [
+        "# 참고 예제 · USD 레이어 계층 간단히 확인\nimport omni.usd\n\nstage = omni.usd.get_context().get_stage()\nif stage is not None:\n    for layer in stage.GetLayerStack():\n        print(layer.identifier)"
+      ]
+    },
+    {
+      "id": "course-51",
+      "number": 51,
+      "order": 510,
+      "category": "Isaac Sim 기초",
+      "title": "장면 조작용 익스텐션 제작",
+      "summary": "UI 버튼으로 물체의 위치를 초기화하는 기능을 구성한다.",
+      "tags": [
+        "Extension"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/51_extension"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-52",
+      "number": 52,
+      "order": 520,
+      "category": "Isaac Lab",
+      "title": "OpenArm Reach 및 PL-2M 팔 학습",
+      "summary": "목표 위치에 도달하는 로봇 팔 정책을 학습한다.",
+      "tags": [
+        "OpenArm Reach"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/52_openarm_reach"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-53",
+      "number": 53,
+      "order": 530,
+      "category": "시뮬레이션 실습",
+      "title": "가상 전시장으로 경로 검증",
+      "summary": "장애물을 배치하고 바뀐 이동 경로를 점검한다.",
+      "tags": [
+        "디지털 트윈"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/53_booth_twin"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-54",
+      "number": 54,
+      "order": 540,
+      "category": "센서 및 카메라",
+      "title": "로봇 카메라에 인식 모델 결합",
+      "summary": "영상에서 이름으로 물체를 찾고 거리 추정 등을 실험한다.",
+      "tags": [
+        "객체 검출",
+        "거리 추정"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/54_pl2m_models"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "course-55",
+      "number": 55,
+      "order": 550,
+      "category": "시뮬레이션 실습",
+      "title": "MobilityGen 주행 데이터 구성",
+      "summary": "주행을 기록한 뒤 재생하여 영상을 생성한다.",
+      "tags": [
+        "MobilityGen",
+        "합성 데이터"
+      ],
+      "links": [
+        [
+          "핑크랩 강의별 실습 문서와 코드",
+          "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/55_pinky_mobilitygen"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "summarySource": "핑크랩 공개 커리큘럼"
+    },
+    {
+      "id": "yt-XwrURQryZ-E",
+      "label": "펜듈럼 소개",
+      "order": 801,
+      "category": "강화학습",
+      "links": [
+        [
+          "핑크랩 펜듈럼 재생목록",
+          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
+        ],
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/pendulum_sim2real"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "videoId": "XwrURQryZ-E",
+      "title": "강좌 소개: 진자 하나로 따라가는 Sim-to-Real | 핑크랩 펜듈럼 강화학습",
+      "duration": 108,
+      "published": "2026-12-12T05:53:02+00:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "yt-4K_3zFa75aw",
+      "label": "펜듈럼 1편",
+      "order": 811,
+      "category": "강화학습",
+      "links": [
+        [
+          "핑크랩 펜듈럼 재생목록",
+          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
+        ],
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/pendulum_sim2real"
+        ],
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep1"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "videoId": "4K_3zFa75aw",
+      "title": "진자 하나로 배우는 Sim-to-Real: 강화학습은 무엇을 배우나 | 핑크랩 펜듈럼 강화학습 1편",
+      "duration": 480,
+      "published": "2026-12-12T05:53:13+00:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "yt-VzYqFeUyqag",
+      "label": "펜듈럼 2편",
+      "order": 821,
+      "category": "강화학습",
+      "links": [
+        [
+          "핑크랩 펜듈럼 재생목록",
+          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
+        ],
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/pendulum_sim2real"
+        ],
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep2"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "videoId": "VzYqFeUyqag",
+      "title": "보상 식 하나가 가른 것, 그리고 정책 고르기 | 핑크랩 펜듈럼 강화학습 2편",
+      "duration": 416,
+      "published": "2026-12-12T05:53:20+00:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "yt-0XOlUWLoUKk",
+      "label": "펜듈럼 3편",
+      "order": 831,
+      "category": "강화학습",
+      "links": [
+        [
+          "핑크랩 펜듈럼 재생목록",
+          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
+        ],
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/pendulum_sim2real"
+        ],
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep3"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "videoId": "0XOlUWLoUKk",
+      "title": "시뮬레이션에서는 섰는데: Reality Gap 과 첫 단서 | 핑크랩 펜듈럼 Sim-to-Real 3편",
+      "duration": 527,
+      "published": "2026-12-12T05:53:28+00:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "yt-wzxGuvrh7bQ",
+      "label": "펜듈럼 4편",
+      "order": 841,
+      "category": "강화학습",
+      "links": [
+        [
+          "핑크랩 펜듈럼 재생목록",
+          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
+        ],
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/pendulum_sim2real"
+        ],
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep4"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "videoId": "wzxGuvrh7bQ",
+      "title": "실물을 재다: 놓아 보기 · 밀어 보기로 마찰 · 지연 · 가속 찾기 | 핑크랩 펜듈럼 Sim-to-Real 4편",
+      "duration": 501,
+      "published": "2026-12-12T05:53:39+00:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "yt-x8urQB2CfrY",
+      "label": "펜듈럼 5편",
+      "order": 851,
+      "category": "강화학습",
+      "links": [
+        [
+          "핑크랩 펜듈럼 재생목록",
+          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
+        ],
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/pendulum_sim2real"
+        ],
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep5"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "videoId": "x8urQB2CfrY",
+      "title": "센서와 Domain Randomization, 그리고 ONNX 내보내기: 20번 중 20번 | 핑크랩 펜듈럼 Sim-to-Real 5편",
+      "duration": 605,
+      "published": "2026-12-12T05:53:46+00:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    },
+    {
+      "id": "yt-zzejKFvySWA",
+      "label": "",
+      "order": 901,
+      "category": "Isaac Lab",
+      "links": [
+        [
+          "핑크랩 실습 자료",
+          "https://github.com/PinkWink/rl_shortcut"
+        ],
+        [
+          "Isaac Lab 문서",
+          "https://isaac-sim.github.io/IsaacLab/"
+        ]
+      ],
+      "videoId": "zzejKFvySWA",
+      "title": "2-Day Reinforcement Learning Course with NVIDIA Isaac Sim & Isaac Lab | Pendulum to Humanoid",
+      "duration": 98,
+      "published": "2026-11-26T16:00:24-08:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼",
+      "summary": "역진자, Pinky Pro, Go2, G1에 단계적으로 강화학습을 적용하는 단기 과정 안내다. 환경의 동작·관측·이벤트·보상·종료 조건을 구성한 뒤 PPO로 정책을 훈련하고 평가한다."
+    },
+    {
+      "id": "yt-jajPbZ29l9E",
+      "label": "",
+      "order": 911,
+      "category": "기타 관련 강의",
+      "links": [
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "jajPbZ29l9E",
+      "title": "NVIDIA Isaac Sim 무료 강의 공개 | 설치부터 양팔 로봇 임무까지 55강 – 핑크랩",
+      "duration": 117,
+      "published": "2026-12-01T16:00:03-08:00",
+      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+    }
+  ]
+}
