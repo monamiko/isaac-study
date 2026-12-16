@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16T04:11:19Z",
+  "updated": "2026-12-16T04:21:19Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -15,13 +15,29 @@
       "order": 10,
       "category": "설치 및 환경 설정",
       "title": "Isaac Sim 설치하기 (Ubuntu 24.04) | 핑크랩 Isaac Sim 강좌 1강",
-      "summary": "GPU와 드라이버를 확인하고 시뮬레이터 설치를 검증한다.",
+      "summary": "Ubuntu 24.04에서 GPU·드라이버·저장 공간을 확인하고 Isaac Sim 5.1을 설치한다. 환경 점검, 호환성 검사, 창 없이 실행하는 큐브 낙하 테스트를 차례로 수행해 실제로 물리 스텝이 진행되는지 확인한다.",
       "tags": [
         "Ubuntu",
         "RTX",
         "NVIDIA Driver"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=61xN_RzFJMg"
+        ],
+        [
+          "핑크랩 강의 README · 단계별 실습",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/01_install/README.md"
+        ],
+        [
+          "핑크랩 소스 · check_env.sh",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/01_install/check_env.sh"
+        ],
+        [
+          "핑크랩 소스 · verify_install.sh",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/01_install/verify_install.sh"
+        ],
         [
           "핑크랩 실습 자료",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/01_install"
@@ -32,21 +48,29 @@
         ]
       ],
       "terms": {
-        "GPU 드라이버": "운영체제와 GPU 사이에서 연산과 그래픽 기능을 제공하는 소프트웨어.",
-        "Headless": "그래픽 창을 표시하지 않고 시뮬레이터를 실행하는 방식."
+        "GPU 드라이버": "운영체제와 NVIDIA GPU가 통신하는 데 필요한 소프트웨어. 강의 기준은 580 계열 이상이다.",
+        "VRAM": "GPU가 장면과 시뮬레이션 데이터를 처리할 때 쓰는 전용 메모리.",
+        "Headless 실행": "창을 띄우지 않고 시뮬레이터를 구동하는 모드.",
+        "호환성 검사": "본 실습 전에 시스템이 시뮬레이터에 필요한 기능을 갖췄는지 확인하는 단계."
       },
       "steps": [
-        "Ubuntu와 GPU 드라이버 상태를 확인한다.",
-        "실습 저장소의 1강 안내로 Isaac Sim 5.1을 준비한다.",
-        "호환성 검사 뒤 창 없이 큐브 낙하 실습을 실행한다."
+        "nvidia-smi 출력으로 GPU 이름, 드라이버 버전, VRAM을 기록한다.",
+        "강의 저장소의 환경 점검을 실행해 OS와 저장 공간을 확인한다.",
+        "README의 설치 방법 한 가지를 따라 5.1을 준비하고 VERSION 파일을 확인한다.",
+        "호환성 검사를 실행한 뒤 설치 검증에서 큐브 높이가 감소하는지 확인한다."
       ],
       "commands": [
-        "nvidia-smi"
+        "cd ~/nvidia-dli-lecture\nnvidia-smi --query-gpu=name,driver_version,memory.total --format=csv\nbash 01_install/check_env.sh",
+        "cd ~/nvidia-dli-lecture\n# README에 따라 설치한 뒤 실행\ncd ~/isaacsim\n./isaac-sim.compatibility_check.sh\ncd ~/nvidia-dli-lecture\nbash 01_install/verify_install.sh"
       ],
       "videoId": "61xN_RzFJMg",
       "duration": 323,
       "published": "2026-12-03T15:53:04-08:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
+      "practiceNote": "터미널 명령은 핑크랩의 Ubuntu 24.04 · Isaac Sim 5.1 실습 환경 기준입니다. Python 코드는 개념을 확인하는 별도 복습 예제입니다.",
+      "code": [
+        "# 복습 예제 · nvidia-smi의 GPU 목록을 Python에서 읽기\nimport subprocess\n\nresult = subprocess.run(\n    [\"nvidia-smi\", \"--query-gpu=name,driver_version,memory.total\",\n     \"--format=csv\"],\n    check=True, capture_output=True, text=True,\n)\nprint(result.stdout)"
+      ]
     },
     {
       "id": "course-02",
@@ -54,13 +78,25 @@
       "order": 20,
       "category": "Isaac Sim 기초",
       "title": "Isaac Sim 처음 실행하기와 화면 구성 | 핑크랩 Isaac Sim 강좌 2강",
-      "summary": "시뮬레이터를 시작하고 화면의 주요 작업 영역을 살펴본다.",
+      "summary": "Isaac Sim을 처음 열고 Viewport에서 장면을 조작하며 Stage와 Property가 같은 객체를 어떻게 보여 주는지 확인한다. GUI에서 하는 조작과 python.sh로 시뮬레이터를 띄우는 방법을 비교한다.",
       "tags": [
         "Viewport",
         "Stage",
         "Property"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=0fHqXgMwXCA"
+        ],
+        [
+          "핑크랩 강의 README · 단계별 실습",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/02_launch/README.md"
+        ],
+        [
+          "핑크랩 소스 · hello_isaacsim.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/02_launch/hello_isaacsim.py"
+        ],
         [
           "핑크랩 실습 자료",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/02_launch"
@@ -71,20 +107,28 @@
         ]
       ],
       "terms": {
-        "Viewport": "장면을 보고 조작하는 화면.",
-        "Stage": "OpenUSD 장면의 객체 계층을 보여 주는 패널."
+        "Viewport": "장면을 렌더링하고 시점을 이동하는 작업 화면.",
+        "Stage": "장면을 구성하는 OpenUSD 프림을 계층으로 표시하는 패널.",
+        "Property": "선택한 프림의 위치, 회전과 기타 속성을 확인하고 수정하는 패널.",
+        "셰이더": "렌더링 처리에 쓰이는 프로그램. 첫 실행 시 준비에 시간이 걸릴 수 있다."
       },
       "videoId": "0fHqXgMwXCA",
       "duration": 294,
       "published": "2026-12-03T19:21:24-08:00",
-      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
       "steps": [
-        "Isaac Sim을 실행하고 Stage와 Viewport를 확인한다.",
-        "뷰포트에서 시점 이동을 연습한다.",
-        "동일한 환경을 Python 예제로 실행한다."
+        "isaac-sim.sh로 열고 Viewport, Stage, Property, Content 패널을 찾는다.",
+        "새 장면을 만든 다음 Stage에서 선택한 프림이 Property에 어떤 속성을 노출하는지 확인한다.",
+        "뷰포트에서 오른쪽 마우스 버튼과 WASD, 마우스 휠로 시점을 조작한다.",
+        "GUI를 닫고 예제 스크립트를 기본 실행과 --gui 실행으로 각각 비교한다."
       ],
       "commands": [
-        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 02_launch/hello_isaacsim.py"
+        "cd ~/nvidia-dli-lecture\ncd ~/isaacsim\n./isaac-sim.sh",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 02_launch/hello_isaacsim.py\n~/isaacsim/python.sh 02_launch/hello_isaacsim.py --gui"
+      ],
+      "practiceNote": "터미널 명령은 핑크랩의 Ubuntu 24.04 · Isaac Sim 5.1 실습 환경 기준입니다. Python 코드는 개념을 확인하는 별도 복습 예제입니다.",
+      "code": [
+        "# 복습 예제 · 열린 Isaac Sim의 Script Editor에서 선택 경로 확인\nimport omni.usd\n\ncontext = omni.usd.get_context()\nfor path in context.get_selection().get_selected_prim_paths():\n    prim = context.get_stage().GetPrimAtPath(path)\n    print(path, prim.GetTypeName())"
       ]
     },
     {
@@ -93,13 +137,25 @@
       "order": 30,
       "category": "Isaac Sim 기초",
       "title": "Isaac Sim 첫 장면 만들기 — 큐브를 떨어뜨리며 배우는 물리 | 핑크랩 Isaac Sim 강좌 3강",
-      "summary": "큐브, 지면, 충돌 설정으로 낙하를 재현한다.",
+      "summary": "큐브의 모양을 만든 뒤 Physics Scene, 강체, 충돌체, 바닥을 한 단계씩 더해 낙하 결과가 어떻게 달라지는지 살펴본다. 화면으로 만든 장면과 같은 실험을 Python으로 반복하고 큐브 높이로 충돌을 확인한다.",
       "tags": [
         "PhysX",
         "강체",
         "중력"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=JppqFyyZNP4"
+        ],
+        [
+          "핑크랩 강의 README · 단계별 실습",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/03_first_scene/README.md"
+        ],
+        [
+          "핑크랩 소스 · falling_cube.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/03_first_scene/falling_cube.py"
+        ],
         [
           "핑크랩 실습 자료",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/03_first_scene"
@@ -110,25 +166,28 @@
         ]
       ],
       "terms": {
-        "강체": "시뮬레이션에서 질량과 속도를 가지고 움직이는 물체.",
-        "충돌체": "충돌 계산에 사용하는 형태. 화면에 보이는 메시와 다를 수 있다."
+        "Physics Scene": "중력 등 장면 전체의 물리 설정을 정의하는 프림.",
+        "강체": "질량을 갖고 물리 계산에 따라 움직이는 물체.",
+        "충돌체": "접촉을 계산할 때 쓰는 형상. 화면에 보이는 메시와 별도로 지정된다.",
+        "Ground Plane": "떨어지는 물체를 받는 평면 충돌 표면."
       },
       "steps": [
-        "큐브와 Physics Scene을 만든다.",
-        "강체와 충돌체 속성 및 바닥을 추가한다.",
-        "낙하 결과를 보고 장면을 USD로 저장한다.",
-        "강의 코드에서 물리 설정을 하나씩 빼서 차이를 관찰한다."
+        "새 장면에 큐브를 만들고 재생해 눈에 보이는 형상만으로는 낙하하지 않음을 확인한다.",
+        "Physics Scene과 큐브의 강체·충돌체를 추가한 뒤 바닥이 없을 때의 낙하를 관찰한다.",
+        "Ground Plane을 추가하고 같은 시작 높이에서 큐브가 바닥에 멈추는지 확인한다.",
+        "장면을 저장하고 Python에서 --no-rigid-body, --no-ground를 따로 실행해 높이를 비교한다."
       ],
       "videoId": "JppqFyyZNP4",
       "duration": 443,
       "published": "2026-12-04T17:20:52-08:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
       "code": [
-        "# 참고 예제 · Isaac Sim Script Editor에서 현재 장면 검사\nimport omni.usd\n\nstage = omni.usd.get_context().get_stage()\nif stage is not None:\n    for prim in stage.Traverse():\n        print(prim.GetPath(), prim.GetTypeName())"
+        "# 복습 예제 · Isaac Sim Script Editor에서 물리 API가 붙은 프림 찾기\nimport omni.usd\nfrom pxr import UsdPhysics\n\nstage = omni.usd.get_context().get_stage()\nfor prim in stage.Traverse():\n    rigid = prim.HasAPI(UsdPhysics.RigidBodyAPI)\n    collider = prim.HasAPI(UsdPhysics.CollisionAPI)\n    if rigid or collider:\n        print(prim.GetPath(), \"rigid:\", rigid, \"collider:\", collider)"
       ],
       "commands": [
-        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 03_first_scene/falling_cube.py"
-      ]
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 03_first_scene/falling_cube.py\n~/isaacsim/python.sh 03_first_scene/falling_cube.py --no-rigid-body --seconds 1\n~/isaacsim/python.sh 03_first_scene/falling_cube.py --no-ground --seconds 1"
+      ],
+      "practiceNote": "터미널 명령은 핑크랩의 Ubuntu 24.04 · Isaac Sim 5.1 실습 환경 기준입니다. Python 코드는 개념을 확인하는 별도 복습 예제입니다."
     },
     {
       "id": "course-04",
@@ -136,13 +195,25 @@
       "order": 40,
       "category": "로봇 모델링",
       "title": "Isaac Sim에서 바퀴 로봇 직접 만들기 — Xform · 관절 · 구동 | 핑크랩 Isaac Sim 강좌 4강",
-      "summary": "로봇 몸체와 바퀴를 구성하고 구동 관절을 연결한다.",
+      "summary": "큐브 몸체와 네 바퀴를 하나의 Xform 아래 배치하고, 회전 관절로 연결한다. 뒷바퀴에 각속도 구동을 적용한 뒤 좌우 바퀴 속도를 다르게 주어 로봇의 진행 방향을 바꾼다.",
       "tags": [
         "Xform",
         "Joint",
         "Drive"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=uCNTxiviVjY"
+        ],
+        [
+          "핑크랩 강의 README · 단계별 실습",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/04_build_robot/README.md"
+        ],
+        [
+          "핑크랩 소스 · build_robot.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/04_build_robot/build_robot.py"
+        ],
         [
           "핑크랩 실습 자료",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/04_build_robot"
@@ -153,20 +224,27 @@
         ]
       ],
       "terms": {
-        "Xform": "장면에서 이동, 회전, 크기 변환을 표현하는 USD 프림.",
-        "회전 관절": "하나의 회전축을 중심으로 움직이는 두 물체의 연결."
+        "Xform": "프림의 위치, 회전, 크기를 정의하며 부품을 계층으로 묶는 데도 쓰인다.",
+        "Revolute Joint": "연결된 두 부품이 지정한 축을 중심으로 회전하도록 제한하는 관절.",
+        "Angular Drive": "회전 관절에 목표값을 주어 모터처럼 구동하는 설정.",
+        "관절 축": "관절이 회전하는 방향. 모델 좌표와 축이 맞아야 바퀴가 의도대로 구른다."
       },
       "videoId": "uCNTxiviVjY",
       "duration": 857,
       "published": "2026-12-05T16:00:07-08:00",
-      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
       "steps": [
-        "로봇 몸체와 양쪽 바퀴의 프림을 구성한다.",
-        "바퀴를 회전 관절로 연결하고 구동 값을 적용한다.",
-        "Python 예제에서 바퀴 속도를 바꾸어 회전 방향을 관찰한다."
+        "3강 장면을 다른 이름으로 저장하고 몸체와 원기둥 바퀴 네 개를 배치한다.",
+        "몸체와 바퀴를 Revolute Joint로 잇고 회전 축과 기준 위치를 확인한다.",
+        "뒷바퀴에 Angular Drive를 추가해 직진을 확인한다.",
+        "Python 예제에서 관절을 생략하거나 좌우 바퀴 속도를 바꿔 결과를 비교한다."
       ],
       "commands": [
-        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 04_build_robot/build_robot.py"
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 04_build_robot/build_robot.py\n~/isaacsim/python.sh 04_build_robot/build_robot.py --no-joints --seconds 1.5\n~/isaacsim/python.sh 04_build_robot/build_robot.py --left 50 --right -50"
+      ],
+      "practiceNote": "터미널 명령은 핑크랩의 Ubuntu 24.04 · Isaac Sim 5.1 실습 환경 기준입니다. Python 코드는 개념을 확인하는 별도 복습 예제입니다.",
+      "code": [
+        "# 복습 예제 · Isaac Sim Script Editor에서 회전 관절의 연결과 축 확인\nimport omni.usd\nfrom pxr import UsdPhysics\n\nstage = omni.usd.get_context().get_stage()\nfor prim in stage.Traverse():\n    if prim.IsA(UsdPhysics.RevoluteJoint):\n        joint = UsdPhysics.RevoluteJoint(prim)\n        print(prim.GetPath(), joint.GetAxisAttr().Get())\n        print(\"  bodies:\", joint.GetBody0Rel().GetTargets(),\n              joint.GetBody1Rel().GetTargets())"
       ]
     },
     {
@@ -175,12 +253,28 @@
       "order": 50,
       "category": "로봇 제어",
       "title": "Isaac Sim 로봇 조종하기 — Differential Controller와 키보드 | 핑크랩 Isaac Sim 강좌 5강",
-      "summary": "좌우 바퀴의 속도를 지정하여 로봇을 조종한다.",
+      "summary": "Articulation Root를 지정하고 차동 제어기가 전진 속도와 회전 속도를 좌우 바퀴의 각속도로 바꾸도록 연결한다. 회전 방향을 확인한 뒤 키보드 조종과 스크립트 조종을 비교한다.",
       "tags": [
         "Articulation Root",
         "Differential Controller"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=7jTzHlqvFtw"
+        ],
+        [
+          "핑크랩 강의 README · 단계별 실습",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/05_control/README.md"
+        ],
+        [
+          "핑크랩 소스 · drive_robot.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/05_control/drive_robot.py"
+        ],
+        [
+          "핑크랩 소스 · build_robot.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/04_build_robot/build_robot.py"
+        ],
         [
           "핑크랩 실습 자료",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/05_control"
@@ -191,19 +285,27 @@
         ]
       ],
       "terms": {
-        "차동 구동": "양쪽 바퀴의 속도 차이로 로봇의 방향을 바꾸는 구동 방식."
+        "Articulation Root": "연결된 링크와 관절을 하나의 관절 시스템으로 계산할 기준.",
+        "Differential Controller": "목표 선속도와 각속도를 좌우 바퀴 명령으로 변환하는 제어기.",
+        "선속도 / 각속도": "로봇의 전진 속도(m/s)와 회전 속도(rad/s).",
+        "트레드": "좌우 바퀴 사이의 간격. 같은 회전 속도 명령에 필요한 바퀴 속도 차이를 결정한다."
       },
       "videoId": "7jTzHlqvFtw",
       "duration": 543,
       "published": "2026-12-06T14:51:42-08:00",
-      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
       "steps": [
-        "로봇의 Articulation Root와 좌우 바퀴 관절을 확인한다.",
-        "차동 제어기로 전진 속도와 회전 속도를 입력한다.",
-        "회전만 하는 경우와 후진하는 경우를 비교한다."
+        "4강 로봇의 관절 구조와 Articulation Root 위치를 확인한다.",
+        "차동 제어기에 바퀴 반지름과 좌우 간격을 넣고 바퀴 관절을 연결한다.",
+        "직진만, 회전만 차례로 입력한다. 회전이 반대라면 강의의 Isaac Sim 5.1 좌우 연결을 확인한다.",
+        "키보드를 켜 WASD로 조종하고 같은 입력을 Python 예제와 비교한다."
       ],
       "commands": [
-        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 05_control/drive_robot.py --linear 0 --angular 1"
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 05_control/drive_robot.py --linear 0 --angular 1\n~/isaacsim/python.sh 05_control/drive_robot.py --linear -1 --seconds 2\n~/isaacsim/python.sh 05_control/drive_robot.py --keyboard"
+      ],
+      "practiceNote": "터미널 명령은 핑크랩의 Ubuntu 24.04 · Isaac Sim 5.1 실습 환경 기준입니다. Python 코드는 개념을 확인하는 별도 복습 예제입니다.",
+      "code": [
+        "# 복습 예제 · 4~5강 모델의 치수로 차동 구동 각속도 계산\ndef wheel_rates(linear, angular, radius=0.375, track=1.5):\n    half_difference = angular * track / 2\n    left = (linear - half_difference) / radius\n    right = (linear + half_difference) / radius\n    return left, right\n\nfor command in [(1.0, 0.0), (0.0, 1.0), (-1.0, 0.0)]:\n    print(command, wheel_rates(*command), \"rad/s\")"
       ]
     },
     {
@@ -212,12 +314,24 @@
       "order": 60,
       "category": "센서 및 카메라",
       "title": "Isaac Sim 로봇에 카메라와 라이다 달기 | 핑크랩 Isaac Sim 강좌 6강",
-      "summary": "두 센서를 로봇에 장착하고 출력을 살펴본다.",
+      "summary": "직접 만든 로봇 앞쪽에 카메라와 PhysX 2D 라이다를 고정한다. 카메라에 보이는 장애물이 라이다에서도 검출되도록 충돌체가 필요한지 확인하고 거리 데이터와 센서 화면을 비교한다.",
       "tags": [
         "RGB",
         "LiDAR"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=oiR1hZJBBaw"
+        ],
+        [
+          "핑크랩 강의 README · 단계별 실습",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/06_sensors/README.md"
+        ],
+        [
+          "핑크랩 소스 · add_sensors.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/06_sensors/add_sensors.py"
+        ],
         [
           "핑크랩 실습 자료",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/06_sensors"
@@ -228,20 +342,27 @@
         ]
       ],
       "terms": {
-        "라이다": "레이저 신호로 거리를 측정하는 센서.",
-        "RGB": "빨강, 초록, 파랑 세 채널로 영상을 표현하는 방식."
+        "Fixed Joint": "두 프림 사이에 상대적인 움직임이 발생하지 않도록 고정하는 관절.",
+        "PhysX Lidar": "물리 장면의 형상에 광선을 쏘아 거리 샘플을 얻는 센서.",
+        "Orient": "카메라나 센서의 장착 방향을 나타내는 회전 속성.",
+        "Collider": "물리 계산의 충돌 표면. 이 실습의 라이다가 장애물을 검출하는 데도 필요하다."
       },
       "videoId": "oiR1hZJBBaw",
       "duration": 737,
       "published": "2026-12-07T21:00:31-08:00",
-      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
       "steps": [
-        "카메라와 라이다를 로봇에 배치한다.",
-        "센서 데이터를 확인한다.",
-        "장애물의 충돌 설정을 바꾸고 라이다 측정 결과를 비교한다."
+        "몸체 앞쪽에 센서 위치를 잡고 Fixed Joint로 몸체에 고정한다.",
+        "카메라를 앞으로 향하게 두고 로봇 전체 화면과 카메라 화면을 함께 열어 둔다.",
+        "장애물과 PhysX 라이다를 추가하고 센서 빔 및 거리 값을 확인한다.",
+        "다른 조건을 유지한 채 장애물의 충돌체만 빼 라이다 값이 변하는지 비교한다."
       ],
       "commands": [
-        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 06_sensors/add_sensors.py --no-obstacle-physics"
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 06_sensors/add_sensors.py\n~/isaacsim/python.sh 06_sensors/add_sensors.py --no-obstacle-physics\n~/isaacsim/python.sh 06_sensors/add_sensors.py --gui"
+      ],
+      "practiceNote": "터미널 명령은 핑크랩의 Ubuntu 24.04 · Isaac Sim 5.1 실습 환경 기준입니다. Python 코드는 개념을 확인하는 별도 복습 예제입니다.",
+      "code": [
+        "# 복습 예제 · 거리 샘플에서 센서 범위 안의 최근접 값 구하기\nfrom math import inf, isfinite\n\ndef nearest_range(samples, lower, upper):\n    readings = [d for d in samples if isfinite(d) and lower <= d <= upper]\n    return min(readings, default=None)\n\nprint(nearest_range([inf, 1.4, 0.01, 2.6], 0.1, 10.0))  # 1.4 m\nprint(nearest_range([inf, 12.0], 0.1, 10.0))              # None"
       ]
     },
     {
@@ -250,13 +371,25 @@
       "order": 70,
       "category": "ROS 2 연동",
       "title": "Isaac Sim과 ROS 2 연결하기 — 라이다 · 카메라를 토픽으로, RViz2로 확인 | 핑크랩 Isaac Sim 강좌 7강",
-      "summary": "Isaac Sim 센서 출력을 ROS 2에 전달한다.",
+      "summary": "Isaac Sim의 ROS 2 Bridge를 통해 라이다의 LaserScan과 카메라의 Image 메시지를 발행한다. Action Graph에서 시작해 터미널에서 토픽 이름·전송률을 확인한 뒤 RViz2의 프레임 설정과 화면을 점검한다.",
       "tags": [
         "LaserScan",
         "Image",
         "RViz2"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=5e1bUX8UcLk"
+        ],
+        [
+          "핑크랩 강의 README · 단계별 실습",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/07_ros2/README.md"
+        ],
+        [
+          "핑크랩 소스 · publish_ros2.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/07_ros2/publish_ros2.py"
+        ],
         [
           "핑크랩 실습 자료",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/07_ros2"
@@ -271,23 +404,31 @@
         ]
       ],
       "terms": {
-        "토픽": "ROS 2 노드가 메시지를 주고받는 이름 있는 채널.",
-        "LaserScan": "평면 레이저 스캔을 전달하는 ROS 메시지 형식.",
-        "RViz2": "ROS 2 데이터를 시각화하는 도구."
+        "ROS 2 Bridge": "Isaac Sim의 센서와 ROS 2 메시지 통신을 연결하는 확장.",
+        "Action Graph": "시뮬레이션 이벤트와 처리 노드를 연결하는 그래프.",
+        "LaserScan / Image": "각도별 거리 샘플과 카메라 프레임을 전달하는 메시지 형식.",
+        "frame_id": "메시지의 센서 좌표계 이름. RViz2의 Fixed Frame 또는 TF 경로와 맞아야 한다.",
+        "QoS": "메시지 신뢰성·버퍼 등의 전송 정책. 발행·구독 설정의 호환성이 필요하다."
       },
       "steps": [
-        "ROS 2 Jazzy 실행 환경과 Isaac Sim ROS 2 Bridge를 준비한다.",
-        "Action Graph에서 라이다와 카메라 토픽을 구성한다.",
-        "재생 중 토픽과 메시지 형식을 터미널에서 확인한다.",
-        "RViz2에 라이다와 영상을 표시한다."
+        "ROS 2 Jazzy 환경을 준비하고 talker와 listener로 통신을 먼저 확인한다.",
+        "Isaac Sim ROS 2 Bridge를 확인한 뒤 Action Graph에서 라이다를 /scan_lidar, 카메라를 /rgb로 발행한다.",
+        "Play 상태에서 터미널의 토픽 목록, 메시지와 전송률을 확인한다.",
+        "RViz2에 LaserScan과 Image를 추가하고 메시지의 frame_id 또는 연결된 TF를 확인한다.",
+        "같은 토픽을 발행하는 강의 Python 예제를 GUI 방식과 비교한다."
       ],
       "commands": [
-        "ros2 topic list\nros2 topic info /scan_lidar\nros2 topic info /rgb"
+        "source /opt/ros/jazzy/setup.bash\nros2 topic list\nros2 topic hz /scan_lidar\n# hz를 Ctrl+C로 종료한 다음 메시지 한 건 확인\nros2 topic echo /scan_lidar --once --no-arr",
+        "source /opt/ros/jazzy/setup.bash\ncd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 07_ros2/publish_ros2.py"
       ],
       "videoId": "5e1bUX8UcLk",
       "duration": 932,
       "published": "2026-12-08T21:00:16-08:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
+      "practiceNote": "명령은 Ubuntu 24.04 · ROS 2 Jazzy 기준입니다. 토픽 검사와 예제 코드는 Isaac Sim 재생과 퍼블리셔가 실행된 상태에서 별도 ROS 터미널로 확인하세요.",
+      "code": [
+        "# 복습 예제 · ROS 2 Jazzy의 Python으로 라이다 메시지 한 개 읽기\nimport rclpy\nfrom rclpy.qos import qos_profile_sensor_data\nfrom sensor_msgs.msg import LaserScan\n\nrclpy.init()\nnode = rclpy.create_node(\"inspect_scan\")\nreceived = []\nsub = node.create_subscription(LaserScan, \"/scan_lidar\", received.append,\n                               qos_profile_sensor_data)\ntry:\n    while rclpy.ok() and not received:\n        rclpy.spin_once(node, timeout_sec=1.0)\n    if received:\n        scan = received[0]\n        print(scan.header.frame_id, len(scan.ranges), scan.range_max)\nfinally:\n    node.destroy_node()\n    if rclpy.ok():\n        rclpy.shutdown()"
+      ]
     },
     {
       "id": "yt-giYzOLA7-7g",
@@ -295,6 +436,38 @@
       "order": 71,
       "category": "Isaac Sim 기초",
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=giYzOLA7-7g"
+        ],
+        [
+          "핑크랩 강의 README · 단계별 실습",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/03_first_scene/README.md"
+        ],
+        [
+          "핑크랩 소스 · falling_cube.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/03_first_scene/falling_cube.py"
+        ],
+        [
+          "핑크랩 소스 · sim.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/common/sim.py"
+        ],
+        [
+          "핑크랩 소스 · build_robot.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/04_build_robot/build_robot.py"
+        ],
+        [
+          "핑크랩 소스 · drive_robot.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/05_control/drive_robot.py"
+        ],
+        [
+          "핑크랩 소스 · add_sensors.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/06_sensors/add_sensors.py"
+        ],
+        [
+          "핑크랩 소스 · publish_ros2.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/07_ros2/publish_ros2.py"
+        ],
         [
           "핑크랩 실습 자료",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/"
@@ -308,7 +481,27 @@
       "title": "3~7강의 스크립트 코드 읽기 — 마우스로 누른 것이 코드의 어느 줄인가 | 핑크랩 Isaac Sim 강좌 7-1",
       "duration": 398,
       "published": "2026-12-09T19:04:43-08:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
+      "summary": "3~7강에서 메뉴로 했던 작업을 다섯 개 Python 스크립트와 공통 헬퍼에서 다시 찾는다. SimulationApp 초기화 순서, USD에 물리 속성을 붙이는 코드, 스텝 루프, 관절·센서·ROS 발행의 연결을 대조한다.",
+      "terms": {
+        "SimulationApp": "Isaac Sim을 Python에서 띄우고 종료하는 애플리케이션 객체.",
+        "Timeline": "시뮬레이션의 Play와 Stop 상태를 관리하는 인터페이스.",
+        "물리 스텝": "일정 시간 간격으로 위치·속도와 충돌 상태를 갱신하는 계산 단위.",
+        "USD Schema API": "타입이나 속성의 묶음을 프림에 추가해 물리 역할 등을 부여하는 규칙."
+      },
+      "steps": [
+        "falling_cube.py에서 SimulationApp 생성과 무거운 모듈 import의 순서를 찾는다.",
+        "모양을 정의하는 코드와 강체·충돌 속성을 붙이는 코드를 표시한다.",
+        "common/sim.py에서 장면 초기화와 스텝 진행을 찾아 Play 버튼과 대응시킨다.",
+        "build_robot.py부터 publish_ros2.py까지 관절, 센서, 토픽 발행이 연결되는 함수들을 순서대로 읽는다."
+      ],
+      "practiceNote": "터미널 명령은 핑크랩의 Ubuntu 24.04 · Isaac Sim 5.1 실습 환경 기준입니다. Python 코드는 개념을 확인하는 별도 복습 예제입니다.",
+      "code": [
+        "# 복습 예제 · 물리 스텝 수와 시뮬레이션 시간의 관계\ndt = 1 / 60  # 예시 설정: 60 Hz\nfor step in (1, 15, 30, 60):\n    print(f\"{step} steps -> {step * dt:.3f} s\")"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\ngrep -nE 'SimulationApp|new_scene|RigidBody|Collision' 03_first_scene/falling_cube.py\ngrep -nE 'def new_scene|class Sim|def step' common/sim.py\ngrep -nE '^def ' 04_build_robot/build_robot.py 05_control/drive_robot.py 06_sensors/add_sensors.py 07_ros2/publish_ros2.py"
+      ]
     },
     {
       "id": "course-08",
@@ -316,12 +509,24 @@
       "order": 80,
       "category": "URDF",
       "title": "Isaac Sim으로 URDF 로봇 가져오기 — Carter | 핑크랩 Isaac Sim 강좌 8강",
-      "summary": "Carter URDF 파일을 읽고 로봇을 시뮬레이터로 불러온다.",
+      "summary": "Isaac Sim에 포함된 Carter 예제의 URDF와 메시를 옮기고 URDF Importer로 장면에 추가한다. 이동형 베이스와 바퀴 속도 구동을 설정하고, 파일의 링크·관절 정보가 Stage에 반영되는지 확인한다.",
       "tags": [
         "Carter",
         "URDF Importer"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=5quk45ypDUU"
+        ],
+        [
+          "핑크랩 강의 README · 단계별 실습",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/08_urdf_import/README.md"
+        ],
+        [
+          "핑크랩 소스 · import_carter.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/08_urdf_import/import_carter.py"
+        ],
         [
           "핑크랩 실습 자료",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/08_urdf_import"
@@ -332,19 +537,27 @@
         ]
       ],
       "terms": {
-        "URDF": "로봇의 링크, 관절 및 물리·시각 속성을 XML로 표현하는 형식."
+        "URDF": "로봇의 링크, 관절, 물리 속성을 XML로 기록한 파일 형식.",
+        "Moveable Base": "로봇 바닥의 기준 링크가 공간에서 움직일 수 있도록 가져오는 설정.",
+        "Natural Frequency": "가져오기 화면에서 관절 구동을 주파수 기준으로 설정하는 방식.",
+        "Velocity Target": "관절이 목표 속도를 추종하도록 구동하는 설정."
       },
       "videoId": "5quk45ypDUU",
       "duration": 455,
       "published": "2026-12-11T05:00:35+00:00",
-      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
       "steps": [
-        "Carter URDF의 링크와 관절을 읽는다.",
-        "URDF Importer로 파일을 가져온다.",
-        "고정 베이스 옵션을 켠 결과와 일반 가져오기 결과를 비교한다."
+        "README의 Isaac Sim 설치 경로에서 Carter 예제 폴더와 메시를 함께 복사한다.",
+        "읽기 전용 명령으로 링크·관절 표를 확인한 다음 Isaac Sim Import 화면을 연다.",
+        "Moveable Base와 Natural Frequency를 선택하고 좌우 바퀴에는 Velocity, 캐스터에는 None을 설정한다.",
+        "가져온 Stage의 관절을 확인하고 carter_gui.usd로 저장한다."
       ],
       "commands": [
-        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 08_urdf_import/import_carter.py --read-only"
+        "cd ~/nvidia-dli-lecture\nls work/carter/urdf work/carter/meshes\n~/isaacsim/python.sh 08_urdf_import/import_carter.py --read-only\n~/isaacsim/python.sh 08_urdf_import/import_carter.py --save work/carter_scene.usd"
+      ],
+      "practiceNote": "터미널 명령은 핑크랩의 Ubuntu 24.04 · Isaac Sim 5.1 실습 환경 기준입니다. Python 코드는 개념을 확인하는 별도 복습 예제입니다.",
+      "code": [
+        "# 복습 예제 · 강의 저장소에서 Carter URDF의 링크와 관절 수 확인\nimport xml.etree.ElementTree as ET\n\nrobot = ET.parse(\"work/carter/urdf/carter.urdf\").getroot()\nfor tag in (\"link\", \"joint\"):\n    entries = robot.findall(tag)\n    print(tag, len(entries))\n    print(\", \".join(entry.attrib[\"name\"] for entry in entries))"
       ]
     },
     {
@@ -353,6 +566,18 @@
       "order": 81,
       "category": "URDF",
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=4vSelWLJlI0"
+        ],
+        [
+          "핑크랩 강의 README · 단계별 실습",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/08_urdf_import/README.md"
+        ],
+        [
+          "핑크랩 소스 · import_carter.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/08_urdf_import/import_carter.py"
+        ],
         [
           "핑크랩 실습 자료",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/08_urdf_import"
@@ -366,7 +591,28 @@
       "title": "carter.urdf 코드 읽기 — 설계도 파일 한 개가 로봇이 되기까지 | 핑크랩 Isaac Sim 강좌 8-1",
       "duration": 363,
       "published": "2026-12-12T09:00:39+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
+      "summary": "Carter URDF의 link와 joint 태그를 읽고, chassis의 시각 형상·충돌 형상·질량 속성을 구분한다. 바퀴와 캐스터의 관절 축을 확인한 뒤 Importer가 추가하는 구동 설정과 URDF 모델 정의를 대조한다.",
+      "terms": {
+        "visual / collision": "화면 표시용 형상과 물리 접촉 판정용 형상.",
+        "inertial": "질량 중심과 관성 등 물체의 움직임에 필요한 속성.",
+        "parent / child": "관절이 연결하는 상위 링크와 하위 링크.",
+        "origin / axis": "부모 링크 기준 관절 위치·자세와 회전 또는 이동 방향.",
+        "고정 관절": "두 링크에 자유도를 허용하지 않는 연결."
+      },
+      "steps": [
+        "8강에서 복사한 URDF에서 chassis 링크를 찾아 visual, collision, inertial을 비교한다.",
+        "바퀴의 충돌 실린더 반지름과 연결 관절의 parent, child, origin, axis를 확인한다.",
+        "캐스터의 관절 유형을 바퀴 구동 관절과 비교한다.",
+        "import_carter.py에서 고정 베이스와 관절별 구동 대상이 정해지는 지점을 찾는다."
+      ],
+      "practiceNote": "터미널 명령은 핑크랩의 Ubuntu 24.04 · Isaac Sim 5.1 실습 환경 기준입니다. Python 코드는 개념을 확인하는 별도 복습 예제입니다.",
+      "code": [
+        "# 복습 예제 · Carter URDF에서 관절의 부모·자식과 축 읽기\nimport xml.etree.ElementTree as ET\n\nroot = ET.parse(\"work/carter/urdf/carter.urdf\").getroot()\nfor joint in root.findall(\"joint\"):\n    axis = joint.find(\"axis\")\n    print(joint.attrib[\"name\"], joint.attrib[\"type\"],\n          joint.find(\"parent\").attrib[\"link\"],\n          \"->\", joint.find(\"child\").attrib[\"link\"],\n          axis.get(\"xyz\") if axis is not None else \"-\")"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\ngrep -nE '<(link|joint|parent|child|origin|axis)\\b' work/carter/urdf/carter.urdf\n~/isaacsim/python.sh 08_urdf_import/import_carter.py --read-only"
+      ]
     },
     {
       "id": "course-09",
@@ -374,12 +620,24 @@
       "order": 90,
       "category": "로봇 제어",
       "title": "URDF로 가져온 로봇 운전하기 — 차동 제어기와 속도 제한 | 핑크랩 Isaac Sim 강좌 9강",
-      "summary": "가져온 Carter의 바퀴 제어와 속도 한계를 설정한다.",
+      "summary": "가져온 Carter를 바닥에 배치하고 바퀴의 Target Velocity를 직접 설정해 직진과 회전을 비교한다. 이후 차동 제어기와 속도 제한을 적용하고 주행 로그에서 제한의 효과를 확인한다.",
       "tags": [
         "Differential Controller",
         "속도 제한"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=4wdNqXbVJb0"
+        ],
+        [
+          "핑크랩 강의 README · 단계별 실습",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/09_carter_drive/README.md"
+        ],
+        [
+          "핑크랩 소스 · drive_carter.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/09_carter_drive/drive_carter.py"
+        ],
         [
           "핑크랩 실습 자료",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/09_carter_drive"
@@ -392,14 +650,26 @@
       "videoId": "4wdNqXbVJb0",
       "duration": 682,
       "published": "2026-12-13T05:00:14+00:00",
-      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
       "steps": [
-        "Carter 바퀴의 관절과 구동 설정을 확인한다.",
-        "두 바퀴에 같은 속도를 준 주행과 한쪽만 움직인 주행을 비교한다.",
-        "속도 제한 설정이 주행에 미치는 영향을 확인한다."
+        "8강의 Carter 장면에 바닥을 추가하고 로봇이 안정적으로 서는지 확인한다.",
+        "좌우 바퀴에 같은 속도를 주는 경우와 한쪽만 돌리는 경우를 비교한다.",
+        "차동 제어를 연결하고 주행 입력과 실제 움직임을 확인한다.",
+        "시뮬레이션에서 같은 명령을 속도 제한 적용·해제 상태로 각각 실행해 결과를 비교한다."
       ],
       "commands": [
-        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 09_carter_drive/drive_carter.py --wheels 0 20 --seconds 4"
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 09_carter_drive/drive_carter.py --wheels 20 20 --seconds 4\n~/isaacsim/python.sh 09_carter_drive/drive_carter.py --wheels 0 20 --seconds 4",
+        "cd ~/nvidia-dli-lecture\n# 시뮬레이션에서 동일한 입력을 제한 적용 여부만 바꿔 비교\n~/isaacsim/python.sh 09_carter_drive/drive_carter.py --linear 5\n~/isaacsim/python.sh 09_carter_drive/drive_carter.py --linear 5 --no-limit"
+      ],
+      "terms": {
+        "Target Velocity": "바퀴 구동이 추종할 목표 회전 속도.",
+        "캐스터": "이 실습에서 구동 모터 없이 움직임을 따라가는 보조 바퀴.",
+        "maxLinearSpeed / maxAngularSpeed": "차동 제어기에 입력되는 선속도와 회전 속도의 제한.",
+        "차동 구동": "좌우 바퀴의 속도 차이를 이용해 방향을 전환하는 방식."
+      },
+      "practiceNote": "터미널 명령은 핑크랩의 Ubuntu 24.04 · Isaac Sim 5.1 실습 환경 기준입니다. Python 코드는 개념을 확인하는 별도 복습 예제입니다.",
+      "code": [
+        "# 복습 예제 · 제한을 적용한 Carter의 목표 바퀴 각속도\ndef clamp(value, limit):\n    return min(limit, max(-limit, value))\n\nradius, track = 0.24, 0.62\nlinear = clamp(5.0, 1.0)   # 예시 제한 1 m/s\nangular = clamp(0.5, 1.0)  # 예시 제한 1 rad/s\nturn = track * angular / 2\nprint((linear - turn) / radius, (linear + turn) / radius, \"rad/s\")"
       ]
     },
     {
@@ -408,13 +678,29 @@
       "order": 100,
       "category": "센서 및 카메라",
       "title": "가져온 로봇에 센서 달기 — 카메라 · 라이다, 그리고 Nova Carter | 핑크랩 Isaac Sim 강좌 10강",
-      "summary": "센서를 직접 붙이고 센서가 구성된 로봇과 비교한다.",
+      "summary": "Carter의 chassis_link에 카메라와 2D 라이다를 달고 충돌체 유무에 따라 라이다 결과가 달라지는지 확인한다. Nova Carter를 불러 이미 설정된 센서의 계층을 수동으로 구성한 Carter와 비교한다.",
       "tags": [
         "Nova Carter",
         "카메라",
         "라이다"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=qb1b0nuNZWI"
+        ],
+        [
+          "핑크랩 강의 README · 단계별 실습",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/10_carter_sensors/README.md"
+        ],
+        [
+          "핑크랩 소스 · carter_sensors.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/10_carter_sensors/carter_sensors.py"
+        ],
+        [
+          "핑크랩 소스 · nova_carter.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/10_carter_sensors/nova_carter.py"
+        ],
         [
           "핑크랩 실습 자료",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/10_carter_sensors"
@@ -427,14 +713,25 @@
       "videoId": "qb1b0nuNZWI",
       "duration": 830,
       "published": "2026-12-14T05:00:34+00:00",
-      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
       "steps": [
-        "Carter에 카메라와 라이다를 달아 출력을 확인한다.",
-        "장애물 속성을 바꿔 센서 반응을 확인한다.",
-        "사전 구성된 Nova Carter와 비교한다."
+        "Carter 차체 아래에 카메라를 추가하고 전방을 향하도록 자세를 맞춘다.",
+        "장애물과 2D 라이다를 배치하고 빔을 표시한다.",
+        "카메라 화면과 전체 뷰포트를 함께 보면서 장애물의 충돌체를 켜고 끈다.",
+        "Nova Carter도 열고 센서의 장착 위치, 개수와 계층을 비교한다."
       ],
       "commands": [
-        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 10_carter_sensors/carter_sensors.py --gui"
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 10_carter_sensors/carter_sensors.py\n~/isaacsim/python.sh 10_carter_sensors/carter_sensors.py --no-obstacle-physics\n~/isaacsim/python.sh 10_carter_sensors/nova_carter.py"
+      ],
+      "terms": {
+        "chassis_link": "Carter 차체의 기준 링크. 추가 센서들의 장착 기준점으로 사용한다.",
+        "RGB 카메라": "색상 영상을 출력하는 가상 카메라.",
+        "2D 스캔": "한 평면의 방향별 거리 샘플.",
+        "Nova Carter": "강의에서 센서 구성이 이미 되어 있는 모델로 비교에 사용한다."
+      },
+      "practiceNote": "터미널 명령은 핑크랩의 Ubuntu 24.04 · Isaac Sim 5.1 실습 환경 기준입니다. Python 코드는 개념을 확인하는 별도 복습 예제입니다.",
+      "code": [
+        "# 복습 예제 · Isaac Sim Script Editor에서 현재 Stage의 카메라 나열\nimport omni.usd\nfrom pxr import UsdGeom\n\nstage = omni.usd.get_context().get_stage()\ncameras = [str(prim.GetPath()) for prim in stage.Traverse()\n           if prim.IsA(UsdGeom.Camera)]\nfor path in cameras:\n    print(path)\nprint(\"전체 Stage의 카메라 수:\", len(cameras))"
       ]
     },
     {
@@ -443,12 +740,32 @@
       "order": 110,
       "category": "URDF",
       "title": "내 로봇 가져오기 — Pinky Pro를 Isaac Sim으로 | 핑크랩 Isaac Sim 강좌 11강",
-      "summary": "Pinky Pro의 모델을 가져온 뒤 바퀴 구동을 설정한다.",
+      "summary": "Pinky Pro 공식 로봇 설명에 있는 xacro를 단일 URDF로 펼쳐 Isaac Sim에 가져온다. 바닥과 PGS 솔버를 설정하고 바퀴에 속도를 입력한 뒤 차동 제어기와 속도 제한을 적용한다.",
       "tags": [
         "Pinky Pro",
         "모터"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=J2EgIgfMCw0"
+        ],
+        [
+          "핑크랩 강의 README · 단계별 실습",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/11_pinky_import/README.md"
+        ],
+        [
+          "핑크랩 소스 · prepare_pinky.sh",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/11_pinky_import/prepare_pinky.sh"
+        ],
+        [
+          "핑크랩 소스 · import_pinky.py",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/11_pinky_import/import_pinky.py"
+        ],
+        [
+          "핑크랩 Pinky Pro 로봇 설명 소스",
+          "https://github.com/pinklab-art/pinky_pro"
+        ],
         [
           "핑크랩 실습 자료",
           "https://github.com/PinkWink/nvidia-dli-lecture/tree/main/11_pinky_import"
@@ -461,14 +778,26 @@
       "videoId": "J2EgIgfMCw0",
       "duration": 758,
       "published": "2026-12-15T05:00:34+00:00",
-      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
       "steps": [
-        "핑크랩 안내에 따라 Pinky Pro의 URDF를 준비한다.",
-        "URDF 링크와 바퀴 관절을 확인한 후 모델을 가져온다.",
-        "바닥과 구동 설정을 구성해 로봇이 움직이는지 확인한다."
+        "ROS 2 Jazzy와 README의 필수 패키지를 준비하고 준비 스크립트로 pinky.urdf를 생성한다.",
+        "읽기 전용 모드에서 링크·관절 표를 보고 센서용 링크와 바퀴 이름을 확인한다.",
+        "Isaac Sim에서 URDF를 열고 바닥을 추가한 다음 솔버를 PGS로 전환한다.",
+        "바퀴 속도로 직진과 회전을 확인한 뒤 차동 제어기를 연결하고 pinky_gui.usd로 저장한다."
       ],
       "commands": [
-        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 11_pinky_import/import_pinky.py --read-only"
+        "cd ~/nvidia-dli-lecture\nbash 11_pinky_import/prepare_pinky.sh\n~/isaacsim/python.sh 11_pinky_import/import_pinky.py --read-only",
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 11_pinky_import/import_pinky.py --linear 0 --angular 1\n~/isaacsim/python.sh 11_pinky_import/import_pinky.py --keyboard"
+      ],
+      "terms": {
+        "xacro": "매크로와 포함 파일을 사용해 로봇 설명을 관리하고 일반 URDF로 변환하는 도구.",
+        "pinky_description": "Pinky Pro의 링크·관절·메시 정보가 들어 있는 로봇 설명 패키지.",
+        "PGS": "반복적으로 접촉·관절 제약을 해결하는 물리 솔버. 이 강의에서 선택하는 설정.",
+        "센서 프레임": "후속 강의에서 센서를 배치할 기준 위치·자세를 제공하는 링크."
+      },
+      "practiceNote": "ROS 2 Jazzy의 xacro가 필요합니다. README에서 준비 스크립트의 필수 패키지를 확인하세요. 아래 코드는 생성한 URDF를 읽기만 합니다.",
+      "code": [
+        "# 복습 예제 · 생성된 Pinky Pro URDF에서 링크·관절 및 바퀴 관절 점검\nimport xml.etree.ElementTree as ET\n\npath = \"work/pinky_description/urdf/pinky.urdf\"\nrobot = ET.parse(path).getroot()\njoints = robot.findall(\"joint\")\nprint(\"links:\", len(robot.findall(\"link\")), \"joints:\", len(joints))\nfor joint in joints:\n    name = joint.attrib[\"name\"]\n    if \"wheel\" in name.casefold():\n        print(name, joint.attrib[\"type\"])"
       ]
     },
     {
@@ -1550,12 +1879,24 @@
       "category": "강화학습",
       "links": [
         [
-          "핑크랩 펜듈럼 재생목록",
-          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=XwrURQryZ-E"
         ],
         [
-          "핑크랩 실습 자료",
+          "핑크랩 한국어 실습 안내",
+          "https://github.com/PinkWink/pendulum_sim2real#설치"
+        ],
+        [
+          "핑크랩 소스 · check_reward.py",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/ko/pendulum_rl/pendulum/check_reward.py"
+        ],
+        [
+          "핑크랩 펜듈럼 저장소 및 설치 안내",
           "https://github.com/PinkWink/pendulum_sim2real"
+        ],
+        [
+          "핑크랩 펜듈럼 재생목록",
+          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
         ],
         [
           "Isaac Lab 문서",
@@ -1566,11 +1907,26 @@
       "title": "강좌 소개: 진자 하나로 따라가는 Sim-to-Real | 핑크랩 펜듈럼 강화학습",
       "duration": 108,
       "published": "2026-12-12T05:53:02+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명",
-      "summary": "가상 진자를 예제로 시뮬레이션에서 학습한 제어 정책을 다른 조건에 적용하는 과정을 소개한다.",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
+      "summary": "한 진자 정책을 기준 모델에서 학습하고, 동작 특성이 숨겨진 빨간 진자에 적용해 차이를 분석하는 5편의 흐름을 소개한다. 마찰과 지연을 추정하고 센서 오차 및 환경 변동을 반영해 재학습한 뒤 정책을 ONNX로 내보낸다.",
       "terms": {
-        "Sim-to-Real": "시뮬레이션에서 학습한 정책을 실제 시스템에 옮기는 접근."
-      }
+        "Sim-to-Real": "가상 환경에서 학습한 정책을 조건이 다른 실제 시스템으로 옮기는 접근.",
+        "정책": "관측값을 받아 다음 행동을 결정하는 함수 또는 모델.",
+        "빨간 진자": "지연, 마찰과 센서 특성을 숨겨 실물을 흉내 내는 시뮬레이션 모델.",
+        "시스템 식별": "관측한 입력과 출력으로 모델의 파라미터를 추정하는 과정."
+      },
+      "steps": [
+        "공개 저장소에서 1·2편과 3~5편의 실습 폴더를 확인한다.",
+        "기준 모델 학습·비교 평가·시스템 식별·무작위화·ONNX 검증 순서로 실습 목표를 기록한다.",
+        "README대로 환경을 설치한 뒤 보상 확인 스크립트로 준비 상태를 검증한다."
+      ],
+      "practiceNote": "이 영상은 과정 안내입니다. 아래 코드는 용어 복습용이며, 터미널 명령은 연결된 공개 저장소의 준비 확인 절차입니다.",
+      "code": [
+        "# 복습 예제 · 예시 이진 평가 결과를 성공률로 정리\ndef success_rate(attempts):\n    if not attempts:\n        return None\n    return sum(attempts) / len(attempts)\n\ndemo = [True, False, True, True, False]  # 가상 예시\nprint(f\"성공률: {success_rate(demo):.0%}\")"
+      ],
+      "commands": [
+        "cd ~/PinkLAB/IsaacLab\n./isaaclab.sh -p ~/PinkLAB/pendulum_rl/pendulum/check_reward.py"
+      ]
     },
     {
       "id": "yt-4K_3zFa75aw",
@@ -1579,16 +1935,28 @@
       "category": "강화학습",
       "links": [
         [
-          "핑크랩 펜듈럼 재생목록",
-          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=4K_3zFa75aw"
         ],
         [
-          "핑크랩 실습 자료",
+          "핑크랩 한국어 실습 안내",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep1.md"
+        ],
+        [
+          "핑크랩 소스 · pendulum_env.py",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/ko/pendulum_rl/pendulum/pendulum_env.py"
+        ],
+        [
+          "핑크랩 소스 · check_reward.py",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/ko/pendulum_rl/pendulum/check_reward.py"
+        ],
+        [
+          "핑크랩 펜듈럼 저장소 및 설치 안내",
           "https://github.com/PinkWink/pendulum_sim2real"
         ],
         [
-          "핑크랩 실습 자료",
-          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep1"
+          "핑크랩 펜듈럼 재생목록",
+          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
         ],
         [
           "Isaac Lab 문서",
@@ -1599,12 +1967,27 @@
       "title": "진자 하나로 배우는 Sim-to-Real: 강화학습은 무엇을 배우나 | 핑크랩 펜듈럼 강화학습 1편",
       "duration": 480,
       "published": "2026-12-12T05:53:13+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명",
-      "summary": "진자 정책에 관측값과 행동을 정의하고, 여러 환경을 병렬로 실행해 학습하는 흐름을 보여 준다.",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
+      "summary": "회전 진자에서 정책에 어떤 관측을 주고 행동을 어떻게 해석하는지 살펴본다. 강의 환경은 팔 각도·속도, 진자 각도의 사인·코사인과 각속도, 직전 행동으로 여섯 관측을 구성한다. 병렬 환경의 여러 시도를 모아 정책을 개선하는 흐름을 소개한다.",
       "terms": {
-        "정책": "관측을 받아 어떤 행동을 할지 결정하는 규칙 또는 모델.",
-        "에피소드": "초기 상태부터 종료 조건까지의 한 번의 실행."
-      }
+        "관측": "정책 입력으로 전달되는 측정값 묶음.",
+        "행동": "정책 출력. 이 실습에서는 로터리 팔을 제어하는 값 하나.",
+        "보상": "가까워지길 원하는 행동과 상태를 수치로 나타낸 학습 신호.",
+        "에피소드 / 리셋": "한 시도의 시작과 종료, 그리고 환경을 다음 시도에 맞게 초기화하는 절차."
+      },
+      "steps": [
+        "1편 문서대로 설치하고 보상 검사 스크립트가 실행되는지 확인한다.",
+        "이 시점에 비어 있는 보상 함수는 2편에서 채우도록 그대로 둔다.",
+        "pendulum_env.py에서 정책 입력 여섯 값과 출력 행동의 연결을 추적한다.",
+        "각도를 ±π 부근에서 바꿔 보고 sin·cos 표현이 경계에서 왜 연속적인지 확인한다."
+      ],
+      "practiceNote": "Isaac Sim 5.1.0 · Isaac Lab v2.3.2 기준입니다. 저장소의 한국어 실습 폴더를 ~/PinkLAB에 복사한 뒤 실행하세요. 빨간 진자는 실물 역할을 하는 별도 시뮬레이션입니다.",
+      "code": [
+        "# 복습 예제 · 관측 6개를 Python 표준 라이브러리로 구성\nfrom math import sin, cos, pi\n\ndef observation(arm_angle, theta, arm_speed, pole_speed, last_action):\n    return [arm_angle, sin(theta), cos(theta),\n            arm_speed, pole_speed, last_action]\n\nfor theta in (-pi + 0.01, pi - 0.01):\n    print([round(x, 3) for x in observation(0.2, theta, 0.1, 0.4, 0)])"
+      ],
+      "commands": [
+        "cd ~/PinkLAB/IsaacLab\n./isaaclab.sh -p ~/PinkLAB/pendulum_rl/pendulum/check_reward.py\ngrep -n -A 12 'def _get_observations' ~/PinkLAB/pendulum_rl/pendulum/pendulum_env.py"
+      ]
     },
     {
       "id": "yt-VzYqFeUyqag",
@@ -1613,16 +1996,28 @@
       "category": "강화학습",
       "links": [
         [
-          "핑크랩 펜듈럼 재생목록",
-          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=VzYqFeUyqag"
         ],
         [
-          "핑크랩 실습 자료",
+          "핑크랩 한국어 실습 안내",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep2.md"
+        ],
+        [
+          "핑크랩 소스 · my_reward.py",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/ko/pendulum_rl/pendulum/my_reward.py"
+        ],
+        [
+          "핑크랩 소스 · play.py",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/ko/pendulum_rl/pendulum/play.py"
+        ],
+        [
+          "핑크랩 펜듈럼 저장소 및 설치 안내",
           "https://github.com/PinkWink/pendulum_sim2real"
         ],
         [
-          "핑크랩 실습 자료",
-          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep2"
+          "핑크랩 펜듈럼 재생목록",
+          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
         ],
         [
           "Isaac Lab 문서",
@@ -1633,11 +2028,27 @@
       "title": "보상 식 하나가 가른 것, 그리고 정책 고르기 | 핑크랩 펜듈럼 강화학습 2편",
       "duration": 416,
       "published": "2026-12-12T05:53:20+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명",
-      "summary": "진자를 세우는 보상과 에너지 항을 비교하고, 저장된 여러 정책의 평가 결과로 사용할 정책을 고른다.",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
+      "summary": "직립 자세만 보상하는 경우와 목표 에너지와의 오차를 함께 줄이는 경우를 비교한다. 저장된 정책을 같은 조건에서 평가해 최종 반복만 보는 대신 세운 개수와 작동 모습을 기준으로 후보를 고른다.",
       "terms": {
-        "시드": "학습에서 난수 생성기를 초기화하는 값."
-      }
+        "직립 점수": "진자 각도가 위쪽 자세에 얼마나 가까운지 나타내는 값.",
+        "에너지 오차": "진자를 세우는 데 필요한 기준 에너지와 현재 에너지의 차이.",
+        "체크포인트": "특정 학습 시점의 정책 또는 학습 상태를 저장한 파일.",
+        "시드": "난수 생성 초기값. 비교할 실행의 조건을 같게 유지하는 데 도움이 된다."
+      },
+      "steps": [
+        "my_reward.py에 직립 항을 채우고 check_reward.py로 먼저 검사한다.",
+        "직립 항만 있는 정책을 학습한 뒤 256개 환경 평가에서 성공 지표를 기록한다.",
+        "에너지 항을 추가하고 같은 평가 설정에서 새 정책과 비교한다.",
+        "필요하면 초기·중간·최종 체크포인트를 개별 평가해 시드와 함께 기록한다."
+      ],
+      "practiceNote": "Isaac Sim 5.1.0 · Isaac Lab v2.3.2 기준입니다. 저장소의 한국어 실습 폴더를 ~/PinkLAB에 복사한 뒤 실행하세요. 빨간 진자는 실물 역할을 하는 별도 시뮬레이션입니다.",
+      "code": [
+        "# 복습 예제 · 테스트 결과가 같은 경우 평균 세우기 시간이 짧은 정책 선택\ncheckpoints = [\n    (\"demo_early\", 12, 2.8),\n    (\"demo_middle\", 18, 2.2),\n    (\"demo_late\", 18, 1.9),\n]\nchosen = max(checkpoints, key=lambda row: (row[1], -row[2]))\nprint(\"선택:\", chosen[0], \"성공:\", chosen[1], \"평균 시간:\", chosen[2])"
+      ],
+      "commands": [
+        "cd ~/PinkLAB/IsaacLab\n./isaaclab.sh -p ~/PinkLAB/pendulum_rl/pendulum/check_reward.py\n# 코드 작성과 단계별 학습 설정은 2편 안내 참조\n./isaaclab.sh -p ~/PinkLAB/pendulum_rl/pendulum/train.py --headless\n./isaaclab.sh -p ~/PinkLAB/pendulum_rl/pendulum/play.py --headless --num_envs 256 --seconds 8"
+      ]
     },
     {
       "id": "yt-0XOlUWLoUKk",
@@ -1646,16 +2057,28 @@
       "category": "강화학습",
       "links": [
         [
-          "핑크랩 펜듈럼 재생목록",
-          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=0XOlUWLoUKk"
         ],
         [
-          "핑크랩 실습 자료",
+          "핑크랩 한국어 실습 안내",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep3.md"
+        ],
+        [
+          "핑크랩 소스 · plot_trace.py",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/ko/pendulum_sim2real/pendulum/plot_trace.py"
+        ],
+        [
+          "핑크랩 소스 · my_gap.py",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/ko/pendulum_sim2real/pendulum/my_gap.py"
+        ],
+        [
+          "핑크랩 펜듈럼 저장소 및 설치 안내",
           "https://github.com/PinkWink/pendulum_sim2real"
         ],
         [
-          "핑크랩 실습 자료",
-          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep3"
+          "핑크랩 펜듈럼 재생목록",
+          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
         ],
         [
           "Isaac Lab 문서",
@@ -1666,11 +2089,27 @@
       "title": "시뮬레이션에서는 섰는데: Reality Gap 과 첫 단서 | 핑크랩 펜듈럼 Sim-to-Real 3편",
       "duration": 527,
       "published": "2026-12-12T05:53:28+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명",
-      "summary": "두 환경에서 동일한 정책의 결과가 달라지는 원인을 살피고, 시간에 따른 기록을 비교해 명령 지연을 찾는다.",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
+      "summary": "같은 이상적 정책을 기준 시뮬레이션과 빨간 진자에서 비교해 Reality Gap을 관찰한다. 두 실행의 시간 기록을 겹쳐 팔이 반응하기 시작한 시점을 비교하고, 명령 지연만 반영한 재학습의 한계도 확인한다.",
       "terms": {
-        "Reality Gap": "가상 환경과 실제 시스템의 물리·관측·구동 차이로 인한 결과의 차이."
-      }
+        "Reality Gap": "모델이 가정한 물리·센서·구동 특성과 대상의 특성이 달라 생기는 동작 격차.",
+        "Trace": "시간에 따른 각도와 명령을 기록한 시계열 데이터.",
+        "명령 지연": "입력을 전달한 시점과 실제 움직임이 시작되는 시점 사이의 차이.",
+        "대조 실험": "같은 정책과 평가 조건을 유지하고 모델 차이의 영향만 살펴보는 방법."
+      },
+      "steps": [
+        "연결된 사전 학습 체크포인트를 두 시뮬레이션에 동일하게 적용한다.",
+        "두 실행의 시간, 팔 각도, 진자 각도와 행동을 CSV로 저장한다.",
+        "처음 0.4초 구간을 겹치고 같은 각도 변화 기준에서 반응 시점 차이를 확인한다.",
+        "my_gap.py에 지연을 반영하고 3편 절차에 따라 재학습·평가해 남은 차이를 기록한다."
+      ],
+      "practiceNote": "Isaac Sim 5.1.0 · Isaac Lab v2.3.2 기준입니다. 저장소의 한국어 실습 폴더를 ~/PinkLAB에 복사한 뒤 실행하세요. 빨간 진자는 실물 역할을 하는 별도 시뮬레이션입니다.",
+      "code": [
+        "# 복습 예제 · CSV 두 개에서 팔이 1도 넘게 움직인 첫 시점 비교\nimport csv\nfrom pathlib import Path\n\nroot = Path.home() / \"PinkLAB\" / \"pendulum_sim2real\"\ndef first_motion(path):\n    with path.open(encoding=\"utf-8\", newline=\"\") as stream:\n        rows = csv.DictReader(stream)\n        first = next(rows)\n        start_angle = float(first[\"arm_deg\"])\n        return next((float(row[\"time\"]) for row in rows\n                     if abs(float(row[\"arm_deg\"]) - start_angle) > 1), None)\n\nfor name in (\"trace_sim.csv\", \"trace_real.csv\"):\n    print(name, first_motion(root / name))"
+      ],
+      "commands": [
+        "cd ~/PinkLAB/IsaacLab\ndemo=\"$HOME/PinkLAB/pendulum_sim2real\"\npolicy=\"$demo/pretrained/ideal.pt\"\n./isaaclab.sh -p \"$demo/pendulum/play.py\" --headless --num_envs 256 --seconds 8 --checkpoint \"$policy\" --trace \"$demo/trace_sim.csv\"\n./isaaclab.sh -p \"$demo/real/run_on_real.py\" --headless --tries 20 --seconds 8 --checkpoint \"$policy\" --trace \"$demo/trace_real.csv\"\n./isaaclab.sh -p \"$demo/pendulum/plot_trace.py\" \"$demo/trace_sim.csv\" \"$demo/trace_real.csv\" --zoom 0.4 --out \"$demo/trace_zoom.png\""
+      ]
     },
     {
       "id": "yt-wzxGuvrh7bQ",
@@ -1679,16 +2118,28 @@
       "category": "강화학습",
       "links": [
         [
-          "핑크랩 펜듈럼 재생목록",
-          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=wzxGuvrh7bQ"
         ],
         [
-          "핑크랩 실습 자료",
+          "핑크랩 한국어 실습 안내",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep4.md"
+        ],
+        [
+          "핑크랩 소스 · fit_swing.py",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/ko/pendulum_sim2real/pendulum/fit_swing.py"
+        ],
+        [
+          "핑크랩 소스 · fit_step.py",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/ko/pendulum_sim2real/pendulum/fit_step.py"
+        ],
+        [
+          "핑크랩 펜듈럼 저장소 및 설치 안내",
           "https://github.com/PinkWink/pendulum_sim2real"
         ],
         [
-          "핑크랩 실습 자료",
-          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep4"
+          "핑크랩 펜듈럼 재생목록",
+          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
         ],
         [
           "Isaac Lab 문서",
@@ -1699,11 +2150,27 @@
       "title": "실물을 재다: 놓아 보기 · 밀어 보기로 마찰 · 지연 · 가속 찾기 | 핑크랩 펜듈럼 Sim-to-Real 4편",
       "duration": 501,
       "published": "2026-12-12T05:53:39+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명",
-      "summary": "진자와 구동부의 움직임을 짧게 기록해 마찰, 지연, 가속을 추정한 뒤 새 조건으로 정책을 다시 학습한다.",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
+      "summary": "빨간 진자를 놓았을 때의 감쇠 기록으로 두 마찰 항을 추정한다. 팔에 짧은 계단 입력을 준 뒤 초기 반응을 비교해 명령 지연과 모터 가속을 추정하고, 얻은 값으로 재학습한다.",
       "terms": {
-        "시스템 식별": "측정한 입력과 출력으로 물리 모델의 파라미터를 추정하는 과정."
-      }
+        "자유 진동": "외부에서 계속 밀지 않고 초기 자세에서 놓았을 때 나타나는 움직임.",
+        "점성 마찰": "속도의 크기에 비례하는 형태로 모델링하는 저항.",
+        "쿨롱 마찰": "움직임 방향에 반대이며 기본 모델에서 크기가 일정한 마찰 항.",
+        "계단 응답": "명령을 갑자기 바꿨을 때의 시간 응답. 지연과 이후 기울기를 구분하는 데 쓰인다."
+      },
+      "steps": [
+        "빨간 진자에 초기 각도를 주고 놓아 자유 진동의 감쇠 기록을 얻는다.",
+        "fit_swing.py로 관측 곡선에 가까운 마찰 조합을 비교한다.",
+        "계단 입력으로 팔의 반응을 기록하고 fit_step.py로 지연·가속 후보를 비교한다.",
+        "추정값을 학습 환경에 반영하고 같은 평가 조건에서 성공률을 다시 측정한다."
+      ],
+      "practiceNote": "Isaac Sim 5.1.0 · Isaac Lab v2.3.2 기준입니다. 저장소의 한국어 실습 폴더를 ~/PinkLAB에 복사한 뒤 실행하세요. 빨간 진자는 실물 역할을 하는 별도 시뮬레이션입니다.",
+      "code": [
+        "# 복습 예제 · 같은 시점의 표본에서 평균제곱오차로 후보 비교\nfrom statistics import mean\n\nmeasured = [0.0, 0.7, 1.6, 2.1]  # 가상 관측값\nguesses = {\"A\": [0, 0.1, 0.8, 1.6], \"B\": [0, 0.6, 1.5, 2.2]}\nscores = {\n    name: mean((a - b) ** 2 for a, b in zip(measured, trace, strict=True))\n    for name, trace in guesses.items()\n}\nprint(\"가장 가까운 후보:\", min(scores, key=scores.get), scores)"
+      ],
+      "commands": [
+        "cd ~/PinkLAB/IsaacLab\ndemo=\"$HOME/PinkLAB/pendulum_sim2real\"\n./isaaclab.sh -p \"$demo/real/measure_swing.py\" --headless\n./isaaclab.sh -p \"$demo/pendulum/fit_swing.py\" --headless\n./isaaclab.sh -p \"$demo/real/measure_step.py\" --headless\n./isaaclab.sh -p \"$demo/pendulum/fit_step.py\" --headless"
+      ]
     },
     {
       "id": "yt-x8urQB2CfrY",
@@ -1712,16 +2179,28 @@
       "category": "강화학습",
       "links": [
         [
-          "핑크랩 펜듈럼 재생목록",
-          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=x8urQB2CfrY"
         ],
         [
-          "핑크랩 실습 자료",
+          "핑크랩 한국어 실습 안내",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep5.md"
+        ],
+        [
+          "핑크랩 소스 · my_gap.py",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/ko/pendulum_sim2real/pendulum/my_gap.py"
+        ],
+        [
+          "핑크랩 소스 · export_onnx.py",
+          "https://github.com/PinkWink/pendulum_sim2real/blob/main/ko/pendulum_sim2real/pendulum/export_onnx.py"
+        ],
+        [
+          "핑크랩 펜듈럼 저장소 및 설치 안내",
           "https://github.com/PinkWink/pendulum_sim2real"
         ],
         [
-          "핑크랩 실습 자료",
-          "https://github.com/PinkWink/pendulum_sim2real/blob/main/guide/ko/ep5"
+          "핑크랩 펜듈럼 재생목록",
+          "https://www.youtube.com/playlist?list=PLTOIVjwmRGRs"
         ],
         [
           "Isaac Lab 문서",
@@ -1732,12 +2211,27 @@
       "title": "센서와 Domain Randomization, 그리고 ONNX 내보내기: 20번 중 20번 | 핑크랩 펜듈럼 Sim-to-Real 5편",
       "duration": 605,
       "published": "2026-12-12T05:53:46+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명",
-      "summary": "센서 잡음과 파라미터 범위를 학습에 반영하고 평가한 뒤 정책을 ONNX 형식으로 내보낸다.",
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
+      "summary": "센서의 유한한 눈금과 잡음, 파라미터 범위를 학습에 반영한다. 빨간 진자에서 평가한 정책을 ONNX로 내보내고 같은 조건으로 다시 실행해 모델 변환 이후 동작이 유지되는지 확인한다.",
       "terms": {
-        "Domain Randomization": "학습 중 환경 파라미터를 여러 값으로 바꿔 조건 변화에 대한 적응을 도모하는 방법.",
-        "ONNX": "프레임워크 간 모델 교환에 사용하는 형식."
-      }
+        "Domain Randomization": "한 값으로 고정하는 대신 학습 중 환경 파라미터를 범위 안에서 변동시키는 방법.",
+        "양자화": "연속 센서 값을 장치가 구분할 수 있는 이산 눈금으로 표현하는 과정.",
+        "ONNX": "정책을 학습 코드와 분리해 다른 추론 런타임에서 실행할 수 있게 하는 형식.",
+        "입출력 계약": "입력 관측의 순서·단위·모양과 출력 행동의 해석에 관한 약속."
+      },
+      "steps": [
+        "5편 안내대로 센서 모델과 측정값 주변의 변동 범위를 설정한다.",
+        "check_gap.py를 실행하고 다시 학습한 정책을 빨간 진자에서 평가한다.",
+        "export_onnx.py로 선택한 정책을 변환해 출력 경로를 기록한다.",
+        "같은 평가 횟수와 시간 제한에서 원래 정책과 ONNX 정책의 결과를 비교한다."
+      ],
+      "practiceNote": "Isaac Sim 5.1.0 · Isaac Lab v2.3.2 기준입니다. 저장소의 한국어 실습 폴더를 ~/PinkLAB에 복사한 뒤 실행하세요. 빨간 진자는 실물 역할을 하는 별도 시뮬레이션입니다.",
+      "code": [
+        "# 복습 예제 · ONNX Runtime에서 내보낸 정책의 입력·출력 확인\nimport sys\nfrom onnxruntime import InferenceSession\n\nsession = InferenceSession(sys.argv[1], providers=[\"CPUExecutionProvider\"])\nfor label, nodes in ((\"입력\", session.get_inputs()),\n                     (\"출력\", session.get_outputs())):\n    for node in nodes:\n        print(label, node.name, node.type, node.shape)"
+      ],
+      "commands": [
+        "cd ~/PinkLAB/IsaacLab\ndemo=\"$HOME/PinkLAB/pendulum_sim2real\"\n./isaaclab.sh -p \"$demo/pendulum/check_gap.py\"\n# 학습을 마친 뒤 최신 정책 내보내기\n./isaaclab.sh -p \"$demo/pendulum/export_onnx.py\"\nfind \"$demo/pendulum/logs\" -name policy.onnx -print"
+      ]
     },
     {
       "id": "yt-zzejKFvySWA",
@@ -1746,8 +2240,28 @@
       "category": "Isaac Lab",
       "links": [
         [
-          "핑크랩 실습 자료",
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=zzejKFvySWA"
+        ],
+        [
+          "핑크랩 2일 과정 · 공식 소개",
+          "https://pinklab.art/academy/rl-short-course/"
+        ],
+        [
+          "핑크랩 과정 README · 설치와 코드",
           "https://github.com/PinkWink/rl_shortcut"
+        ],
+        [
+          "핑크랩 실습 · 펜듈럼 PPO 학습과 평가",
+          "https://github.com/PinkWink/rl_shortcut/blob/main/docs/lecture/lesson05_pendulum_train.md"
+        ],
+        [
+          "핑크랩 실습 · Go2 학습과 평가",
+          "https://github.com/PinkWink/rl_shortcut/blob/main/docs/lecture/lesson08_go2_train.md"
+        ],
+        [
+          "핑크랩 실습 · Pinky Pro 주행",
+          "https://github.com/PinkWink/rl_shortcut/blob/main/docs/lecture/lesson12_pinky_drive.md"
         ],
         [
           "Isaac Lab 문서",
@@ -1758,8 +2272,29 @@
       "title": "2-Day Reinforcement Learning Course with NVIDIA Isaac Sim & Isaac Lab | Pendulum to Humanoid",
       "duration": 98,
       "published": "2026-11-26T16:00:24-08:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼",
-      "summary": "역진자, Pinky Pro, Go2, G1에 단계적으로 강화학습을 적용하는 단기 과정 안내다. 환경의 동작·관측·이벤트·보상·종료 조건을 구성한 뒤 PPO로 정책을 훈련하고 평가한다."
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
+      "summary": "역진자 균형, 도로 마스크를 사용하는 Pinky Pro 주행, Go2 속도 추종, G1 동작 모방을 하나의 Isaac Lab 과정에서 비교한다. 과제마다 관측·행동·이벤트·보상·종료 조건을 구성하고 PPO 정책을 학습·평가한다.",
+      "terms": {
+        "PPO": "한 번에 정책이 지나치게 크게 바뀌는 것을 제한하는 정책 최적화 방법.",
+        "도로 세그먼테이션": "영상의 픽셀별로 도로와 주변 영역을 구분해 주행 입력을 만드는 작업.",
+        "속도 추종": "주어진 목표 속도와 로봇의 실제 속도를 가깝게 유지하는 과제.",
+        "동작 모방": "기준 자세나 관절 궤적을 따라가도록 정책을 학습시키는 과제.",
+        "종료 조건": "넘어짐, 제한 시간 등으로 한 시도가 끝났다고 판정하는 규칙."
+      },
+      "steps": [
+        "rl_shortcut README의 가상환경을 준비하고 설치 검증 명령으로 버전을 확인한다.",
+        "펜듈럼 과제의 기존 체크포인트로 학습·평가 절차를 먼저 확인한다.",
+        "Pinky Pro의 Road Mask, Go2의 목표 속도, G1의 기준 동작이 각 관측·목표에서 어떻게 쓰이는지 비교한다.",
+        "과제에 맞춰 자세 유지 시간, 차선 오차, 속도 오차, 모방 오차 중 해당 평가값을 기록한다."
+      ],
+      "practiceNote": "이 영상은 단기 과정 소개입니다. 명령은 영상 설명이 연결한 rl_shortcut 저장소의 Ubuntu/가상환경 기준으로, 별도 펜듈럼 5편 실습과 설치 경로 및 관측 구성이 다릅니다.",
+      "code": [
+        "# 복습 예제 · 가상 Go2 기록에서 목표 대비 속도 오차 계산\nfrom statistics import mean\n\ntarget = [0.5, 0.5, 0.6, 0.6]\nobserved = [0.46, 0.51, 0.55, 0.62]\nmae = mean(abs(t - v) for t, v in zip(target, observed, strict=True))\nprint(f\"평균 절대 선속도 오차: {mae:.3f} m/s\")"
+      ],
+      "commands": [
+        "cd ~/rl_shortcut\nsource scripts/env.sh\npython scripts/check_install.py --headless\npython scripts/play.py --task pendulum --checkpoint pendulum",
+        "cd ~/rl_shortcut\nsource scripts/env.sh\npython scripts/train.py --task pendulum --headless\npython scripts/play.py --task go2 --checkpoint go2"
+      ]
     },
     {
       "id": "yt-jajPbZ29l9E",
@@ -1767,6 +2302,26 @@
       "order": 911,
       "category": "기타 관련 강의",
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=jajPbZ29l9E"
+        ],
+        [
+          "핑크랩 55강 공식 커리큘럼",
+          "https://pinklab.art/academy/isaac-sim-course/"
+        ],
+        [
+          "핑크랩 55강 전체 코드와 명령",
+          "https://github.com/PinkWink/nvidia-dli-lecture"
+        ],
+        [
+          "핑크랩 Isaac Sim 영상 재생목록",
+          "https://www.youtube.com/playlist?list=PLF7gKbmQxJ10"
+        ],
+        [
+          "핑크랩 첫 실습 · 설치 점검",
+          "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/01_install/README.md"
+        ],
         [
           "Isaac Sim 문서 (5.1)",
           "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
@@ -1776,7 +2331,27 @@
       "title": "NVIDIA Isaac Sim 무료 강의 공개 | 설치부터 양팔 로봇 임무까지 55강 – 핑크랩",
       "duration": 117,
       "published": "2026-12-01T16:00:03-08:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 YouTube 공개 설명과 아래 실습 자료를 바탕으로 정리",
+      "summary": "핑크랩의 12개 주제, 55강 공개 교육 과정을 소개한다. 설치와 바퀴 로봇 만들기부터 URDF, ROS 2, Isaac Lab 강화학습, PL-2M의 집기·운반, OpenUSD까지 이어지며 GUI에서 한 작업을 Python으로 다시 확인하는 흐름이다.",
+      "terms": {
+        "URDF": "로봇의 링크와 관절을 표현하는 설계도 형식.",
+        "ROS 2": "로봇 소프트웨어 구성요소 사이에서 데이터와 명령을 전달하는 프레임워크.",
+        "Isaac Sim / Isaac Lab": "로봇·센서·물리를 시뮬레이션하는 환경과 그 위에서 환경을 구성해 정책을 학습하는 프레임워크.",
+        "OpenUSD": "계층과 참조, 레이어를 조합해 3D 장면을 구성하는 형식과 도구."
+      },
+      "steps": [
+        "영상 설명의 12개 주제에서 배우고 싶은 목표 한 가지를 고른다.",
+        "공식 55강 목차와 앱 목록을 대조해 지금 시청 가능한 선행 강의를 찾는다.",
+        "코드 저장소에서 해당 강의 README와 목표 결과를 확인한다.",
+        "설치 점검부터 실행하고 이후 강의에서 GUI 조작, 코드, 결과 측정값을 함께 기록한다."
+      ],
+      "practiceNote": "이 영상은 전체 과정 소개입니다. 아래 실습과 예제는 학습 경로를 계획하고 첫 실습을 고르는 준비 활동입니다.",
+      "code": [
+        "# 복습 예제 · 관심 강의와 선행 순서를 짧게 계획\ntitles = {1: \"설치\", 3: \"물리 장면\", 6: \"카메라와 라이다\", 7: \"ROS 2 연결\"}\ntodo = [1, 3, 6, 7]\nfor number in todo:\n    print(f\"{number:02d}강 {titles[number]}\")"
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\nls 01_install 02_launch 03_first_scene\nbash 01_install/check_env.sh"
+      ]
     }
   ]
 }

@@ -254,6 +254,7 @@ function detail(lesson) {
       '<p>확인된 강의 요약이 없습니다.</p>') +
     (Object.keys(lesson.terms || {}).length ? '<h3>주요 개념과 용어</h3><dl>' +
       Object.entries(lesson.terms).map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('') + '</dl>' : '') +
+    (lesson.practiceNote ? '<p class="practice-note">' + esc(lesson.practiceNote) + '</p>' : '') +
     detailList('참고 실습 순서', lesson.steps) + blocks('예제 코드', lesson.code) + blocks('터미널 명령어', lesson.commands) +
     '<h3>출처와 참고 문서</h3><ul>' + [...(lesson.links || []),
       ['핑크랩 커리큘럼', source]].map(([label, url]) => '<li>' + link(url, label) + '</li>').join('') +

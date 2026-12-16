@@ -128,6 +128,7 @@ input[type=checkbox]{width:19px;height:19px;accent-color:#8dce54;margin:0}
 .materials dl{margin:8px 0}
 .materials dt{font-weight:750}
 .materials dd{color:var(--muted);margin:2px 0 9px}
+.materials .practice-note{margin:14px 0 8px;padding:10px 12px;background:var(--surface);border-radius:8px;font-size:.85rem}
 .materials pre{padding:11px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border-radius:8px}
 textarea{resize:vertical}
 .notes-panel label,.study-controls label+label,.settings-grid label+.row{margin-top:11px}
