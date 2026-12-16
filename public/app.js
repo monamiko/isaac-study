@@ -198,11 +198,14 @@ function latestFirst(a, b) {
 
 function courseResults() {
   const words = filter.search.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const compact = value => value.replace(/[^\p{L}\p{N}]/gu, '');
   const items = lessons.filter(item => {
     const saved = record(item);
     const text = [item.title, item.category, number(item), item.summary, ...(item.tags || []),
       ...Object.keys(item.terms || {})].join(' ').toLowerCase();
-    return words.every(word => text.includes(word)) && (!filter.category || filter.category === item.category) &&
+    const normalized = compact(text);
+    return words.every(word => text.includes(word) || (compact(word) && normalized.includes(compact(word)))) &&
+      (!filter.category || filter.category === item.category) &&
       (!filter.status || filter.status === saved.status) && (!filter.favorite || saved.favorite) &&
       (!filter.playable || item.videoId);
   });

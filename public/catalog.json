@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16T03:00:00Z",
+  "updated": "2026-12-16T04:11:19Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -77,7 +77,15 @@
       "videoId": "0fHqXgMwXCA",
       "duration": 294,
       "published": "2026-12-03T19:21:24-08:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "steps": [
+        "Isaac Sim을 실행하고 Stage와 Viewport를 확인한다.",
+        "뷰포트에서 시점 이동을 연습한다.",
+        "동일한 환경을 Python 예제로 실행한다."
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 02_launch/hello_isaacsim.py"
+      ]
     },
     {
       "id": "course-03",
@@ -151,7 +159,15 @@
       "videoId": "uCNTxiviVjY",
       "duration": 857,
       "published": "2026-12-05T16:00:07-08:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "steps": [
+        "로봇 몸체와 양쪽 바퀴의 프림을 구성한다.",
+        "바퀴를 회전 관절로 연결하고 구동 값을 적용한다.",
+        "Python 예제에서 바퀴 속도를 바꾸어 회전 방향을 관찰한다."
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 04_build_robot/build_robot.py"
+      ]
     },
     {
       "id": "course-05",
@@ -180,7 +196,15 @@
       "videoId": "7jTzHlqvFtw",
       "duration": 543,
       "published": "2026-12-06T14:51:42-08:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "steps": [
+        "로봇의 Articulation Root와 좌우 바퀴 관절을 확인한다.",
+        "차동 제어기로 전진 속도와 회전 속도를 입력한다.",
+        "회전만 하는 경우와 후진하는 경우를 비교한다."
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 05_control/drive_robot.py --linear 0 --angular 1"
+      ]
     },
     {
       "id": "course-06",
@@ -210,7 +234,15 @@
       "videoId": "oiR1hZJBBaw",
       "duration": 737,
       "published": "2026-12-07T21:00:31-08:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "steps": [
+        "카메라와 라이다를 로봇에 배치한다.",
+        "센서 데이터를 확인한다.",
+        "장애물의 충돌 설정을 바꾸고 라이다 측정 결과를 비교한다."
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 06_sensors/add_sensors.py --no-obstacle-physics"
+      ]
     },
     {
       "id": "course-07",
@@ -305,7 +337,15 @@
       "videoId": "5quk45ypDUU",
       "duration": 455,
       "published": "2026-12-11T05:00:35+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "steps": [
+        "Carter URDF의 링크와 관절을 읽는다.",
+        "URDF Importer로 파일을 가져온다.",
+        "고정 베이스 옵션을 켠 결과와 일반 가져오기 결과를 비교한다."
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 08_urdf_import/import_carter.py --read-only"
+      ]
     },
     {
       "id": "yt-4vSelWLJlI0",
@@ -352,7 +392,15 @@
       "videoId": "4wdNqXbVJb0",
       "duration": 682,
       "published": "2026-12-13T05:00:14+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "steps": [
+        "Carter 바퀴의 관절과 구동 설정을 확인한다.",
+        "두 바퀴에 같은 속도를 준 주행과 한쪽만 움직인 주행을 비교한다.",
+        "속도 제한 설정이 주행에 미치는 영향을 확인한다."
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 09_carter_drive/drive_carter.py --wheels 0 20 --seconds 4"
+      ]
     },
     {
       "id": "course-10",
@@ -379,7 +427,15 @@
       "videoId": "qb1b0nuNZWI",
       "duration": 830,
       "published": "2026-12-14T05:00:34+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "steps": [
+        "Carter에 카메라와 라이다를 달아 출력을 확인한다.",
+        "장애물 속성을 바꿔 센서 반응을 확인한다.",
+        "사전 구성된 Nova Carter와 비교한다."
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 10_carter_sensors/carter_sensors.py --gui"
+      ]
     },
     {
       "id": "course-11",
@@ -405,7 +461,15 @@
       "videoId": "J2EgIgfMCw0",
       "duration": 758,
       "published": "2026-12-15T05:00:34+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "steps": [
+        "핑크랩 안내에 따라 Pinky Pro의 URDF를 준비한다.",
+        "URDF 링크와 바퀴 관절을 확인한 후 모델을 가져온다.",
+        "바닥과 구동 설정을 구성해 로봇이 움직이는지 확인한다."
+      ],
+      "commands": [
+        "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 11_pinky_import/import_pinky.py --read-only"
+      ]
     },
     {
       "id": "course-12",
@@ -846,7 +910,15 @@
       "terms": {
         "강화학습": "환경에서 행동을 선택하고 그 결과로 얻는 보상을 이용해 정책을 학습하는 방식."
       },
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "steps": [
+        "관측과 행동이 정책에 어떻게 연결되는지 정리한다.",
+        "강의 실습 문서의 버전에 맞춰 Isaac Lab 환경을 준비한다.",
+        "환경 목록에서 Cartpole을 확인한다."
+      ],
+      "commands": [
+        "cd ~/IsaacLab\n./isaaclab.sh -p scripts/environments/list_envs.py --keyword Cartpole"
+      ]
     },
     {
       "id": "course-30",
@@ -868,7 +940,15 @@
           "https://isaac-sim.github.io/IsaacLab/"
         ]
       ],
-      "summarySource": "핑크랩 공개 커리큘럼"
+      "summarySource": "핑크랩 공개 커리큘럼 및 강의별 실습 문서",
+      "steps": [
+        "Isaac Lab에서 실습 프로젝트를 만든다.",
+        "Cartpole 환경을 선택하고 강의 문서의 학습 명령을 실행한다.",
+        "훈련 로그와 체크포인트를 찾아둔다."
+      ],
+      "commands": [
+        "cd ~/IsaacLab\n./isaaclab.sh --new"
+      ]
     },
     {
       "id": "course-31",
@@ -1486,7 +1566,11 @@
       "title": "강좌 소개: 진자 하나로 따라가는 Sim-to-Real | 핑크랩 펜듈럼 강화학습",
       "duration": 108,
       "published": "2026-12-12T05:53:02+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 YouTube 공개 설명",
+      "summary": "가상 진자를 예제로 시뮬레이션에서 학습한 제어 정책을 다른 조건에 적용하는 과정을 소개한다.",
+      "terms": {
+        "Sim-to-Real": "시뮬레이션에서 학습한 정책을 실제 시스템에 옮기는 접근."
+      }
     },
     {
       "id": "yt-4K_3zFa75aw",
@@ -1515,7 +1599,12 @@
       "title": "진자 하나로 배우는 Sim-to-Real: 강화학습은 무엇을 배우나 | 핑크랩 펜듈럼 강화학습 1편",
       "duration": 480,
       "published": "2026-12-12T05:53:13+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 YouTube 공개 설명",
+      "summary": "진자 정책에 관측값과 행동을 정의하고, 여러 환경을 병렬로 실행해 학습하는 흐름을 보여 준다.",
+      "terms": {
+        "정책": "관측을 받아 어떤 행동을 할지 결정하는 규칙 또는 모델.",
+        "에피소드": "초기 상태부터 종료 조건까지의 한 번의 실행."
+      }
     },
     {
       "id": "yt-VzYqFeUyqag",
@@ -1544,7 +1633,11 @@
       "title": "보상 식 하나가 가른 것, 그리고 정책 고르기 | 핑크랩 펜듈럼 강화학습 2편",
       "duration": 416,
       "published": "2026-12-12T05:53:20+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 YouTube 공개 설명",
+      "summary": "진자를 세우는 보상과 에너지 항을 비교하고, 저장된 여러 정책의 평가 결과로 사용할 정책을 고른다.",
+      "terms": {
+        "시드": "학습에서 난수 생성기를 초기화하는 값."
+      }
     },
     {
       "id": "yt-0XOlUWLoUKk",
@@ -1573,7 +1666,11 @@
       "title": "시뮬레이션에서는 섰는데: Reality Gap 과 첫 단서 | 핑크랩 펜듈럼 Sim-to-Real 3편",
       "duration": 527,
       "published": "2026-12-12T05:53:28+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 YouTube 공개 설명",
+      "summary": "두 환경에서 동일한 정책의 결과가 달라지는 원인을 살피고, 시간에 따른 기록을 비교해 명령 지연을 찾는다.",
+      "terms": {
+        "Reality Gap": "가상 환경과 실제 시스템의 물리·관측·구동 차이로 인한 결과의 차이."
+      }
     },
     {
       "id": "yt-wzxGuvrh7bQ",
@@ -1602,7 +1699,11 @@
       "title": "실물을 재다: 놓아 보기 · 밀어 보기로 마찰 · 지연 · 가속 찾기 | 핑크랩 펜듈럼 Sim-to-Real 4편",
       "duration": 501,
       "published": "2026-12-12T05:53:39+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 YouTube 공개 설명",
+      "summary": "진자와 구동부의 움직임을 짧게 기록해 마찰, 지연, 가속을 추정한 뒤 새 조건으로 정책을 다시 학습한다.",
+      "terms": {
+        "시스템 식별": "측정한 입력과 출력으로 물리 모델의 파라미터를 추정하는 과정."
+      }
     },
     {
       "id": "yt-x8urQB2CfrY",
@@ -1631,7 +1732,12 @@
       "title": "센서와 Domain Randomization, 그리고 ONNX 내보내기: 20번 중 20번 | 핑크랩 펜듈럼 Sim-to-Real 5편",
       "duration": 605,
       "published": "2026-12-12T05:53:46+00:00",
-      "summarySource": "핑크랩 YouTube 공개 설명 및 커리큘럼"
+      "summarySource": "핑크랩 YouTube 공개 설명",
+      "summary": "센서 잡음과 파라미터 범위를 학습에 반영하고 평가한 뒤 정책을 ONNX 형식으로 내보낸다.",
+      "terms": {
+        "Domain Randomization": "학습 중 환경 파라미터를 여러 값으로 바꿔 조건 변화에 대한 적응을 도모하는 방법.",
+        "ONNX": "프레임워크 간 모델 교환에 사용하는 형식."
+      }
     },
     {
       "id": "yt-zzejKFvySWA",
