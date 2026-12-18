@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17T02:35:34Z",
+  "updated": "2026-12-18T13:05:08Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -1335,13 +1335,17 @@
       "number": 13,
       "order": 130,
       "category": "로봇 모델링",
-      "title": "Pinky Pro의 화면과 표시등",
+      "title": "Pinky Pro 화면에 표정 띄우고 LED 바 켜기 | 핑크랩 Isaac Sim 강좌 13강",
       "summary": "LCD에는 표정 이미지를 입히고 LED에는 빛을 내는 색을 지정한다. 두 재질을 따로 바꾸면서 이미지 경로 문제와 밝기 설정 문제를 구분한다.",
       "tags": [
         "LCD",
         "LED"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=X_dsGdKHPZo"
+        ],
         [
           "핑크랩 13강 · 전체 실습 순서와 준비 사항",
           "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/13_pinky_lcd_led/README.md"
@@ -1378,7 +1382,10 @@
       "commands": [
         "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 13_pinky_lcd_led/pinky_face_led.py --face happy --led 1 0 0\n~/isaacsim/python.sh 13_pinky_lcd_led/pinky_face_led.py --led 0 0 0\n~/isaacsim/python.sh 13_pinky_lcd_led/pinky_face_led.py --show"
       ],
-      "practiceNote": "LED 인수는 0~1 범위입니다. 창을 여는 마지막 명령은 그래픽 환경에서 실행하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
+      "practiceNote": "LED 인수는 0~1 범위입니다. 창을 여는 마지막 명령은 그래픽 환경에서 실행하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
+      "videoId": "X_dsGdKHPZo",
+      "published": "2026-12-18T05:00:15+00:00",
+      "duration": null
     },
     {
       "id": "course-14",
