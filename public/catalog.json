@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-18T13:05:08Z",
+  "updated": "2026-12-19T12:35:56Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -1385,6 +1385,26 @@
       "practiceNote": "LED 인수는 0~1 범위입니다. 창을 여는 마지막 명령은 그래픽 환경에서 실행하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
       "videoId": "X_dsGdKHPZo",
       "published": "2026-12-18T05:00:15+00:00",
+      "duration": null
+    },
+    {
+      "id": "yt-Xw_UGJkG7p8",
+      "order": 131,
+      "label": "13-1강",
+      "category": "로봇 모델링",
+      "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=Xw_UGJkG7p8"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "Xw_UGJkG7p8",
+      "title": "9~13강의 스크립트 코드 읽기 — 가져온 로봇에 제어기 · 센서 · 화면 붙이기 | 핑크랩 Isaac Sim 강좌 13-1",
+      "published": "2026-12-19T05:00:27+00:00",
       "duration": null
     },
     {
