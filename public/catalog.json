@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-19T12:35:56Z",
+  "updated": "2026-12-20T12:41:32Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -1412,13 +1412,17 @@
       "number": 14,
       "order": 140,
       "category": "ROS 2 연동",
-      "title": "Pinky Pro를 원격 조종하기",
+      "title": "Pinky Pro를 ROS 2 cmd_vel로 움직이기 | 핑크랩 Isaac Sim 강좌 14강",
       "summary": "ROS 2에서 속도 명령을 보내 시뮬레이터 속 Pinky Pro를 움직인다. 전진과 회전에 쓰는 값이 다르다는 점을 확인하고 키보드 조종으로 연결한다.",
       "tags": [
         "cmd_vel",
         "teleop"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=WP8wtOJwAb0"
+        ],
         [
           "핑크랩 14강 · 전체 실습 순서와 준비 사항",
           "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/14_pinky_ros2/README.md"
@@ -1461,7 +1465,10 @@
         "source /opt/ros/jazzy/setup.bash\nros2 topic list -t\nros2 run teleop_twist_keyboard teleop_twist_keyboard",
         "source /opt/ros/jazzy/setup.bash\nros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist \"{}\""
       ],
-      "practiceNote": "ROS 2 Jazzy에서 실물 로봇과 분리된 시뮬레이션을 사용하세요. B의 조종을 종료한 뒤 마지막 명령으로 정지를 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
+      "practiceNote": "ROS 2 Jazzy에서 실물 로봇과 분리된 시뮬레이션을 사용하세요. B의 조종을 종료한 뒤 마지막 명령으로 정지를 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
+      "videoId": "WP8wtOJwAb0",
+      "published": "2026-12-20T05:00:08+00:00",
+      "duration": null
     },
     {
       "id": "course-15",
