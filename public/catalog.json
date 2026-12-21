@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T12:41:32Z",
+  "updated": "2026-12-21T15:51:44Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -1468,6 +1468,26 @@
       "practiceNote": "ROS 2 Jazzy에서 실물 로봇과 분리된 시뮬레이션을 사용하세요. B의 조종을 종료한 뒤 마지막 명령으로 정지를 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
       "videoId": "WP8wtOJwAb0",
       "published": "2026-12-20T05:00:08+00:00",
+      "duration": null
+    },
+    {
+      "id": "yt-VLkzlYUv6Uo",
+      "order": 141,
+      "label": "14-1강",
+      "category": "ROS 2 연동",
+      "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=VLkzlYUv6Uo"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "VLkzlYUv6Uo",
+      "title": "pinky_ros2.py 코드 읽기 — 그래프 세 개로 ROS 2에 연결하기 | 핑크랩 Isaac Sim 강좌 14-1",
+      "published": "2026-12-21T05:00:00+00:00",
       "duration": null
     },
     {
