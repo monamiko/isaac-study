@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T15:51:44Z",
+  "updated": "2026-12-22T14:25:35Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -1495,13 +1495,17 @@
       "number": 15,
       "order": 150,
       "category": "ROS 2 연동",
-      "title": "Pinky Pro의 센서와 좌표 전달",
+      "title": "Pinky Pro 센서와 위치를 ROS 2 토픽으로 내보내고 RViz2로 보기 | 핑크랩 Isaac Sim 강좌 15강",
       "summary": "ROS 2에서 라이다, 카메라, IMU와 주행 추정값을 읽는다. 센서가 로봇의 어디에 있는지 알려 주는 좌표 변환을 연결해 RViz에서 관측 위치를 확인한다.",
       "tags": [
         "TF",
         "RViz2"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=0Y0zEnlj-7E"
+        ],
         [
           "핑크랩 15강 · 전체 실습 순서와 준비 사항",
           "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/15_pinky_ros2_topics/README.md"
@@ -1545,7 +1549,10 @@
         "source /opt/ros/jazzy/setup.bash\nros2 run robot_state_publisher robot_state_publisher --ros-args -p use_sim_time:=true \\\n    -p robot_description:=\"$(cat ~/nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf)\"",
         "source /opt/ros/jazzy/setup.bash\nros2 run tf2_ros tf2_echo odom rplidar_link --ros-args -p use_sim_time:=true"
       ],
-      "practiceNote": "각 명령 묶음은 새 터미널에서 실행하세요. 발행기를 유지한 채 마지막 출력에서 센서 위치를 확인합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
+      "practiceNote": "각 명령 묶음은 새 터미널에서 실행하세요. 발행기를 유지한 채 마지막 출력에서 센서 위치를 확인합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
+      "videoId": "0Y0zEnlj-7E",
+      "published": "2026-12-22T05:00:05+00:00",
+      "duration": null
     },
     {
       "id": "course-16",
