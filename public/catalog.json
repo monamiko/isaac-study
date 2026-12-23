@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T14:25:35Z",
+  "updated": "2026-12-23T14:06:33Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -1559,12 +1559,16 @@
       "number": 16,
       "order": 160,
       "category": "시뮬레이션 실습",
-      "title": "코드로 핑크시티 구성",
+      "title": "Pinky Pro가 달릴 작은 도시, 핑크시티 만들기 | 핑크랩 Isaac Sim 강좌 16강",
       "summary": "코드로 가로·세로 3 m인 핑크시티를 만들고 USD로 저장한다. 주행할 길과 장애물을 살핀 뒤 로봇을 올려 다음 지도 제작 실습에 쓸 경로를 정한다.",
       "tags": [
         "PinkCity"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=CqvOMsWkaxc"
+        ],
         [
           "핑크랩 16강 · 전체 실습 순서와 준비 사항",
           "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/16_pink_city/README.md"
@@ -1601,7 +1605,30 @@
         "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 16_pink_city/pink_city.py --save work/pink_city/pink_city.usd",
         "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 16_pink_city/pink_city.py --gui            # 도시만\n~/isaacsim/python.sh 16_pink_city/pink_city.py --robot --gui    # Pinky Pro 를 올려 W A S D 로 운전"
       ],
-      "practiceNote": "도시 보기 창을 닫은 뒤 로봇 모드를 시작하세요. 격자 크기는 복습용 가정입니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
+      "practiceNote": "도시 보기 창을 닫은 뒤 로봇 모드를 시작하세요. 격자 크기는 복습용 가정입니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
+      "videoId": "CqvOMsWkaxc",
+      "published": "2026-12-23T05:00:22+00:00",
+      "duration": null
+    },
+    {
+      "id": "yt-tsq0_TSI7FQ",
+      "order": 161,
+      "label": "16-1강",
+      "category": "시뮬레이션 실습",
+      "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=tsq0_TSI7FQ"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "tsq0_TSI7FQ",
+      "title": "pink_city.py 코드 읽기 — 도시는 바닥 그림 한 장과 collider 몇 개 | 핑크랩 Isaac Sim 강좌 16-1",
+      "published": "2026-12-23T07:00:34+00:00",
+      "duration": null
     },
     {
       "id": "course-17",
