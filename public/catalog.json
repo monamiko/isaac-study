@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24T14:09:02Z",
+  "updated": "2026-12-25T14:06:27Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -1695,6 +1695,26 @@
       "practiceNote": "앞의 세 묶음은 서로 다른 터미널에 두세요. 이미 저장한 지도가 있다면 마지막 명령에서 파일 이름을 바꾸세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
       "videoId": "Av4m62LNjlk",
       "published": "2026-12-24T05:00:08+00:00",
+      "duration": null
+    },
+    {
+      "id": "yt-rQs42lS4JYY",
+      "order": 171,
+      "label": "17-1강",
+      "category": "ROS 2 연동",
+      "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=rQs42lS4JYY"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "rQs42lS4JYY",
+      "title": "mapper_params.yaml 코드 읽기 — 지도는 누가 · 무엇으로 · 얼마나 촘촘히 만드는가 | 핑크랩 Isaac Sim 강좌 17-1",
+      "published": "2026-12-25T00:00:38+00:00",
       "duration": null
     },
     {
