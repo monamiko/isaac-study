@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-25T14:06:27Z",
+  "updated": "2026-12-26T13:29:51Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -1722,13 +1722,17 @@
       "number": 18,
       "order": 180,
       "category": "ROS 2 연동",
-      "title": "지도 위에서 목적지로 주행",
+      "title": "핑크시티에서 자율주행하기 (AMCL · Nav2) | 핑크랩 Isaac Sim 강좌 18강",
       "summary": "17강 지도를 다시 열고 라이다가 본 벽과 지도 벽을 맞춰 현재 위치를 추정한다. RViz에서 목적지를 지정한 뒤 Nav2가 만든 경로와 도착 자세를 확인한다.",
       "tags": [
         "AMCL",
         "Nav2"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=FVfqi2Rx5ec"
+        ],
         [
           "핑크랩 18강 · 전체 실습 순서와 준비 사항",
           "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/18_pinky_nav2/README.md"
@@ -1774,7 +1778,10 @@
         "source /opt/ros/jazzy/setup.bash\nros2 run robot_state_publisher robot_state_publisher --ros-args -p use_sim_time:=true \\\n    -p robot_description:=\"$(cat ~/nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf)\"",
         "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\nsource ~/pinky_pro/install/setup.bash\nros2 launch pinky_navigation bringup_launch.xml \\\n    map:=$HOME/nvidia-dli-lecture/work/pink_city/pink_city_map.yaml \\\n    params_file:=$HOME/nvidia-dli-lecture/18_pinky_nav2/nav2_params.yaml use_sim_time:=True"
       ],
-      "practiceNote": "세 묶음을 별도 터미널에서 실행하세요. 17강의 지도 생성 노드는 종료하고 기존 지도를 사용합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
+      "practiceNote": "세 묶음을 별도 터미널에서 실행하세요. 17강의 지도 생성 노드는 종료하고 기존 지도를 사용합니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
+      "videoId": "FVfqi2Rx5ec",
+      "published": "2026-12-26T05:00:21+00:00",
+      "duration": null
     },
     {
       "id": "course-19",
