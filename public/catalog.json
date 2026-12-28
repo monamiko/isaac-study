@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-27T13:43:05Z",
+  "updated": "2026-12-28T17:00:22Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -1861,16 +1861,40 @@
       "duration": null
     },
     {
+      "id": "yt-9wyWLTZqnjs",
+      "order": 191,
+      "label": "19-1강",
+      "category": "센서 및 카메라",
+      "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=9wyWLTZqnjs"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "9wyWLTZqnjs",
+      "title": "collect_dataset.py 코드 읽기 — label은 사람이 칠하지 않는다 | 핑크랩 Isaac Sim 강좌 19-1",
+      "published": "2026-12-28T05:00:12+00:00",
+      "duration": null
+    },
+    {
       "id": "course-20",
       "number": 20,
       "order": 200,
       "category": "시뮬레이션 실습",
-      "title": "도로 영역 분할 모델 훈련",
+      "title": "도로를 알아보는 모델 학습하기 (1분이면 끝) | 핑크랩 Isaac Sim 강좌 20강",
       "summary": "19강 자료로 영상의 각 픽셀을 다섯 종류로 구분하는 모델을 학습한다. PyTorch에서 만든 모델을 ONNX로 저장하고 별도 프로그램에서 읽어 주행 노드에 전달할 준비를 한다.",
       "tags": [
         "세그먼테이션"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=eMvCkj4jBmE"
+        ],
         [
           "핑크랩 20강 · 전체 실습 순서와 준비 사항",
           "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/20_road_segmentation/README.md"
@@ -1912,7 +1936,10 @@
         "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 20_road_segmentation/train.py",
         "cd ~/nvidia-dli-lecture\npython3 20_road_segmentation/check_onnx.py"
       ],
-      "practiceNote": "학습은 Isaac Sim의 Python을, 마지막 검사는 시스템 python3를 사용합니다. 환경별 의존성을 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
+      "practiceNote": "학습은 Isaac Sim의 Python을, 마지막 검사는 시스템 python3를 사용합니다. 환경별 의존성을 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
+      "videoId": "eMvCkj4jBmE",
+      "published": "2026-12-28T07:00:39+00:00",
+      "duration": null
     },
     {
       "id": "course-21",
