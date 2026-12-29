@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-28T17:00:22Z",
+  "updated": "2026-12-29T15:15:48Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -1942,17 +1942,41 @@
       "duration": null
     },
     {
+      "id": "yt-m-dARUHu8YE",
+      "order": 201,
+      "label": "20-1강",
+      "category": "시뮬레이션 실습",
+      "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=m-dARUHu8YE"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "m-dARUHu8YE",
+      "title": "train.py · check_onnx.py 코드 읽기 — 영상과 label로 도로를 알아보는 모델 만들기 | 핑크랩 Isaac Sim 강좌 20-1",
+      "published": "2026-12-29T05:00:06+00:00",
+      "duration": null
+    },
+    {
       "id": "course-21",
       "number": 21,
       "order": 210,
       "category": "로봇 제어",
-      "title": "카메라 기반 차선 추종",
+      "title": "카메라만 보고 차선을 따라 달리기 | 핑크랩 Isaac Sim 강좌 21강",
       "summary": "ONNX 모델의 도로 분할 결과에서 오른쪽 차로의 목표 지점을 찾는다. 화면 중심에 대한 치우침을 회전 명령으로 바꾸고 디버그 영상으로 코너에서의 반응을 살핀다.",
       "tags": [
         "카메라",
         "차선 추종"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=QUu0Hefzr44"
+        ],
         [
           "핑크랩 21강 · 전체 실습 순서와 준비 사항",
           "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/21_lane_follow/README.md"
@@ -1994,7 +2018,10 @@
         "source /opt/ros/jazzy/setup.bash\nros2 run rqt_image_view rqt_image_view /lane/debug",
         "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\npython3 ~/nvidia-dli-lecture/21_lane_follow/lane_follow.py"
       ],
-      "practiceNote": "세 터미널을 순서대로 여세요. 다른 속도 명령 발행기를 먼저 종료해야 제어 결과를 구분할 수 있습니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
+      "practiceNote": "세 터미널을 순서대로 여세요. 다른 속도 명령 발행기를 먼저 종료해야 제어 결과를 구분할 수 있습니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
+      "videoId": "QUu0Hefzr44",
+      "published": "2026-12-29T07:00:05+00:00",
+      "duration": null
     },
     {
       "id": "course-22",
