@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29T15:15:48Z",
+  "updated": "2026-12-30T14:34:34Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -2024,17 +2024,41 @@
       "duration": null
     },
     {
+      "id": "yt-s4uc0d_5pEc",
+      "order": 211,
+      "label": "21-1강",
+      "category": "로봇 제어",
+      "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=s4uc0d_5pEc"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "s4uc0d_5pEc",
+      "title": "lane_follow.py 코드 읽기 — 카메라 영상 한 장이 바퀴 명령이 되기까지 | 핑크랩 Isaac Sim 강좌 21-1",
+      "published": "2026-12-30T05:00:11+00:00",
+      "duration": null
+    },
+    {
       "id": "course-22",
       "number": 22,
       "order": 220,
       "category": "로봇 제어",
-      "title": "이름으로 목적지 지정하기",
+      "title": "\"핑크랩에서 공원까지\" 장소 이름으로 로봇 보내기 | 핑크랩 Isaac Sim 강좌 22강",
       "summary": "지도에서 위치를 추정하는 기능과 카메라로 차선을 따라가는 기능을 합친다. 장소 이름으로 경유지를 지정하고 교차로에서 선택한 방향이 목적지와 맞는지 확인한다.",
       "tags": [
         "위치 추정",
         "차선 추종"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=qgCb2Td_qi0"
+        ],
         [
           "핑크랩 22강 · 전체 실습 순서와 준비 사항",
           "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/22_city_mission/README.md"
@@ -2082,7 +2106,10 @@
         "source /opt/ros/jazzy/setup.bash\nros2 launch nav2_bringup localization_launch.py \\\n    map:=$HOME/nvidia-dli-lecture/work/pink_city/pink_city_map.yaml \\\n    params_file:=$HOME/nvidia-dli-lecture/18_pinky_nav2/nav2_params.yaml use_sim_time:=True",
         "cd ~/nvidia-dli-lecture\nsource /opt/ros/jazzy/setup.bash\npython3 ~/nvidia-dli-lecture/22_city_mission/city_driver.py 핑크랩 공원"
       ],
-      "practiceNote": "첫 묶음은 파일 확인용입니다. 이후 묶음은 새 터미널마다 실행하고 21강 단독 노드는 종료하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
+      "practiceNote": "첫 묶음은 파일 확인용입니다. 이후 묶음은 새 터미널마다 실행하고 21강 단독 노드는 종료하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
+      "videoId": "qgCb2Td_qi0",
+      "published": "2026-12-30T07:00:15+00:00",
+      "duration": null
     },
     {
       "id": "course-23",
