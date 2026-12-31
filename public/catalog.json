@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-30T14:34:34Z",
+  "updated": "2026-12-31T14:45:23Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -2112,11 +2112,31 @@
       "duration": null
     },
     {
+      "id": "yt-y3ML0mmWQHk",
+      "order": 221,
+      "label": "22-1강",
+      "category": "로봇 제어",
+      "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=y3ML0mmWQHk"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "y3ML0mmWQHk",
+      "title": "city_driver.py 코드 읽기 — 어디에 있나 · 어느 길로 · 어떻게 달릴까 | 핑크랩 Isaac Sim 강좌 22-1",
+      "published": "2026-12-31T05:00:47+00:00",
+      "duration": null
+    },
+    {
       "id": "course-23",
       "number": 23,
       "order": 230,
       "category": "시뮬레이션 실습",
-      "title": "Script Editor로 장면 조작",
+      "title": "SIL · HIL이 뭔가요? 그리고 Script Editor 써 보기 | 핑크랩 Isaac Sim 강좌 23강",
       "summary": "Isaac Sim의 Script Editor에서 장면을 바꾸고 로봇을 움직인다. USD 속성을 직접 읽는 작업과 실행 중인 물리 객체를 다루는 작업을 분리해 비교한다.",
       "tags": [
         "SIL",
@@ -2124,6 +2144,10 @@
         "Script Editor"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=lMZRZSu_t3s"
+        ],
         [
           "핑크랩 23강 · 전체 실습 순서와 준비 사항",
           "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/23_script_editor/README.md"
@@ -2172,7 +2196,10 @@
       "commands": [
         "cd ~/nvidia-dli-lecture\n~/isaacsim/python.sh 11_pinky_import/import_pinky.py --wheels 0 0 --seconds 0.5 --save work/pinky_scene.usd"
       ],
-      "practiceNote": "터미널 명령은 장면 준비용입니다. 01~03 소스는 README에 지정된 장면과 재생 상태에서 Script Editor로 실행하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
+      "practiceNote": "터미널 명령은 장면 준비용입니다. 01~03 소스는 README에 지정된 장면과 재생 상태에서 Script Editor로 실행하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
+      "videoId": "lMZRZSu_t3s",
+      "published": "2026-12-31T07:00:20+00:00",
+      "duration": null
     },
     {
       "id": "course-24",
