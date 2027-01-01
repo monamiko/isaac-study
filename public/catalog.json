@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-31T14:45:23Z",
+  "updated": "2027-01-01T15:11:34Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -2206,13 +2206,17 @@
       "number": 24,
       "order": 240,
       "category": "ROS 2 연동",
-      "title": "컨테이너에서 Isaac ROS 실행",
+      "title": "Isaac ROS 시작하기 — 컨테이너에서 사람 분할 돌리기 | 핑크랩 Isaac Sim 강좌 24강",
       "summary": "Docker 안에서 GPU가 보이는지 확인하고 Isaac ROS의 사람 분할 모델에 녹화된 카메라 데이터를 입력한다. 입력 영상과 출력 마스크를 따로 확인해 문제 구간을 찾는다.",
       "tags": [
         "Isaac ROS",
         "컨테이너"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=WTirO7lacdc"
+        ],
         [
           "핑크랩 24강 · 전체 실습 순서와 준비 사항",
           "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/24_isaac_ros/README.md"
@@ -2256,20 +2260,27 @@
         "ros2 bag play -l ${ISAAC_ROS_WS}/isaac_ros_assets/isaac_ros_unet/quickstart.bag",
         "ros2 topic hz /unet/colored_segmentation_mask"
       ],
-      "practiceNote": "원문은 디스크 여유 공간 80 GB 이상을 권장합니다. 첫 두 명령은 호스트용입니다. 나머지는 각각 isaac-ros activate로 진입한 터미널에서 실행하세요. 모델 설치 전 원문의 이용 조건을 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
+      "practiceNote": "원문은 디스크 여유 공간 80 GB 이상을 권장합니다. 첫 두 명령은 호스트용입니다. 나머지는 각각 isaac-ros activate로 진입한 터미널에서 실행하세요. 모델 설치 전 원문의 이용 조건을 확인하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
+      "videoId": "WTirO7lacdc",
+      "published": "2027-01-01T05:00:38+00:00",
+      "duration": null
     },
     {
       "id": "course-25",
       "number": 25,
       "order": 250,
       "category": "ROS 2 연동",
-      "title": "가상 카메라와 Isaac ROS 연결",
+      "title": "시뮬레이터 속 로봇 카메라로 사람 찾기 | 핑크랩 Isaac Sim 강좌 25강",
       "summary": "녹화 영상 대신 Isaac Sim의 카메라를 Isaac ROS에 연결한다. 시뮬레이션 재생과 정지에 따라 입력 토픽과 사람 분할 결과가 함께 변하는지 검사한다.",
       "tags": [
         "SIL",
         "Isaac ROS"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=2125lxe5VUw"
+        ],
         [
           "핑크랩 25강 · 전체 실습 순서와 준비 사항",
           "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/25_isaac_ros_sim/README.md"
@@ -2313,7 +2324,10 @@
         "ros2 topic list\nros2 launch isaac_ros_unet isaac_ros_unet_tensor_rt_isaac_sim.launch.py \\\n    engine_file_path:=${ISAAC_ROS_WS}/isaac_ros_assets/models/peoplesemsegnet/deployable_quantized_vanilla_unet_onnx_v2.0/1/model.plan \\\n    input_binding_names:=['input_1:0']",
         "python3 person_watch.py"
       ],
-      "practiceNote": "앱 실행과 파일 복사는 호스트에서 진행합니다. 마지막 두 묶음은 각각 활성화한 컨테이너에서 실행하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
+      "practiceNote": "앱 실행과 파일 복사는 호스트에서 진행합니다. 마지막 두 묶음은 각각 활성화한 컨테이너에서 실행하세요. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
+      "videoId": "2125lxe5VUw",
+      "published": "2027-01-01T07:00:04+00:00",
+      "duration": null
     },
     {
       "id": "course-26",
