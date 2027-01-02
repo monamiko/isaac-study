@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2027-01-01T15:11:34Z",
+  "updated": "2027-01-02T13:55:46Z",
   "sources": {
     "curriculum": "https://pinklab.art/academy/isaac-sim-course/",
     "playlists": [
@@ -2330,17 +2330,41 @@
       "duration": null
     },
     {
+      "id": "yt-f3Vj5CtyA5U",
+      "order": 251,
+      "label": "25-1강",
+      "category": "ROS 2 연동",
+      "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=f3Vj5CtyA5U"
+        ],
+        [
+          "Isaac Sim 문서 (5.1)",
+          "https://docs.isaacsim.omniverse.nvidia.com/5.1.0/"
+        ]
+      ],
+      "videoId": "f3Vj5CtyA5U",
+      "title": "person_watch.py · computer_monitor.py 코드 읽기 — ROS 2 노드의 뼈대 | 핑크랩 Isaac Sim 강좌 25-1",
+      "published": "2027-01-02T05:00:30+00:00",
+      "duration": null
+    },
+    {
       "id": "course-26",
       "number": 26,
       "order": 260,
       "category": "시뮬레이션 실습",
-      "title": "연산 자원에 제약을 둔 시험",
+      "title": "이 프로그램, CPU가 얼마나 필요할까? HIL 흉내 내기 | 핑크랩 Isaac Sim 강좌 26강",
       "summary": "시뮬레이터와 로봇 컴퓨터 역할의 컨테이너를 구분해 자원 제약을 흉내 낸다. CPU 사용량과 분할 처리 빈도를 함께 읽어 느려진 지점을 추적한다.",
       "tags": [
         "HIL",
         "CPU"
       ],
       "links": [
+        [
+          "핑크랩 원본 영상 및 공개 설명",
+          "https://www.youtube.com/watch?v=gkqjaQ8-uX0"
+        ],
         [
           "핑크랩 26강 · 전체 실습 순서와 준비 사항",
           "https://github.com/PinkWink/nvidia-dli-lecture/blob/main/26_hil/README.md"
@@ -2383,7 +2407,10 @@
         "python3 computer_monitor.py",
         "ros2 topic echo --once /diagnostics"
       ],
-      "practiceNote": "아래에는 관측 명령만 담았습니다. 마지막 두 명령은 각각 컨테이너 안에서 실행합니다. 실제 별도 하드웨어를 연결한 시험과는 조건이 다릅니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다."
+      "practiceNote": "아래에는 관측 명령만 담았습니다. 마지막 두 명령은 각각 컨테이너 안에서 실행합니다. 실제 별도 하드웨어를 연결한 시험과는 조건이 다릅니다. Python 예제는 개념 확인용이며 터미널 실습과 별개입니다.",
+      "videoId": "gkqjaQ8-uX0",
+      "published": "2027-01-02T07:00:18+00:00",
+      "duration": null
     },
     {
       "id": "course-27",
